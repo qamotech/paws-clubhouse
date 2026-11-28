@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ff8fab">
+<title>Paws, Pizza &amp; Tunes Clubhouse</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{margin:0;padding:0;height:100%;overflow:hidden}
+body{font-family:"Comic Sans MS","Chalkboard SE","Baloo 2","Arial Rounded MT Bold",Arial,sans-serif;background:#2b1055;color:#fff}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#3a1c71 0%,#7b2d8b 45%,#d6336c 130%)}
+/* ---------- top bar ---------- */
+#topbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(0,0,0,.28);z-index:50;flex-wrap:wrap}
+#topbar .logo{font-size:clamp(17px,3.2vw,26px);font-weight:900;letter-spacing:.5px;text-shadow:2px 2px 0 rgba(0,0,0,.35);white-space:nowrap}
+.pill{display:flex;align-items:center;gap:5px;background:#fff;color:#5b21b6;font-weight:900;font-size:clamp(14px,2.6vw,20px);border-radius:999px;padding:5px 13px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.pill.pop{animation:pillpop .35s ease}
+@keyframes pillpop{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-3deg)}100%{transform:scale(1)}}
+.tbtn{margin-left:auto;display:flex;gap:8px}
+.tbtn button{background:#ffd93d;color:#5b21b6;font-size:20px;border-radius:14px;padding:7px 12px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tbtn button:active{transform:translateY(2px);box-shadow:none}
+/* ---------- screens ---------- */
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:12px;padding-bottom:26px;-webkit-overflow-scrolling:touch}
+.screen.on{display:block;animation:screenin .3s ease}
+@keyframes screenin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.backbtn{background:#ffd93d;color:#5b21b6;font-weight:900;font-size:clamp(15px,2.6vw,19px);border-radius:14px;padding:9px 16px;box-shadow:0 4px 0 rgba(0,0,0,.3);margin-bottom:10px}
+.backbtn:active{transform:translateY(2px);box-shadow:none}
+h2.title{margin:2px 0 4px;font-size:clamp(24px,5vw,38px);text-shadow:2px 3px 0 rgba(0,0,0,.3);text-align:center}
+p.sub{text-align:center;margin:0 0 12px;font-size:clamp(14px,2.8vw,18px);opacity:.95;font-weight:700}
+/* ---------- hub ---------- */
+#hubPet{text-align:center;margin:2px 0 6px}
+#hubPetFace{font-size:clamp(64px,14vw,104px);display:inline-block;animation:bob 2.2s ease-in-out infinite;position:relative;line-height:1.15}
+#hubPetHat{position:absolute;left:50%;top:-.32em;transform:translateX(-50%) rotate(-8deg);font-size:.62em}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+#hubPetName{font-weight:900;font-size:clamp(16px,3vw,21px);text-shadow:1px 2px 0 rgba(0,0,0,.35)}
+#mapBar{max-width:860px;margin:8px auto 14px;background:rgba(255,255,255,.16);border:3px dashed rgba(255,255,255,.55);border-radius:20px;padding:10px 12px}
+#mapBar .mtitle{font-weight:900;text-align:center;font-size:clamp(14px,2.6vw,18px);margin-bottom:8px}
+#mapNodes{display:flex;justify-content:space-between;align-items:flex-start;gap:2px}
+.mnode{text-align:center;flex:1;font-size:clamp(20px,4.4vw,32px);opacity:.38;filter:grayscale(1);transition:all .4s}
+.mnode small{display:block;font-size:clamp(9px,1.9vw,12px);font-weight:900;color:#fff}
+.mnode.got{opacity:1;filter:none;animation:bob 2.4s ease-in-out infinite}
+#gameGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.gcard{border-radius:26px;padding:18px 12px 14px;text-align:center;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.32);border:4px solid rgba(255,255,255,.65);transition:transform .12s;width:100%}
+.gcard:active{transform:scale(.96)}
+.gcard .gi{font-size:clamp(52px,10vw,76px);display:block;animation:bob 2.6s ease-in-out infinite}
+.gcard .gt{font-size:clamp(19px,3.6vw,25px);font-weight:900;display:block;margin-top:4px;text-shadow:1px 2px 0 rgba(0,0,0,.3)}
+.gcard .gd{font-size:clamp(12.5px,2.4vw,15px);font-weight:700;opacity:.95;display:block;margin-top:2px}
+.gcard .gp{margin-top:8px;font-size:15px;letter-spacing:2px}
+.c-pizza{background:linear-gradient(160deg,#ff9a3d,#e63946)}
+.c-abc{background:linear-gradient(160deg,#38b000,#0077b6)}
+.c-music{background:linear-gradient(160deg,#8338ec,#3a0ca3)}
+.c-cat{background:linear-gradient(160deg,#fb6f92,#9d4edd)}
+.c-friend{background:linear-gradient(160deg,#00b4d8,#4361ee)}
+/* ---------- generic ---------- */
+.panel{background:rgba(255,255,255,.97);color:#3b0764;border-radius:24px;padding:14px;max-width:900px;margin:0 auto 12px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.bigbtn{display:block;margin:10px auto;background:#38b000;color:#fff;font-weight:900;font-size:clamp(18px,3.6vw,24px);border-radius:999px;padding:13px 34px;box-shadow:0 5px 0 #1e6b00}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e6b00}
+.bigbtn.pink{background:#e63946;box-shadow:0 5px 0 #8f1d2c}.bigbtn.pink:active{box-shadow:0 1px 0 #8f1d2c}
+.bigbtn.purple{background:#8338ec;box-shadow:0 5px 0 #4c1d95}.bigbtn.purple:active{box-shadow:0 1px 0 #4c1d95}
+.bigbtn:disabled{opacity:.45}
+.msg{min-height:30px;text-align:center;font-weight:900;font-size:clamp(16px,3.2vw,21px);color:#7b2d8b}
+.starburst{position:fixed;pointer-events:none;font-size:30px;z-index:999;animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(160deg);opacity:0}}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
+.wiggle{animation:wig .5s ease}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+/* ---------- pizza ---------- */
+#pizzaStage{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#customerBox{text-align:center;min-width:150px}
+#custFace{font-size:clamp(70px,15vw,110px);animation:bob 2s ease-in-out infinite;line-height:1.2}
+#orderCard{background:#fff8d6;border:3px dashed #e09f3e;border-radius:16px;padding:8px;color:#5b21b6;font-weight:900}
+#orderCard .ot{font-size:13px;letter-spacing:1px}
+#orderItems{font-size:clamp(26px,5vw,36px);letter-spacing:4px;min-height:44px}
+#pizzaWrap{text-align:center}
+#pizzaBase{position:relative;width:min(300px,62vw);height:min(300px,62vw);margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffe29a 0 58%,#f4a950 59% 72%,#d97b29 73% 100%);border:6px solid #b85c14;box-shadow:inset 0 0 0 10px rgba(217,123,41,.35),0 8px 0 rgba(0,0,0,.2)}
+#pizzaBase.baking{animation:bakeGlow .5s ease-in-out infinite alternate}
+@keyframes bakeGlow{from{filter:brightness(1)}to{filter:brightness(1.22) saturate(1.3)}}
+.ptop{position:absolute;font-size:clamp(24px,5.4vw,36px);transform:translate(-50%,-50%);animation:popin .25s ease}
+@keyframes popin{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+#topBtns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px;margin:12px auto 0}
+.topping{font-size:clamp(24px,5vw,32px);background:#fff;border:4px solid #ddd6fe;border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 rgba(0,0,0,.18);color:#3b0764}
+.topping small{display:block;font-size:11px;font-weight:900}
+.topping.sel{border-color:#38b000;background:#dcfce7;transform:scale(1.07)}
+#bakeBarWrap{height:20px;background:#e9d5ff;border-radius:99px;overflow:hidden;max-width:420px;margin:10px auto;display:none}
+#bakeBar{height:100%;width:0%;background:linear-gradient(90deg,#ff9a3d,#e63946);border-radius:99px}
+/* ---------- abc ---------- */
+#abcStage{text-align:center}
+#abcPic{font-size:clamp(84px,19vw,140px);line-height:1.2;animation:bob 2.4s ease-in-out infinite}
+#abcWord{font-size:clamp(26px,5.6vw,40px);font-weight:900;letter-spacing:6px;color:#0077b6}
+#abcPrompt{font-size:clamp(17px,3.4vw,23px);font-weight:900;color:#3b0764;margin:6px 0}
+#abcChoices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.letterBtn{width:clamp(70px,15vw,96px);height:clamp(70px,15vw,96px);font-size:clamp(36px,8vw,52px);font-weight:900;background:linear-gradient(180deg,#ffd93d,#ffb703);color:#5b21b6;border-radius:22px;box-shadow:0 6px 0 #b45309;border:4px solid #fff}
+.letterBtn:active{transform:translateY(3px)}
+.letterBtn.right{background:linear-gradient(180deg,#7bf1a8,#38b000);color:#fff}
+#abcSlots{display:flex;gap:8px;justify-content:center;margin:10px 0;min-height:64px}
+.slot{width:clamp(52px,11vw,68px);height:clamp(58px,12vw,76px);border:4px dashed #0077b6;border-radius:14px;font-size:clamp(30px,6.6vw,42px);font-weight:900;color:#0077b6;display:flex;align-items:center;justify-content:center;background:#e0f2fe}
+.slot.filled{border-style:solid;background:#bbf7d0}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(147,197,253,.75) 60%,rgba(59,130,246,.65));border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1e3a8a;box-shadow:inset 0 -8px 14px rgba(59,130,246,.35);animation:floatUp linear forwards}
+@keyframes floatUp{from{transform:translateY(10px)}to{transform:translateY(-360px)}}
+#abcPlayArea{position:relative;height:300px;overflow:hidden;background:linear-gradient(180deg,#bae6fd,#e0f2fe);border-radius:18px;display:none}
+#abcScore{font-weight:900;font-size:18px;color:#0077b6}
+/* ---------- music ---------- */
+#stage{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:flex-end;min-height:190px;background:linear-gradient(180deg,#240046,#5a189a);border-radius:22px;padding:18px 8px 10px;border:4px solid #ffd93d;max-width:920px;margin:0 auto}
+.monster{text-align:center;background:none;padding:4px;border-radius:18px;min-width:104px}
+.monster .mf{font-size:clamp(58px,12vw,88px);display:block;line-height:1.15;filter:grayscale(1) opacity(.55);transition:filter .2s}
+.monster .mn{font-weight:900;font-size:clamp(12px,2.4vw,15px);background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;display:inline-block;margin-top:2px}
+.monster.on .mf{filter:none;animation:dance .5s ease-in-out infinite alternate}
+.monster small{display:block;font-size:11px;font-weight:700;opacity:.85}
+@keyframes dance{from{transform:translateY(0) rotate(-4deg) scale(1)}to{transform:translateY(-13px) rotate(4deg) scale(1.07)}}
+#beatDots{display:flex;gap:7px;justify-content:center;margin:12px 0 2px}
+.bdot{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.35)}
+.bdot.hit{background:#ffd93d;transform:scale(1.35)}
+.presetRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.presetRow button{background:#ffd93d;color:#4c1d95;font-weight:900;border-radius:999px;padding:10px 20px;font-size:16px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+/* ---------- mischief ---------- */
+#mischiefScene{position:relative;background:linear-gradient(180deg,#ffe5ec,#ffc2d1);border-radius:22px;padding:10px 8px 4px;max-width:920px;margin:0 auto;border:4px solid #fff;overflow:hidden}
+.shelfRow{position:relative;height:118px;margin-bottom:6px}
+.shelfBoard{position:absolute;left:2%;right:2%;bottom:16px;height:14px;background:linear-gradient(180deg,#b08968,#7f5539);border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.sitem{position:absolute;bottom:30px;font-size:clamp(36px,7.6vw,52px);background:none;padding:2px;line-height:1;transition:none}
+.sitem.falling{animation:fallDown .65s ease-in forwards}
+@keyframes fallDown{0%{transform:translateY(0) rotate(0)}60%{transform:translateY(120px) rotate(200deg)}80%{transform:translateY(96px) rotate(300deg)}100%{transform:translateY(118px) rotate(340deg)}}
+#theCat{position:absolute;font-size:clamp(52px,11vw,76px);z-index:5;line-height:1;transition:left .3s ease,bottom .3s ease;animation:bob 1.6s ease-in-out infinite}
+#pillow{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(45deg,#a2d2ff,#a2d2ff 18px,#bde0fe 18px,#bde0fe 36px);border-radius:0 0 16px 16px}
+#meterWrap{height:26px;background:#e9d5ff;border-radius:99px;overflow:hidden;max-width:520px;margin:10px auto;border:3px solid #fff}
+#meterFill{height:100%;width:0%;background:linear-gradient(90deg,#fb6f92,#ffd93d);transition:width .3s}
+#mischiefStats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:900;color:#7b2d8b;font-size:clamp(15px,3vw,19px)}
+/* ---------- friends / shop ---------- */
+#roomView{position:relative;border-radius:22px;min-height:250px;border:4px solid #fff;overflow:hidden;max-width:920px;margin:0 auto;transition:background .4s}
+#roomFloor{position:absolute;left:0;right:0;bottom:0;height:64px;background:rgba(0,0,0,.16)}
+#roomDecos{position:absolute;inset:0;pointer-events:none}
+.rdeco{position:absolute;font-size:clamp(38px,8vw,58px)}
+#petBig{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);text-align:center;z-index:3}
+#petFace{font-size:clamp(96px,22vw,150px);line-height:1.1;display:inline-block;position:relative;animation:bob 2.2s ease-in-out infinite}
+#petHat{position:absolute;left:50%;top:-.3em;transform:translateX(-50%) rotate(-8deg);font-size:.6em}
+#petOutfit{position:absolute;left:50%;bottom:-.28em;transform:translateX(-50%);font-size:.55em}
+#hearts{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);font-size:26px;z-index:4;pointer-events:none}
+.heartFly{position:absolute;animation:heartUp 1.1s ease-out forwards}
+@keyframes heartUp{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-90px) scale(1.3);opacity:0}}
+#petPickRow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.petPick{font-size:clamp(36px,8vw,50px);background:#fff;border-radius:18px;padding:6px 10px;border:4px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.petPick.sel{border-color:#ffd93d;background:#fef9c3;transform:scale(1.1)}
+.actRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.actRow button{font-weight:900;font-size:clamp(15px,3vw,19px);border-radius:999px;padding:11px 22px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.shopTabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.shopTabs button{font-weight:900;border-radius:999px;padding:9px 18px;background:#e9d5ff;color:#4c1d95;font-size:15px}
+.shopTabs button.sel{background:#8338ec;color:#fff}
+#shopGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-width:820px;margin:0 auto}
+.shopItem{background:#fff;border-radius:18px;padding:10px 6px;text-align:center;color:#3b0764;border:4px solid #e9d5ff}
+.shopItem .si{font-size:42px;display:block}
+.shopItem .sn{font-size:12.5px;font-weight:900;display:block;min-height:30px}
+.shopItem button{margin-top:5px;font-weight:900;border-radius:99px;padding:7px 13px;font-size:13.5px;background:#ffd93d;color:#5b21b6;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.shopItem button.equip{background:#38b000;color:#fff}
+.shopItem button.equipped{background:#94a3b8;color:#fff}
+.shopItem button:disabled{opacity:.5}
+#happyWrap{max-width:420px;margin:6px auto;height:20px;background:#e9d5ff;border-radius:99px;overflow:hidden}
+#happyFill{height:100%;background:linear-gradient(90deg,#fb6f92,#e63946);width:40%;transition:width .4s}
+footer{padding:10px;text-align:center;font-size:12.5px;font-weight:700;opacity:.85}
+@media (max-width:560px){.gcard{padding:13px 8px 11px}#topbar .logo{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="logo">🐾 Paws, Pizza &amp; Tunes 🎵</div>
+    <div class="pill" id="pillStars">⭐ <span id="uiStars">0</span></div>
+    <div class="pill" id="pillCoins">🪙 <span id="uiCoins">0</span></div>
+    <div class="pill" id="pillSnacks">🍪 <span id="uiSnacks">0</span></div>
+    <div class="tbtn">
+      <button id="btnSound" title="Music on/off">🎵</button>
+      <button id="btnFull" title="Fullscreen">⛶</button>
+      <button id="btnHome" title="Clubhouse home">🏠</button>
+    </div>
+  </div>
+
+  <!-- ============ HUB ============ -->
+  <div class="screen on" id="scr-hub">
+    <div id="hubPet">
+      <div id="hubPetFace"><span id="hubPetHat"></span><span id="hubPetEmoji">🐱</span></div>
+      <div id="hubPetName">Your Clubhouse Friend says hi! 👋</div>
+    </div>
+    <div id="mapBar">
+      <div class="mtitle">🗺️ Clubhouse Star Map — earn ⭐ to light up the path!</div>
+      <div id="mapNodes"></div>
+    </div>
+    <div id="gameGrid">
+      <button class="gcard c-pizza" data-go="pizza"><span class="gi">🍕</span><span class="gt">Pizza Paws Café</span><span class="gd">Make pizzas for animal friends!</span><span class="gp" id="pips-pizza"></span></button>
+      <button class="gcard c-abc" data-go="abc"><span class="gi">🔤</span><span class="gt">ABC Orchard</span><span class="gd">Letters, sounds &amp; first words!</span><span class="gp" id="pips-abc"></span></button>
+      <button class="gcard c-music" data-go="music"><span class="gi">🎵</span><span class="gt">Monster Melody Stage</span><span class="gd">Tap monsters to build a song!</span><span class="gp" id="pips-music"></span></button>
+      <button class="gcard c-cat" data-go="mischief"><span class="gi">😼</span><span class="gt">Mischief Cat</span><span class="gd">Knock stuff onto the soft pillows!</span><span class="gp" id="pips-mischief"></span></button>
+      <button class="gcard c-friend" data-go="friends"><span class="gi">🐾</span><span class="gt">Clubhouse Friends</span><span class="gd">Feed, dress &amp; decorate!</span><span class="gp" id="pips-friends"></span></button>
+    </div>
+    <footer>Made for giggles • Works offline • No ads, ever 💜</footer>
+  </div>
+
+  <!-- ============ PIZZA ============ -->
+  <div class="screen" id="scr-pizza">
+    <button class="backbtn" data-go="hub">⬅ Clubhouse</button>
+    <h2 class="title">🍕 Pizza Paws Café</h2>
+    <p class="sub">Tap the toppings on the order card, bake it, serve it!</p>
+    <div class="panel">
+      <div id="pizzaStage">
+        <div id="customerBox">
+          <div id="custFace">🐰</div>
+          <div id="orderCard"><div class="ot">MY ORDER:</div><div id="orderItems"></div><div id="custName" style="font-size:13px"></div></div>
+        </div>
+        <div id="pizzaWrap">
+          <div id="pizzaBase"></div>
+          <div id="bakeBarWrap"><div id="bakeBar"></div></div>
+        </div>
+      </div>
+      <div id="topBtns"></div>
+      <div class="msg" id="pizzaMsg">Who's hungry? 😋</div>
+      <button class="bigbtn pink" id="btnBake">🔥 Bake It!</button>
+      <button class="bigbtn" id="btnServe" style="display:none">🍽️ Serve It!</button>
+      <div style="text-align:center;font-weight:900;color:#7b2d8b">Pizzas served: <span id="pizzaServed">0</span> 🍕</div>
+    </div>
+  </div>
+
+  <!-- ============ ABC ============ -->
+  <div class="screen" id="scr-abc">
+    <button class="backbtn" data-go="hub">⬅ Clubhouse</button>
+    <h2 class="title">🔤 ABC Orchard</h2>
+    <p class="sub">Letters are yummy — let's pick some! 🍎</p>
+    <div class="panel" id="abcStage">
+      <div id="abcScore">⭐ Rounds won: <span id="abcRounds">0</span></div>
+      <div id="abcPic">🍎</div>
+      <div id="abcWord">APPLE</div>
+      <div id="abcPrompt">What letter does APPLE start with?</div>
+      <div id="abcSlots" style="display:none"></div>
+      <div id="abcChoices"></div>
+      <div id="abcPlayArea"></div>
+      <div class="msg" id="abcMsg">You can do it! 🌟</div>
+      <button class="bigbtn purple" id="btnAbcNext" style="display:none">Next ➜</button>
+    </div>
+  </div>
+
+  <!-- ============ MUSIC ============ -->
+  <div class="screen" id="scr-music">
+    <button class="backbtn" data-go="hub">⬅ Clubhouse</button>
+    <h2 class="title">🎵 Monster Melody Stage</h2>
+    <p class="sub">Tap a monster to add its sound. Tap again to hush it. Build YOUR song!</p>
+    <div id="stage"></div>
+    <div id="beatDots"></div>
+    <div class="msg" id="musicMsg" style="color:#ffd93d">The stage is quiet… tap a monster! 👆</div>
+    <div class="presetRow">
+      <button id="btnSurprise">🎲 Surprise Song</button>
+      <button id="btnAllOn">🌟 Everybody Sing!</button>
+      <button id="btnAllOff">🤫 Hush All</button>
+    </div>
+    <button class="bigbtn purple" id="btnSaveSong">💾 Save My Song (+⭐🪙)</button>
+  </div>
+
+  <!-- ============ MISCHIEF ============ -->
+  <div class="screen" id="scr-mischief">
+    <button class="backbtn" data-go="hub">⬅ Clubhouse</button>
+    <h2 class="title">😼 Mischief Cat</h2>
+    <p class="sub">Tap things on the shelves — the cat knocks them onto the soft pillows! Silly only, nothing breaks. 💜</p>
+    <div id="mischiefScene">
+      <div id="theCat">😼</div>
+      <div id="pillow"></div>
+    </div>
+    <div id="meterWrap"><div id="meterFill"></div></div>
+    <div id="mischiefStats"><span>🏆 Points: <span id="mPoints">0</span></span><span>🔥 Combo: x<span id="mCombo">0</span></span><span>🎈 Giggle Level: <span id="mLevel">1</span></span></div>
+    <div class="msg" id="mischiefMsg">Tap something on a shelf! 👆</div>
+  </div>
+
+  <!-- ============ FRIENDS ============ -->
+  <div class="screen" id="scr-friends">
+    <button class="backbtn" data-go="hub">⬅ Clubhouse</button>
+    <h2 class="title">🐾 Clubhouse Friends</h2>
+    <p class="sub">Pick a friend, give snacks, dress up, decorate the room!</p>
+    <div id="roomView">
+      <div id="roomDecos"></div>
+      <div id="roomFloor"></div>
+      <div id="hearts"></div>
+      <div id="petBig"><div id="petFace"><span id="petHat"></span><span id="petEmoji">🐱</span><span id="petOutfit"></span></div></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <div style="text-align:center;font-weight:900">💖 Happy Meter</div>
+      <div id="happyWrap"><div id="happyFill"></div></div>
+      <div id="petPickRow"></div>
+      <div style="text-align:center;font-weight:900;color:#7b2d8b">Name your friend:</div>
+      <div style="text-align:center;margin:6px 0"><input id="petNameInput" maxlength="14" style="font-family:inherit;font-size:18px;font-weight:900;text-align:center;border-radius:12px;border:3px solid #c4b5fd;padding:8px;width:min(260px,80vw);color:#4c1d95" placeholder="e.g. Sprinkles"></div>
+      <div class="actRow">
+        <button id="btnFeed" style="background:#e63946">🍪 Feed Snack (<span id="feedCount">0</span>)</button>
+        <button id="btnPlay" style="background:#0077b6">🎾 Play!</button>
+        <button id="btnNap" style="background:#8338ec">💤 Nap</button>
+      </div>
+      <div class="msg" id="friendMsg">Your friend loves you! 💜</div>
+      <div class="shopTabs">
+        <button data-shop="hats" class="sel">🎩 Hats</button>
+        <button data-shop="outfits">👕 Outfits</button>
+        <button data-shop="room">🛋️ Room</button>
+      </div>
+      <div id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+/* ================= STATE ================= */
+var SAVE_KEY="pawsPizzaTunes_v1";
+var DEF={stars:0,coins:20,snacks:3,pet:"🐱",petName:"Sprinkles",hat:"",outfit:"",owned:[],wall:"#fbc2eb",decos:[],happy:40,
+ prog:{pizza:0,abc:0,music:0,mischief:0},served:0,abcRounds:0,songsSaved:0,giggleLevel:1};
+var S;
+try{S=JSON.parse(localStorage.getItem(SAVE_KEY))||null}catch(e){S=null}
+if(!S||typeof S!=="object")S=JSON.parse(JSON.stringify(DEF));
+for(var k in DEF){if(S[k]===undefined)S[k]=DEF[k]}
+for(var k2 in DEF.prog){if(S.prog[k2]===undefined)S.prog[k2]=0}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function refreshUI(pop){
+ $("uiStars").textContent=S.stars;$("uiCoins").textContent=S.coins;$("uiSnacks").textContent=S.snacks;
+ $("feedCount").textContent=S.snacks;$("pizzaServed").textContent=S.served;$("abcRounds").textContent=S.abcRounds;
+ $("hubPetEmoji").textContent=S.pet;$("hubPetHat").textContent=S.hat;
+ $("hubPetName").textContent=(S.petName||"Your friend")+" says hi! 👋";
+ renderPips();renderMap();
+ if(pop){["pillStars","pillCoins"].forEach(function(id){var el=$(id);el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")})}
+}
+function award(stars,coins,snacks){
+ S.stars+=stars;S.coins+=coins;if(snacks)S.snacks+=snacks;save();refreshUI(true);
+ burst(innerWidth/2,120);
+}
+function burst(x,y){
+ var em=["⭐","✨","💖","🪙","🌟"];
+ for(var i=0;i<10;i++){var d=document.createElement("div");d.className="starburst";d.textContent=em[i%em.length];
+  d.style.left=x+"px";d.style.top=y+"px";d.style.setProperty("--dx",(Math.random()*260-130)+"px");d.style.setProperty("--dy",(Math.random()*-160-30)+"px");
+  document.body.appendChild(d);(function(el){setTimeout(function(){el.remove()},1050)})(d);}
+}
+var PRAISE=["Great job! 🌟","Woohoo! 🎉","You did it! 💪","Superstar! ⭐","Amazing! 🌈","High five! ✋","Brilliant! 🧠","Yay yay yay! 🎊"];
+function praise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)]}
+/* ================= AUDIO (composed WebAudio — no device voices) ================= */
+var AC=null,master=null,musicOn=true,seqTimer=null,step=0,nextTime=0;
+var layers={bass:false,pluck:false,drums:false,arp:false,pad:false};
+var CHORDS=[[130.81,164.81,196.00],[110.00,130.81,164.81],[87.31,110.00,130.81],[98.00,123.47,146.83]]; /* C Am F G */
+var PENTA=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25];
+var MELODY=[0,2,4,2, 5,4,2,1, 0,2,4,7, 4,2,1,2];
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.8;master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(freq,t,dur,type,vol,slideTo){
+ if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05);
+}
+function noiseHit(t,dur,vol,freq){
+ if(!AC)return;var len=Math.max(1,(dur*AC.sampleRate)|0),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ var src=AC.createBufferSource();src.buffer=buf;var f=AC.createBiquadFilter();f.type="highpass";f.frequency.value=freq||6000;
+ var g=AC.createGain();g.gain.value=vol||.12;src.connect(f);f.connect(g);g.connect(master);src.start(t);
+}
+function kick(t){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.16);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.22)}
+function playStep(s,t){
+ var bar=(s/8|0)%4,ch=CHORDS[bar],half=s%16;
+ if(layers.drums){if(s%2===0)kick(t);noiseHit(t,.05,s%4===2?.14:.06,7000);if(s%8===4)noiseHit(t,.12,.1,1200)}
+ if(layers.bass&&s%2===0)tone(ch[0]/2,t,.34,"triangle",.30);
+ if(layers.pad&&s%8===0){for(var i=0;i<3;i++)tone(ch[i]*2,t,1.5,"sawtooth",.045)}
+ if(layers.pluck){var n=MELODY[half];if(n!==null)tone(PENTA[n%PENTA.length]*(bar===3?1:1),t,.22,"square",.07)}
+ if(layers.arp){var seq=[0,1,2,1];tone(ch[seq[s%4]]*4,t,.14,"sine",.09);tone(ch[seq[s%4]]*6,t,.1,"sine",.04)}
+}
+function scheduler(){
+ if(!AC)return;
+ while(nextTime<AC.currentTime+.18){playStep(step,nextTime);step=(step+1)%32;nextTime+=60/112/2} /* 112 BPM, 8th notes */
+ var dots=document.querySelectorAll(".bdot");dots.forEach(function(d,i){d.classList.toggle("hit",i===step%8)});
+}
+function startSeq(){audio();if(!AC||seqTimer)return;step=0;nextTime=AC.currentTime+.06;seqTimer=setInterval(scheduler,40)}
+function anyLayer(){return layers.bass||layers.pluck||layers.drums||layers.arp||layers.pad}
+function sfx(name){
+ if(!musicOn)return;audio();if(!AC)return;var t=AC.currentTime+.01;
+ if(name==="pop"){tone(520,t,.09,"square",.12,880)}
+ else if(name==="coin"){tone(988,t,.09,"square",.14);tone(1319,t+.09,.16,"square",.14)}
+ else if(name==="ding"){[523,659,784,1047].forEach(function(f,i){tone(f,t+i*.09,.24,"triangle",.16)})}
+ else if(name==="thud"){tone(160,t,.14,"sine",.3,60);noiseHit(t,.08,.1,400)}
+ else if(name==="boing"){tone(300,t,.22,"sine",.2,700)}
+ else if(name==="meow"){tone(700,t,.28,"sawtooth",.06,420)}
+ else if(name==="nom"){tone(300,t,.08,"square",.12,180);tone(340,t+.1,.08,"square",.12,190)}
+ else if(name==="sparkle"){[1319,1568,2093].forEach(function(f,i){tone(f,t+i*.06,.18,"sine",.1)})}
+}
+/* hub backing groove */
+var hubGroove=false;
+function setHubGroove(on){
+ hubGroove=on;
+ if(on&&musicOn){layers.bass=true;layers.pluck=true;layers.drums=true;startSeq();if(typeof syncMonsters==="function")syncMonsters()}
+ else if(!on&&current==="hub"){/* keep stage layers as-is when leaving */}
+}
+/* ================= NAV ================= */
+var current="hub";
+function go(name){
+ current=name;
+ document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});
+ $("scr-"+name).classList.add("on");
+ window.scrollTo(0,0);
+ var scr=$("scr-"+name);scr.scrollTop=0;
+ if(name==="hub"){setHubGroove(true)}
+ if(name==="music"){startSeq()}
+ if(name==="friends"){renderFriends()}
+ if(name==="pizza"&&!pizza.active)newOrder();
+ if(name==="abc"&&!abc.active)nextAbc();
+ sfx("pop");
+}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){audio();go(b.getAttribute("data-go"))})});
+$("btnHome").addEventListener("click",function(){go("hub")});
+$("btnFull").addEventListener("click",function(){var el=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()});
+$("btnSound").addEventListener("click",function(){musicOn=!musicOn;$("btnSound").textContent=musicOn?"🎵":"🔇";if(master)master.gain.value=musicOn?.8:0;if(musicOn){audio();startSeq()}});
+document.addEventListener("pointerdown",function(){audio()},{once:true});
+/* ================= HUB MAP + PIPS ================= */
+var MILESTONES=[{n:0,e:"🏠",l:"Clubhouse"},{n:10,e:"🌱",l:"10 ⭐"},{n:25,e:"🌻",l:"25 ⭐"},{n:50,e:"🌈",l:"50 ⭐"},{n:85,e:"🏰",l:"85 ⭐"},{n:130,e:"👑",l:"130 ⭐"}];
+function renderMap(){
+ $("mapNodes").innerHTML=MILESTONES.map(function(m){return '<div class="mnode'+(S.stars>=m.n?" got":"")+'">'+m.e+"<small>"+m.l+"</small></div>"}).join("");
+}
+function pips(n){var f=Math.min(5,n);var out="";for(var i=0;i<5;i++)out+=i<f?"⭐":"☆";return out}
+function renderPips(){
+ $("pips-pizza").textContent=pips(S.prog.pizza);$("pips-abc").textContent=pips(S.prog.abc);
+ $("pips-music").textContent=pips(S.prog.music);$("pips-mischief").textContent=pips(S.prog.mischief);
+ $("pips-friends").textContent=pips(Math.floor(S.happy/25));
+}
+</script>
+<script>
+"use strict";
+/* ================= PIZZA ================= */
+var TOPPINGS=[
+ {id:"cheese",e:"🧀",n:"Cheese"},{id:"pep",e:"🍕",n:"Pepperoni"},{id:"tom",e:"🍅",n:"Tomato"},
+ {id:"pepper",e:"🫑",n:"Pepper"},{id:"mush",e:"🍄",n:"Mushroom"},{id:"olive",e:"🫒",n:"Olives"},
+ {id:"corn",e:"🌽",n:"Corn"},{id:"bacon",e:"🥓",n:"Bacon"},{id:"pine",e:"🍍",n:"Pineapple"}];
+var CUSTOMERS=[["🐰","Bunny"],["🐶","Puppy"],["🦊","Foxy"],["🐼","Panda"],["🐸","Froggy"],["🦁","Lion"],["🐷","Piggy"],["🦄","Uni"]];
+var pizza={active:false,order:[],chosen:[],baked:false};
+var topBtns=$("topBtns");
+TOPPINGS.forEach(function(tp){
+ var b=document.createElement("button");b.className="topping";b.dataset.id=tp.id;b.innerHTML=tp.e+"<small>"+tp.n+"</small>";
+ b.addEventListener("click",function(){
+   if(pizza.baked)return;
+   var i=pizza.chosen.indexOf(tp.id);
+   if(i>=0){pizza.chosen.splice(i,1);b.classList.remove("sel")}else{pizza.chosen.push(tp.id);b.classList.add("sel");sfx("pop")}
+   drawPizza();
+ });
+ topBtns.appendChild(b);
+});
+function drawPizza(){
+ var base=$("pizzaBase");base.querySelectorAll(".ptop").forEach(function(x){x.remove()});
+ var pos=[[50,50],[32,34],[66,32],[36,64],[64,66],[50,26],[28,50],[72,50],[50,74],[42,44],[58,56],[50,50]];
+ pizza.chosen.forEach(function(id,ci){
+   var tp=TOPPINGS.filter(function(t){return t.id===id})[0];
+   for(var j=0;j<3;j++){var p=pos[(ci*3+j)%pos.length];var d=document.createElement("div");d.className="ptop";d.textContent=tp.e;d.style.left=p[0]+"%";d.style.top=p[1]+"%";base.appendChild(d)}
+ });
+}
+function newOrder(){
+ var c=CUSTOMERS[Math.floor(Math.random()*CUSTOMERS.length)];
+ $("custFace").textContent=c[0];$("custName").textContent="— "+c[1]+" —";
+ var pool=TOPPINGS.slice(1),order=["cheese"],count=2+Math.floor(Math.random()*3);
+ for(var i=0;i<count;i++){var idx=Math.floor(Math.random()*pool.length);order.push(pool.splice(idx,1)[0].id)}
+ pizza={active:true,order:order,chosen:[],baked:false};
+ $("orderItems").textContent=order.map(function(id){return TOPPINGS.filter(function(t){return t.id===id})[0].e}).join(" ");
+ document.querySelectorAll(".topping").forEach(function(b){b.classList.remove("sel")});
+ drawPizza();
+ $("btnBake").style.display="block";$("btnBake").textContent="🔥 Bake It!";$("btnServe").style.display="none";$("bakeBarWrap").style.display="none";
+ $("pizzaBase").classList.remove("baking");
+ $("pizzaMsg").textContent=c[1]+" is hungry! Tap the toppings on the card! 👆";
+}
+$("btnBake").addEventListener("click",function(){
+ if(!pizza.active){newOrder();return}
+ if(!pizza.chosen.length){$("pizzaMsg").textContent="Add some toppings first! 👆";sfx("boing");return}
+ pizza.baked=true;$("btnBake").style.display="none";
+ var wrap=$("bakeBarWrap"),bar=$("bakeBar");wrap.style.display="block";bar.style.width="0%";
+ $("pizzaBase").classList.add("baking");$("pizzaMsg").textContent="Baking… smell that yummy smell! 🔥";
+ var t0=Date.now(),iv=setInterval(function(){
+   var p=Math.min(100,(Date.now()-t0)/2000*100);bar.style.width=p+"%";
+   if(p>=100){clearInterval(iv);$("pizzaBase").classList.remove("baking");$("btnServe").style.display="block";$("pizzaMsg").textContent="Ding! Hot and bubbly! Serve it! 🍽️";sfx("ding")}
+ },50);
+});
+$("btnServe").addEventListener("click",function(){
+ var miss=pizza.order.filter(function(id){return pizza.chosen.indexOf(id)<0}).length;
+ var extra=pizza.chosen.filter(function(id){return pizza.order.indexOf(id)<0}).length;
+ var wrong=miss+extra,stars,coins;
+ if(wrong===0){stars=3;coins=15}else if(wrong===1){stars=2;coins=10}else{stars=1;coins=6}
+ S.prog.pizza=Math.max(S.prog.pizza,stars);S.served++;pizza.active=false;
+ award(stars,coins,1);sfx("coin");setTimeout(function(){sfx("ding")},200);
+ $("pizzaMsg").textContent="⭐".repeat(stars)+" "+praise()+" +"+coins+" 🪙 +1 🍪 snack!";
+ $("btnServe").style.display="none";$("btnBake").style.display="block";$("btnBake").textContent="🍕 Next Customer!";
+});
+</script>
+<script>
+"use strict";
+/* ================= ABC ORCHARD ================= */
+var WORDS=[
+ {w:"APPLE",e:"🍎",s:"ah"},{w:"CAT",e:"🐱",s:"kuh"},{w:"DOG",e:"🐶",s:"duh"},{w:"EGG",e:"🥚",s:"eh"},
+ {w:"FISH",e:"🐟",s:"fff"},{w:"SUN",e:"☀️",s:"sss"},{w:"PIG",e:"🐷",s:"puh"},{w:"BUS",e:"🚌",s:"buh"},
+ {w:"CAKE",e:"🍰",s:"kuh"},{w:"BEE",e:"🐝",s:"bee"},{w:"COW",e:"🐮",s:"kuh"},{w:"HEN",e:"🐔",s:"huh"},
+ {w:"BAT",e:"🦇",s:"buh"},{w:"MOON",e:"🌙",s:"mmm"},{w:"STAR",e:"⭐",s:"sss"},{w:"FROG",e:"🐸",s:"fff"}];
+var abc={active:false,mode:0,word:null,buildIdx:0,popTarget:"",popGot:0,popNeed:3,lock:false};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function abcWin(){
+ S.abcRounds++;S.prog.abc=Math.min(5,Math.floor(S.abcRounds/2)+1);
+ award(1,8,0);sfx("ding");setTimeout(function(){sfx("coin")},250);
+ $("abcMsg").textContent=praise()+" +8 🪙";abc.active=false;
+ var n=$("btnAbcNext");n.style.display="block";
+}
+function nextAbc(){
+ $("btnAbcNext").style.display="none";$("abcPlayArea").style.display="none";
+ $("abcPic").style.display="block";$("abcWord").style.display="block";$("abcSlots").style.display="none";$("abcChoices").style.display="flex";
+ abc.word=WORDS[Math.floor(Math.random()*WORDS.length)];abc.mode=Math.floor(Math.random()*3);abc.lock=false;abc.active=true;
+ $("abcPic").textContent=abc.word.e;$("abcMsg").textContent="You can do it! 🌟";
+ if(abc.mode===0){ /* first letter */
+   $("abcWord").textContent=abc.word.w;$("abcPrompt").textContent="What letter does "+abc.word.w+" start with? It sounds like '"+abc.word.s+"'!";
+   var first=abc.word.w[0],opts=[first];
+   while(opts.length<4){var L=String.fromCharCode(65+Math.floor(Math.random()*26));if(opts.indexOf(L)<0)opts.push(L)}
+   renderLetterChoices(shuffle(opts),first);
+ }else if(abc.mode===1){ /* build the word */
+   $("abcWord").textContent="";$("abcPrompt").textContent="Build the word for this picture! Tap the letters in order 👆";
+   abc.buildIdx=0;var slots=$("abcSlots");slots.style.display="flex";slots.innerHTML="";
+   abc.word.w.split("").forEach(function(){var d=document.createElement("div");d.className="slot";d.textContent="_";slots.appendChild(d)});
+   var letters=shuffle(abc.word.w.split("").concat([String.fromCharCode(65+Math.floor(Math.random()*26)),String.fromCharCode(65+Math.floor(Math.random()*26))]));
+   var ch=$("abcChoices");ch.innerHTML="";
+   letters.forEach(function(L){
+     var b=document.createElement("button");b.className="letterBtn";b.textContent=L;
+     b.addEventListener("click",function(){
+       if(abc.lock||!abc.active)return;
+       if(L===abc.word.w[abc.buildIdx]){
+         var slot=slots.children[abc.buildIdx];slot.textContent=L;slot.classList.add("filled");abc.buildIdx++;sfx("pop");b.style.visibility="hidden";
+         if(abc.buildIdx>=abc.word.w.length){$("abcWord").textContent=abc.word.w;abcWin()}
+       }else{b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},450);$("abcMsg").textContent="Try again — look at the picture! 💪";sfx("boing")}
+     });
+     ch.appendChild(b);
+   });
+ }else{ /* letter pop */
+   $("abcWord").textContent="";abc.popTarget=abc.word.w[0];abc.popGot=0;
+   $("abcPrompt").textContent="Pop 3 bubbles with the letter '"+abc.popTarget+"'! 🫧";
+   $("abcPic").style.display="none";$("abcChoices").style.display="none";
+   var area=$("abcPlayArea");area.style.display="block";area.innerHTML="";
+   spawnBubbles(area);
+ }
+}
+function renderLetterChoices(opts,correct){
+ var ch=$("abcChoices");ch.innerHTML="";
+ opts.forEach(function(L){
+   var b=document.createElement("button");b.className="letterBtn";b.textContent=L;
+   b.addEventListener("click",function(){
+     if(abc.lock||!abc.active)return;
+     if(L===correct){b.classList.add("right");abc.lock=true;sfx("pop");abcWin()}
+     else{b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},450);$("abcMsg").textContent="So close! Try another one! 💪";sfx("boing")}
+   });
+   ch.appendChild(b);
+ });
+}
+function spawnBubbles(area){
+ var letters=[abc.popTarget,abc.popTarget,abc.popTarget,"B","M","S","P","T","A"];
+ shuffle(letters).forEach(function(L,i){
+   var b=document.createElement("button");b.className="bubble";b.textContent=L;
+   var sz=64+Math.random()*26;b.style.width=sz+"px";b.style.height=sz+"px";b.style.fontSize=(sz*.5)+"px";
+   b.style.left=(4+Math.random()*84)+"%";b.style.top="100%";b.style.animationDuration=(4.5+Math.random()*2.5)+"s";b.style.animationDelay=(i*.55)+"s";
+   b.addEventListener("click",function(){
+     if(!abc.active||b.dataset.done)return;b.dataset.done="1";sfx("pop");b.style.transform="scale(1.5)";b.style.opacity="0";setTimeout(function(){b.remove()},120);
+     if(L===abc.popTarget){abc.popGot++;$("abcMsg").textContent="Pop! "+abc.popGot+" of 3! 🫧";if(abc.popGot>=3)abcWin()}
+   });
+   area.appendChild(b);
+   setTimeout(function(){if(b.parentNode)b.remove()},11000+i*550);
+ });
+}
+$("btnAbcNext").addEventListener("click",function(){nextAbc()});
+</script>
+<script>
+"use strict";
+/* ================= MONSTER MELODY ================= */
+var MONSTERS=[
+ {e:"🐙",n:"Bloop",layer:"bass",d:"low bouncy bass"},
+ {e:"🐤",n:"Pip",layer:"pluck",d:"happy melody notes"},
+ {e:"🦖",n:"Boom",layer:"drums",d:"stompy boom drums"},
+ {e:"🦄",n:"Twinkle",layer:"arp",d:"sparkly twinkles"},
+ {e:"👾",n:"Wobble",layer:"pad",d:"warm wobbly chords"}];
+var stage=$("stage");
+MONSTERS.forEach(function(m){
+ var b=document.createElement("button");b.className="monster";b.dataset.layer=m.layer;
+ b.innerHTML='<span class="mf">'+m.e+'</span><span class="mn">'+m.n+'</span><small>'+m.d+'</small>';
+ b.addEventListener("click",function(){
+   audio();startSeq();
+   layers[m.layer]=!layers[m.layer];b.classList.toggle("on",layers[m.layer]);
+   if(layers[m.layer])sfx("sparkle");
+   var on=MONSTERS.filter(function(x){return layers[x.layer]}).length;
+   $("musicMsg").textContent=on===0?"The stage is quiet… tap a monster! 👆":on===5?"EVERYBODY is singing! 🌟🌟🌟":"🎶 "+on+" monster"+(on>1?"s":"")+" singing! Tap more to layer the song!";
+ });
+ stage.appendChild(b);
+});
+var dots=$("beatDots");for(var di=0;di<8;di++){var dd=document.createElement("div");dd.className="bdot";dots.appendChild(dd)}
+$("btnAllOn").addEventListener("click",function(){audio();startSeq();MONSTERS.forEach(function(m){layers[m.layer]=true});syncMonsters();sfx("ding");$("musicMsg").textContent="EVERYBODY is singing! 🌟🌟🌟"});
+$("btnAllOff").addEventListener("click",function(){MONSTERS.forEach(function(m){layers[m.layer]=false});syncMonsters();$("musicMsg").textContent="Shhh… the monsters are resting. Tap one to start again! 👆"});
+$("btnSurprise").addEventListener("click",function(){audio();startSeq();MONSTERS.forEach(function(m){layers[m.layer]=Math.random()<.55});if(!anyLayer())layers.pluck=true;syncMonsters();sfx("sparkle");$("musicMsg").textContent="🎲 Surprise song! Listen to that mix!"});
+function syncMonsters(){document.querySelectorAll(".monster").forEach(function(b){b.classList.toggle("on",!!layers[b.dataset.layer])})}
+$("btnSaveSong").addEventListener("click",function(){
+ var on=MONSTERS.filter(function(x){return layers[x.layer]}).length;
+ if(on<2){$("musicMsg").textContent="Add at least 2 monsters to save a song! 👆";sfx("boing");return}
+ S.songsSaved++;S.prog.music=Math.min(5,S.songsSaved);
+ award(2,12,0);sfx("ding");setTimeout(function(){sfx("coin")},250);
+ $("musicMsg").textContent="💾 Song saved! "+praise()+" +2 ⭐ +12 🪙 (Songs saved: "+S.songsSaved+")";
+});
+/* ================= MISCHIEF CAT ================= */
+var SHELF_ITEMS=["🏺","☕","🪴","📚","🕰️","🖼️","🧸","🏆","🍶","🎁","🪆","🔮"];
+var mis={points:0,combo:0,lastTap:0,level:1,meter:0};
+var scene=$("mischiefScene"),cat=$("theCat");
+var shelfRows=[];
+function buildShelves(){
+ shelfRows.forEach(function(r){r.remove()});shelfRows=[];
+ for(var r=0;r<3;r++){
+   var row=document.createElement("div");row.className="shelfRow";
+   var board=document.createElement("div");board.className="shelfBoard";row.appendChild(board);
+   var n=3+((r+mis.level)%2);
+   for(var i=0;i<n;i++){
+     var b=document.createElement("button");b.className="sitem";b.textContent=SHELF_ITEMS[Math.floor(Math.random()*SHELF_ITEMS.length)];
+     b.style.left=(6+i*(86/n)+Math.random()*4)+"%";b.dataset.row=r;
+     (function(btn){btn.addEventListener("click",function(){knock(btn)})})(b);
+     row.appendChild(b);
+   }
+   scene.insertBefore(row,cat);shelfRows.push(row);
+ }
+ moveCat(1,60);
+}
+function moveCat(row,leftPct){
+ var sceneH=scene.clientHeight||420;
+ cat.style.bottom=(sceneH-((row+1)*124)+58)+"px";cat.style.left=leftPct+"%";
+}
+function knock(btn){
+ if(btn.classList.contains("falling"))return;
+ var now=Date.now();
+ mis.combo=(now-mis.lastTap<1600)?Math.min(9,mis.combo+1):1;mis.lastTap=now;
+ var pts=10*mis.combo;mis.points+=pts;mis.meter+=pts;
+ var row=parseInt(btn.dataset.row||"1",10);
+ var rect=btn.getBoundingClientRect(),srect=scene.getBoundingClientRect();
+ moveCat(row,Math.max(2,Math.min(88,(rect.left-srect.left)/srect.width*100-6)));
+ cat.textContent="🐾";sfx("meow");
+ setTimeout(function(){
+   btn.classList.add("falling");sfx("thud");
+   setTimeout(function(){sfx("boing");burst(rect.left+20,rect.top+90)},480);
+   setTimeout(function(){btn.classList.remove("falling");btn.textContent=SHELF_ITEMS[Math.floor(Math.random()*SHELF_ITEMS.length)]},1400);
+   cat.textContent="😼";
+ },180);
+ $("mPoints").textContent=mis.points;$("mCombo").textContent=mis.combo;
+ $("mischiefMsg").textContent=mis.combo>=4?"🔥 COMBO x"+mis.combo+"! The cat is SO proud! +"+pts+" pts":"Boing! +"+pts+" pts — it landed on the pillow! 🛋️";
+ if(mis.meter>=100){
+   mis.meter=0;mis.level++;S.prog.mischief=Math.min(5,mis.level-1);S.giggleLevel=mis.level;
+   award(2,10,1);sfx("ding");
+   $("mLevel").textContent=mis.level;$("mischiefMsg").textContent="🎈 GIGGLE LEVEL "+mis.level+"! +2 ⭐ +10 🪙 +1 🍪 — new shelf goodies!";
+   buildShelves();
+ }
+ $("meterFill").style.width=mis.meter+"%";
+}
+/* ================= FRIENDS + SHOP ================= */
+var PETS=["🐶","🐱","🐰","🦊","🐼","🐸","🦄","🐨"];
+var SHOP={
+ hats:[{e:"🎩",n:"Fancy Hat",p:15},{e:"👑",n:"Royal Crown",p:40},{e:"🎀",n:"Big Bow",p:12},{e:"🧢",n:"Cool Cap",p:10},{e:"🌸",n:"Flower",p:8},{e:"⭐",n:"Star Clip",p:20},{e:"🎉",n:"Party Hat",p:18},{e:"🍓",n:"Berry Hat",p:25}],
+ outfits:[{e:"👕",n:"Blue Tee",p:15},{e:"🎽",n:"Sport Top",p:14},{e:"👗",n:"Party Dress",p:30},{e:"🧣",n:"Cozy Scarf",p:12},{e:"🕶️",n:"Cool Shades",p:16},{e:"🦸",n:"Hero Cape",p:35},{e:"🌈",n:"Rainbow Sash",p:22},{e:"💤",n:"Pajamas",p:18}],
+ room:[{e:"🪴",n:"Plant Pal",p:10,wall:""},{e:"🛋️",n:"Comfy Couch",p:28,wall:""},{e:"💡",n:"Glow Lamp",p:14,wall:""},{e:"🖼️",n:"Fun Poster",p:9,wall:""},{e:"🧸",n:"Teddy Corner",p:16,wall:""},{e:"🎈",n:"Balloon Bunch",p:11,wall:""},{e:"🩷",n:"Pink Walls",p:20,wall:"#fbc2eb"},{e:"💙",n:"Sky Walls",p:20,wall:"#a2d2ff"},{e:"💚",n:"Mint Walls",p:20,wall:"#b9fbc0"},{e:"💛",n:"Sunny Walls",p:20,wall:"#fdffb6"}]};
+var shopTab="hats";
+var pickRow=$("petPickRow");
+PETS.forEach(function(p){
+ var b=document.createElement("button");b.className="petPick";b.textContent=p;
+ b.addEventListener("click",function(){S.pet=p;save();renderFriends();sfx("sparkle");$("friendMsg").textContent="You picked "+p+"! What a cutie! 💜"});
+ pickRow.appendChild(b);
+});
+document.querySelectorAll("[data-shop]").forEach(function(b){b.addEventListener("click",function(){shopTab=b.getAttribute("data-shop");document.querySelectorAll("[data-shop]").forEach(function(x){x.classList.toggle("sel",x===b)});renderShop();sfx("pop")})});
+$("petNameInput").addEventListener("change",function(){S.petName=this.value.trim()||"Sprinkles";save();refreshUI(false);$("friendMsg").textContent="Hello, "+S.petName+"! 👋"});
+function renderFriends(){
+ $("petEmoji").textContent=S.pet;$("petHat").textContent=S.hat;$("petOutfit").textContent=S.outfit;
+ $("petNameInput").value=S.petName;
+ document.querySelectorAll(".petPick").forEach(function(b){b.classList.toggle("sel",b.textContent===S.pet)});
+ $("roomView").style.background="linear-gradient(180deg,"+S.wall+" 0 72%,#d4a373 72% 100%)";
+ $("happyFill").style.width=Math.min(100,S.happy)+"%";
+ var decos=$("roomDecos");decos.innerHTML="";
+ var placed=S.decos.filter(function(id){return id.indexOf("deco:")===0}).map(function(id){return id.slice(5)});
+ var spots=[[4,12],[82,10],[6,58],[84,56],[42,6],[64,60]];
+ placed.slice(0,6).forEach(function(e,i){var d=document.createElement("div");d.className="rdeco";d.textContent=e;d.style.left=spots[i][0]+"%";d.style.top=spots[i][1]+"%";decos.appendChild(d)});
+ renderShop();refreshUI(false);
+}
+function renderShop(){
+ var grid=$("shopGrid");grid.innerHTML="";
+ SHOP[shopTab].forEach(function(item){
+   var key=shopTab+":"+item.e,owned=S.owned.indexOf(key)>=0;
+   var equipped=(shopTab==="hats"&&S.hat===item.e)||(shopTab==="outfits"&&S.outfit===item.e)||(shopTab==="room"&&(item.wall?S.wall===item.wall:S.decos.indexOf("deco:"+item.e)>=0));
+   var div=document.createElement("div");div.className="shopItem";
+   div.innerHTML='<span class="si">'+item.e+'</span><span class="sn">'+item.n+'</span>';
+   var b=document.createElement("button");
+   if(equipped){b.textContent="✔️ On!";b.className="equipped"}
+   else if(owned){b.textContent="Put On";b.className="equip"}
+   else{b.textContent="🪙 "+item.p;if(S.coins<item.p)b.disabled=true}
+   b.addEventListener("click",function(){
+     if(equipped){ /* take off */
+       if(shopTab==="hats")S.hat="";else if(shopTab==="outfits")S.outfit="";else if(item.wall)S.wall="#fbc2eb";else S.decos=S.decos.filter(function(d){return d!=="deco:"+item.e});
+       save();renderFriends();sfx("pop");return;
+     }
+     if(!owned){if(S.coins<item.p)return;S.coins-=item.p;S.owned.push(key);sfx("coin")}
+     if(shopTab==="hats")S.hat=item.e;else if(shopTab==="outfits")S.outfit=item.e;
+     else if(item.wall)S.wall=item.wall;else if(S.decos.indexOf("deco:"+item.e)<0)S.decos.push("deco:"+item.e);
+     save();renderFriends();sfx("sparkle");$("friendMsg").textContent=item.n+" — looking GREAT! ✨";
+   });
+   div.appendChild(b);grid.appendChild(div);
+ });
+}
+function flyHearts(){
+ var h=$("hearts");h.innerHTML="";
+ for(var i=0;i<5;i++){var s=document.createElement("span");s.className="heartFly";s.textContent="💖";s.style.left=(i*26-52)+"px";s.style.animationDelay=(i*.12)+"s";h.appendChild(s)}
+ setTimeout(function(){h.innerHTML=""},1800);
+}
+$("btnFeed").addEventListener("click",function(){
+ if(S.snacks<=0){$("friendMsg").textContent="No snacks left! Play Pizza, ABC or Mischief Cat to earn 🍪!";sfx("boing");return}
+ S.snacks--;S.happy=Math.min(100,S.happy+14);save();sfx("nom");flyHearts();refreshUI(false);renderFriends();
+ $("friendMsg").textContent="Nom nom nom! "+S.petName+" LOVES snacks! 💖 Happy +14";
+});
+$("btnPlay").addEventListener("click",function(){
+ S.happy=Math.min(100,S.happy+8);save();sfx("boing");flyHearts();
+ var f=$("petFace");f.classList.remove("wiggle");void f.offsetWidth;f.classList.add("wiggle");
+ $("friendMsg").textContent="Bounce bounce! Playtime is the BEST time! 🎾 Happy +8";renderFriends();
+});
+$("btnNap").addEventListener("click",function(){
+ $("friendMsg").textContent="Shhh… "+S.petName+" is dreaming of pizza… 💤🍕";sfx("sparkle");
+ var f=$("petFace");f.style.opacity=".55";setTimeout(function(){f.style.opacity="1";S.happy=Math.min(100,S.happy+5);save();renderFriends();$("friendMsg").textContent="Yawn! All rested and happy! 🌞 Happy +5"},2200);
+});
+/* ================= INIT ================= */
+mis.level=S.giggleLevel||1;$("mLevel").textContent=mis.level;
+refreshUI(false);renderFriends();buildShelves();newOrder();
+setHubGroove(true);
+</script>
+</body>
+</html>
