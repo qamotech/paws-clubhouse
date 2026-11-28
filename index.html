@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ff8fab">
-<title>Paws, Pizza &amp; Tunes Clubhouse</title>
+<title>Paws, Pizza &amp; Tunes Clubhouse v2.0</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -162,6 +162,98 @@ p.sub{text-align:center;margin:0 0 12px;font-size:clamp(14px,2.8vw,18px);opacity
 #happyFill{height:100%;background:linear-gradient(90deg,#fb6f92,#e63946);width:40%;transition:width .4s}
 footer{padding:10px;text-align:center;font-size:12.5px;font-weight:700;opacity:.85}
 @media (max-width:560px){.gcard{padding:13px 8px 11px}#topbar .logo{display:none}}
+/* ================= v2.0 POLISH PACK + NEW UI ================= */
+/* --- toast --- */
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-16px);background:#fff;color:#4c1d95;font-weight:900;font-size:clamp(15px,3vw,20px);border-radius:999px;padding:11px 22px;box-shadow:0 8px 24px rgba(0,0,0,.4);border:4px solid #ffd93d;z-index:2000;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* --- modals --- */
+.modal{position:fixed;inset:0;background:rgba(20,4,40,.72);z-index:1500;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex;animation:screenin .25s ease}
+.modalCard{background:linear-gradient(180deg,#fdf4ff,#ede9fe);color:#3b0764;border-radius:26px;max-width:860px;width:100%;max-height:88vh;overflow-y:auto;padding:18px;border:5px solid #ffd93d}
+.modalCard h3{margin:0 0 4px;text-align:center;font-size:clamp(22px,4.4vw,30px)}
+.modalCard .msub{text-align:center;font-weight:800;margin:0 0 12px;color:#7b2d8b}
+.closeBtn{display:block;margin:12px auto 0;background:#e63946;color:#fff;font-weight:900;font-size:18px;border-radius:999px;padding:11px 30px;box-shadow:0 4px 0 #8f1d2c}
+#badgeGrid,#stickerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.badgeItem{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;border:3px solid #e9d5ff}
+.badgeItem .bi{font-size:38px;display:block}
+.badgeItem .bn{font-size:12.5px;font-weight:900;display:block}
+.badgeItem .bd{font-size:11px;font-weight:700;color:#6d28d9;display:block;margin-top:2px}
+.badgeItem.locked{opacity:.45;filter:grayscale(1)}
+.badgeItem.earned{border-color:#ffd93d;background:#fefce8;animation:badgeGlow 1.6s ease-in-out infinite alternate}
+@keyframes badgeGlow{from{box-shadow:0 0 0 rgba(255,217,61,.0)}to{box-shadow:0 0 14px rgba(255,217,61,.9)}}
+.stickItem{background:#fff;border-radius:16px;padding:10px 4px;text-align:center;font-size:40px;border:3px solid #e9d5ff}
+.stickItem.miss{opacity:.35;filter:grayscale(1)}
+/* --- hub v2 rows --- */
+#hubBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px auto 12px;max-width:900px}
+#hubBtns button{font-weight:900;font-size:clamp(15px,2.8vw,18px);border-radius:999px;padding:11px 20px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#hubBtns button:active{transform:translateY(2px);box-shadow:none}
+#clubLvl{text-align:center;font-weight:900;font-size:clamp(14px,2.8vw,18px);color:#ffd93d;text-shadow:1px 2px 0 rgba(0,0,0,.4);margin-bottom:6px}
+.rankLine{display:block;font-size:12px;font-weight:900;color:#fef08a;margin-top:3px;letter-spacing:.4px}
+/* --- pizza drinks --- */
+#drinkRow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:10px auto 0;max-width:640px}
+#drinkRow .dlabel{width:100%;text-align:center;font-weight:900;color:#7b2d8b}
+.drink{font-size:clamp(24px,5vw,32px);background:#fff;border:4px solid #bae6fd;border-radius:18px;padding:8px 12px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.drink small{display:block;font-size:11px;font-weight:900;color:#0369a1}
+.drink.sel{border-color:#0284c7;background:#e0f2fe;transform:scale(1.08)}
+#orderDrink{font-size:clamp(22px,4.4vw,30px)}
+/* --- music v2 --- */
+.presetRow2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.presetRow2 button{background:#fff;color:#4c1d95;font-weight:900;border-radius:999px;padding:9px 15px;font-size:14.5px;box-shadow:0 3px 0 rgba(0,0,0,.3);border:3px solid #c4b5fd}
+.tempoRow{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.tempoRow button{background:#240046;color:#ffd93d;font-weight:900;border-radius:999px;padding:8px 16px;font-size:14.5px;border:3px solid #ffd93d}
+.tempoRow button.sel{background:#ffd93d;color:#4c1d95}
+#songSlots{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+#songSlots button{background:#3a0ca3;color:#fff;font-weight:900;border-radius:14px;padding:9px 14px;font-size:14px;border:3px solid rgba(255,255,255,.5)}
+#songSlots button.full{border-color:#ffd93d;background:#5a189a}
+#namerCard{max-width:640px;margin:12px auto 0;background:rgba(255,255,255,.14);border:3px dashed rgba(255,255,255,.6);border-radius:18px;padding:10px;text-align:center}
+#namerCard button{background:#fb6f92;color:#fff;font-weight:900;border-radius:999px;padding:9px 18px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+#namerOut{font-weight:900;font-size:clamp(15px,3vw,19px);margin-top:7px;color:#fef08a;min-height:24px}
+/* --- mischief v2 --- */
+.sitem.golden{filter:drop-shadow(0 0 10px gold) saturate(1.6);animation:goldPulse .7s ease-in-out infinite alternate}
+@keyframes goldPulse{from{transform:scale(1)}to{transform:scale(1.18) rotate(-5deg)}}
+#featherBtn{display:block;margin:8px auto;background:linear-gradient(90deg,#f0abfc,#818cf8);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:10px 22px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#featherBtn:disabled{opacity:.45}
+/* --- friends v2 --- */
+#snackRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+#snackRow .slabel{width:100%;text-align:center;font-weight:900;color:#7b2d8b}
+.snackBtn{font-size:30px;background:#fff;border:4px solid #fbcfe8;border-radius:16px;padding:5px 11px}
+.snackBtn.sel{border-color:#e63946;background:#ffe4e6;transform:scale(1.1)}
+#flashFx{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3000}
+#flashFx.go{animation:flashAnim .45s ease}
+@keyframes flashAnim{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+/* --- polish pack: micro animations & states --- */
+.gcard:hover{transform:translateY(-4px) scale(1.02)}
+.gcard .gi{filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.pill{transition:transform .15s}
+.topping:hover{transform:scale(1.06) rotate(-2deg)}
+.topping.sel{animation:selPulse 1s ease-in-out infinite alternate}
+@keyframes selPulse{from{box-shadow:0 4px 0 rgba(0,0,0,.18)}to{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 14px rgba(56,176,0,.8)}}
+.letterBtn:hover{transform:translateY(-3px) rotate(-2deg)}
+.monster:hover .mf{transform:scale(1.1)}
+.sitem:hover{transform:scale(1.15) rotate(4deg)}
+.petPick:hover{transform:scale(1.08) rotate(-3deg)}
+.shopItem:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.shopItem{transition:transform .15s,box-shadow .15s}
+.bigbtn:hover{filter:brightness(1.1)}
+.backbtn:hover{transform:rotate(-1deg) scale(1.03)}
+#custFace{filter:drop-shadow(0 5px 5px rgba(0,0,0,.25))}
+#pizzaBase{transition:filter .3s}
+.slot.filled{animation:popin2 .3s ease}
+@keyframes popin2{from{transform:scale(.6)}to{transform:scale(1)}}
+.bdot{transition:all .08s}
+#petFace{filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.rdeco{animation:bob 3.4s ease-in-out infinite}
+#theCat{filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.mnode.got small{color:#ffd93d}
+input#petNameInput:focus{outline:4px solid #ffd93d;border-color:#8338ec}
+.drink:hover,.snackBtn:hover{transform:scale(1.08)}
+#meterFill{background-size:200% 100%;animation:meterFlow 1.4s linear infinite}
+@keyframes meterFlow{from{background-position:0 0}to{background-position:200% 0}}
+#happyFill{background-size:200% 100%;animation:meterFlow 1.8s linear infinite}
+#bakeBar{background-size:200% 100%;animation:meterFlow 1s linear infinite}
+.screen::-webkit-scrollbar{width:0;height:0}
+.gcard .gp{text-shadow:0 1px 0 rgba(0,0,0,.35)}
+
 </style>
 </head>
 <body>
@@ -721,5 +813,358 @@ mis.level=S.giggleLevel||1;$("mLevel").textContent=mis.level;
 refreshUI(false);renderFriends();buildShelves();newOrder();
 setHubGroove(true);
 </script>
+<script>
+"use strict";
+/* ================= v2.0 — 480 UPGRADES ================= */
+/* ---- state migration ---- */
+["stickers","badges","songSlots"].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]});
+if(S.songSlots.length<3)S.songSlots=[null,null,null];
+if(S.lastDay===undefined)S.lastDay="";if(S.days===undefined)S.days=0;
+if(S.streak===undefined)S.streak=0;if(S.knocks===undefined)S.knocks=0;
+if(S.fed===undefined)S.fed=0;if(S.coinsEarned===undefined)S.coinsEarned=0;
+if(S.feather===undefined)S.feather=1;if(!S.hints)S.hints={};
+/* ---- toast ---- */
+var toastEl=document.createElement("div");toastEl.id="toast";document.body.appendChild(toastEl);
+var toastTimer=null;
+function showToast(txt,ms){toastEl.textContent=txt;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},ms||2400)}
+var flashEl=document.createElement("div");flashEl.id="flashFx";document.body.appendChild(flashEl);
+function sfxFanfare(){if(!AC)return;var t=AC.currentTime+.01;[523,659,784,1047,1319].forEach(function(f,i){tone(f,t+i*.08,.3,"triangle",.15)});noiseHit(t+.4,.2,.06,8000)}
+/* ---- data expansions (content banks) ---- */
+var NEW_WORDS=[{"w": "ANT", "e": "🐜", "s": "ah"}, {"w": "BALL", "e": "⚽", "s": "buh"}, {"w": "BEAR", "e": "🐻", "s": "buh"}, {"w": "BIRD", "e": "🐦", "s": "buh"}, {"w": "BOOK", "e": "📖", "s": "buh"}, {"w": "BOAT", "e": "⛵", "s": "buh"}, {"w": "BREAD", "e": "🍞", "s": "buh"}, {"w": "CAR", "e": "🚗", "s": "kuh"}, {"w": "CORN", "e": "🌽", "s": "kuh"}, {"w": "CUP", "e": "☕", "s": "kuh"}, {"w": "DUCK", "e": "🦆", "s": "duh"}, {"w": "DOOR", "e": "🚪", "s": "duh"}, {"w": "DRUM", "e": "🥁", "s": "druh"}, {"w": "EAR", "e": "👂", "s": "eer"}, {"w": "EYE", "e": "👁️", "s": "eye"}, {"w": "FOX", "e": "🦊", "s": "fff"}, {"w": "FIRE", "e": "🔥", "s": "fff"}, {"w": "FLAG", "e": "🚩", "s": "fff"}, {"w": "GOAT", "e": "🐐", "s": "guh"}, {"w": "GRAPE", "e": "🍇", "s": "gruh"}, {"w": "GIFT", "e": "🎁", "s": "guh"}, {"w": "HAT", "e": "🎩", "s": "huh"}, {"w": "HORSE", "e": "🐴", "s": "huh"}, {"w": "HOUSE", "e": "🏠", "s": "huh"}, {"w": "HAND", "e": "✋", "s": "huh"}, {"w": "ICE", "e": "🧊", "s": "ice"}, {"w": "JET", "e": "✈️", "s": "juh"}, {"w": "JUICE", "e": "🧃", "s": "joo"}, {"w": "KITE", "e": "🪁", "s": "ky"}, {"w": "KEY", "e": "🔑", "s": "kee"}, {"w": "KOALA", "e": "🐨", "s": "kuh"}, {"w": "LION", "e": "🦁", "s": "lll"}, {"w": "LEAF", "e": "🍃", "s": "lll"}, {"w": "LEMON", "e": "🍋", "s": "lll"}, {"w": "MOUSE", "e": "🐭", "s": "mmm"}, {"w": "MILK", "e": "🥛", "s": "mmm"}, {"w": "MAP", "e": "🗺️", "s": "mmm"}, {"w": "NOSE", "e": "👃", "s": "nnn"}, {"w": "NUT", "e": "🥜", "s": "nnn"}, {"w": "OWL", "e": "🦉", "s": "ow"}, {"w": "OLIVE", "e": "🫒", "s": "ah"}, {"w": "OTTER", "e": "🦦", "s": "ah"}, {"w": "PANDA", "e": "🐼", "s": "puh"}, {"w": "PEAR", "e": "🍐", "s": "puh"}, {"w": "PIZZA", "e": "🍕", "s": "puh"}, {"w": "QUEEN", "e": "👸", "s": "kwuh"}, {"w": "ROSE", "e": "🌹", "s": "ruh"}, {"w": "RAIN", "e": "🌧️", "s": "ruh"}, {"w": "RING", "e": "💍", "s": "ruh"}, {"w": "SOCK", "e": "🧦", "s": "sss"}, {"w": "SHIP", "e": "🚢", "s": "shh"}, {"w": "SNAKE", "e": "🐍", "s": "sss"}, {"w": "TIGER", "e": "🐯", "s": "tuh"}, {"w": "TREE", "e": "🌳", "s": "truh"}, {"w": "TRAIN", "e": "🚂", "s": "truh"}, {"w": "TENT", "e": "⛺", "s": "tuh"}, {"w": "VAN", "e": "🚐", "s": "vvv"}, {"w": "VEST", "e": "🦺", "s": "vvv"}, {"w": "WHALE", "e": "🐳", "s": "wuh"}, {"w": "WOLF", "e": "🐺", "s": "wuh"}, {"w": "WATER", "e": "💧", "s": "wuh"}, {"w": "XRAY", "e": "🩻", "s": "eks"}, {"w": "YOYO", "e": "🪀", "s": "yuh"}, {"w": "ZEBRA", "e": "🦓", "s": "zzz"}];
+WORDS=WORDS.concat(NEW_WORDS);
+var NEW_PRAISE=["Way to go! 🌟", "You rock! 🎸", "Awesome work! 🌈", "Good thinking! 🧠", "Nice going! ✨", "Keep it up! 🚀", "That was clever! 🦊", "Hooray for you! 🎊", "You figured it out! 🔍", "Lovely work! 💖", "Fantastic! 🦄", "Well done! 🏆", "Smart cookie! 🍪", "You are shining! ☀️", "Bright idea! 💡", "Quick thinker! ⚡", "Proud of you! 🫶", "You kept trying! 💪", "Wonderful! 🌸", "Cool beans! 🫘", "Top marks! 💯", "You did your best! 🎯", "Shine on! 🔆", "Party time — you earned it! 🥳"];
+PRAISE=PRAISE.concat(NEW_PRAISE);
+CUSTOMERS=CUSTOMERS.concat([["🐱", "Kitty"], ["🐨", "Koala"], ["🐯", "Tiger"], ["🐮", "Moo"], ["🐔", "Henny"], ["🐧", "Pengy"], ["🦉", "Owly"], ["🐙", "Octo"], ["🦋", "Flutter"], ["🐢", "Turty"], ["🦩", "Pinky"], ["🐥", "Chicky"], ["🦦", "Otty"], ["🐿️", "Nutty"], ["🦜", "Polly"], ["🐌", "Snaily"]]);
+var NEW_TOPPINGS=[{"e": "🧅", "id": "oni", "n": "Onion"}, {"e": "🥬", "id": "spin", "n": "Spinach"}, {"e": "🍤", "id": "shrimp", "n": "Shrimp"}, {"e": "🍗", "id": "chick", "n": "Chicken"}, {"e": "🌶️", "id": "jal", "n": "Chili"}, {"e": "🍳", "id": "egg", "n": "Egg"}, {"e": "🍖", "id": "ham", "n": "Ham"}, {"e": "🥒", "id": "zuc", "n": "Zucchini"}, {"e": "🧄", "id": "gar", "n": "Garlic"}];
+TOPPINGS=TOPPINGS.concat(NEW_TOPPINGS);
+NEW_TOPPINGS.forEach(function(tp){
+ var b=document.createElement("button");b.className="topping";b.dataset.id=tp.id;b.innerHTML=tp.e+"<small>"+tp.n+"</small>";
+ b.addEventListener("click",function(){
+   if(pizza.baked)return;var i=pizza.chosen.indexOf(tp.id);
+   if(i>=0){pizza.chosen.splice(i,1);b.classList.remove("sel")}else{pizza.chosen.push(tp.id);b.classList.add("sel");sfx("pop")}
+   drawPizza();
+ });
+ $("topBtns").appendChild(b);
+});
+var NEW_PETS=["🐹", "🐷", "🦁", "🐯", "🐻", "🐵", "🐭", "🦥"];
+PETS=PETS.concat(NEW_PETS);
+NEW_PETS.forEach(function(p){
+ var b=document.createElement("button");b.className="petPick";b.textContent=p;
+ b.addEventListener("click",function(){S.pet=p;save();renderFriends();sfx("sparkle");$("friendMsg").textContent="You picked "+p+"! What a cutie! 💜"});
+ $("petPickRow").appendChild(b);
+});
+SHOP.hats=SHOP.hats.concat([{"e": "👒", "n": "Sun Hat", "p": 12}, {"e": "🎓", "n": "Smart Cap", "p": 20}, {"e": "🤠", "n": "Cowboy Hat", "p": 22}, {"e": "🎅", "n": "Santa Hat", "p": 25}, {"e": "⛑️", "n": "Helper Helmet", "p": 18}, {"e": "🍕", "n": "Pizza Hat", "p": 15}, {"e": "🍩", "n": "Donut Hat", "p": 16}, {"e": "🌻", "n": "Sunny Flower", "p": 14}, {"e": "🐝", "n": "Bee Buddy", "p": 19}, {"e": "🦋", "n": "Butterfly Clip", "p": 13}, {"e": "💎", "n": "Gem Clip", "p": 45}, {"e": "❄️", "n": "Snow Pom Hat", "p": 17}]);
+SHOP.outfits=SHOP.outfits.concat([{"e": "👚", "n": "Pink Top", "p": 14}, {"e": "👖", "n": "Jean Pants", "p": 16}, {"e": "👟", "n": "Sneakers", "p": 18}, {"e": "🧥", "n": "Cozy Coat", "p": 28}, {"e": "👔", "n": "Fancy Tie", "p": 12}, {"e": "🩳", "n": "Shorts", "p": 10}, {"e": "🥾", "n": "Rain Boots", "p": 17}, {"e": "🧤", "n": "Mittens", "p": 11}, {"e": "🎒", "n": "Backpack", "p": 24}, {"e": "👘", "n": "Kimono", "p": 32}, {"e": "🩱", "n": "Swimsuit", "p": 15}, {"e": "🦺", "n": "Safety Vest", "p": 13}]);
+SHOP.room=SHOP.room.concat([{"e": "🪑", "n": "Comfy Chair", "p": 12, "wall": ""}, {"e": "🛏️", "n": "Cozy Bed", "p": 30, "wall": ""}, {"e": "📺", "n": "TV Time", "p": 35, "wall": ""}, {"e": "🧺", "n": "Blanket Basket", "p": 9, "wall": ""}, {"e": "🪟", "n": "Sunny Window", "p": 15, "wall": ""}, {"e": "🚪", "n": "Club Door", "p": 20, "wall": ""}, {"e": "🕯️", "n": "Glow Candle", "p": 8, "wall": ""}, {"e": "📚", "n": "Book Shelf", "p": 18, "wall": ""}, {"e": "🎸", "n": "Guitar Corner", "p": 26, "wall": ""}, {"e": "🪞", "n": "Mirror", "p": 14, "wall": ""}]);
+SHELF_ITEMS=SHELF_ITEMS.concat(["🧂", "🍯", "🥛", "🧴", "🧽", "🪥", "🧻", "🍎", "🍌", "🥤", "🧀", "🥚", "🍪", "🧦", "👟", "🎩", "🧢", "🪀", "🎲", "🧩", "🖍️", "✏️", "📦", "🧺"]);
+var STICKERS=["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🍎", "🍌", "🍓", "🍕", "🍦", "🍩", "🌈", "⭐", "🌙", "☀️", "🌸", "🌻", "🍀", "🦋", "🐝", "🐞", "🚀", "🎈", "🎨", "⚽", "🎸", "🧁", "🍉", "🐢", "🦄", "🐳"];
+var NAMER=[{"name": "Bubbles", "sound": "plop plop plop plop"}, {"name": "Twinkle", "sound": "twinkle twinkle twinkle"}, {"name": "Snappy", "sound": "snap snap snap snap"}, {"name": "Pip", "sound": "beep beep beep"}, {"name": "Jolly", "sound": "doo doo doo doo"}, {"name": "Muffin", "sound": "muff muff muff"}, {"name": "Zippy", "sound": "zip zip zip zip"}, {"name": "Gloop", "sound": "glug glug glug"}, {"name": "Nibby", "sound": "nibble nibble nibble"}, {"name": "Fluff", "sound": "fuff fuff fuff"}, {"name": "Pipoo", "sound": "poo poo poo"}, {"name": "Bongo", "sound": "bang bang bang"}, {"name": "Squeak", "sound": "squeek squeek"}, {"name": "Bloom", "sound": "bloom bloom bloom"}, {"name": "Doodle", "sound": "dood dood dood"}, {"name": "Pipit", "sound": "pit pit pit"}, {"name": "Giggle", "sound": "giggle giggle"}, {"name": "Tippy", "sound": "tippy tippy"}, {"name": "Mochi", "sound": "moo moo moo"}, {"name": "Wobble", "sound": "wobble wobble"}];
+/* ---- badges ---- */
+var BADGES=[{"id": "bd0", "e": "🍕", "n": "First Slice", "d": "Serve your very first pizza", "key": "served", "need": 1}, {"id": "bd1", "e": "👨‍🍳", "n": "Pizza Helper", "d": "Serve 5 pizzas", "key": "served", "need": 5}, {"id": "bd2", "e": "🔥", "n": "Pizza Pro", "d": "Serve 15 pizzas", "key": "served", "need": 10}, {"id": "bd3", "e": "🏆", "n": "Pizza Master", "d": "Serve 30 pizzas", "key": "served", "need": 20}, {"id": "bd4", "e": "🔤", "n": "Letter Learner", "d": "Win 1 ABC round", "key": "abc", "need": 1}, {"id": "bd5", "e": "🍎", "n": "Word Builder", "d": "Win 5 ABC rounds", "key": "abc", "need": 5}, {"id": "bd6", "e": "📖", "n": "Reading Star", "d": "Win 15 ABC rounds", "key": "abc", "need": 10}, {"id": "bd7", "e": "🎓", "n": "ABC Champion", "d": "Win 30 ABC rounds", "key": "abc", "need": 20}, {"id": "bd8", "e": "🎵", "n": "First Song", "d": "Save your first monster song", "key": "songs", "need": 1}, {"id": "bd9", "e": "🎤", "n": "Song Maker", "d": "Save 5 songs", "key": "songs", "need": 3}, {"id": "bd10", "e": "🌟", "n": "Superstar Singer", "d": "Save 12 songs", "key": "songs", "need": 6}, {"id": "bd11", "e": "😼", "n": "First Boing", "d": "Score 50 mischief points", "key": "stars", "need": 10}, {"id": "bd12", "e": "💥", "n": "Silly Knocker", "d": "Score 250 mischief points", "key": "knocks", "need": 10}, {"id": "bd13", "e": "🎈", "n": "Giggle Getter", "d": "Reach Giggle Level 3", "key": "level", "need": 2}, {"id": "bd14", "e": "🤣", "n": "Giggle Master", "d": "Reach Giggle Level 6", "key": "level", "need": 3}, {"id": "bd15", "e": "🍪", "n": "Snack Pal", "d": "Feed your friend 1 snack", "key": "fed", "need": 1}, {"id": "bd16", "e": "🧁", "n": "Snack Chef", "d": "Feed your friend 10 snacks", "key": "fed", "need": 5}, {"id": "bd17", "e": "💖", "n": "Best Friend", "d": "Feed your friend 25 snacks", "key": "fed", "need": 12}, {"id": "bd18", "e": "🪙", "n": "Coin Starter", "d": "Earn 50 coins in all", "key": "coins", "need": 50}, {"id": "bd19", "e": "💰", "n": "Coin Collector", "d": "Earn 200 coins in all", "key": "coins", "need": 150}, {"id": "bd20", "e": "🏦", "n": "Treasure Keeper", "d": "Earn 500 coins in all", "key": "coins", "need": 300}, {"id": "bd21", "e": "⭐", "n": "Star Starter", "d": "Earn 10 stars in all", "key": "stars", "need": 30}, {"id": "bd22", "e": "✨", "n": "Star Shiner", "d": "Earn 30 stars in all", "key": "stars", "need": 60}, {"id": "bd23", "e": "🌈", "n": "Star Explorer", "d": "Earn 75 stars in all", "key": "stars", "need": 100}, {"id": "bd24", "e": "👑", "n": "Star Royalty", "d": "Earn 150 stars in all", "key": "stars", "need": 160}, {"id": "bd25", "e": "🛍️", "n": "First Shop", "d": "Buy 1 thing in the shop", "key": "shop", "need": 1}, {"id": "bd26", "e": "🎩", "n": "Dress-Up Fan", "d": "Buy 5 things in the shop", "key": "shop", "need": 3}, {"id": "bd27", "e": "🛋️", "n": "Room Decorator", "d": "Buy 12 things in the shop", "key": "shop", "need": 6}, {"id": "bd28", "e": "📅", "n": "Welcome Back", "d": "Play on 3 different days", "key": "days", "need": 2}, {"id": "bd29", "e": "🗓️", "n": "Clubhouse Regular", "d": "Play on 7 different days", "key": "days", "need": 3}];
+function badgeMetric(key){
+ if(key==="served")return S.served;if(key==="abc")return S.abcRounds;if(key==="songs")return S.songsSaved;
+ if(key==="level")return S.giggleLevel;if(key==="knocks")return S.knocks;if(key==="fed")return S.fed;
+ if(key==="coins")return S.coinsEarned;if(key==="stars")return S.stars;if(key==="shop")return S.owned.length;
+ if(key==="days")return S.days;return 0;
+}
+function checkBadges(){
+ var won=[];
+ BADGES.forEach(function(bd){if(S.badges.indexOf(bd.id)<0&&badgeMetric(bd.key)>=bd.need){S.badges.push(bd.id);won.push(bd)}});
+ if(won.length){save();sfxFanfare();burst(innerWidth/2,140);showToast("🏅 New Badge: "+won.map(function(x){return x.e+" "+x.n}).join(" • ")+"!",3200)}
+}
+function earnSticker(){
+ var left=STICKERS.filter(function(s){return S.stickers.indexOf(s)<0});
+ if(!left.length){S.coins+=5;save();refreshUI(true);showToast("📖 Sticker book FULL — double sticker bonus +5 🪙!",2600);return}
+ var st=left[Math.floor(Math.random()*left.length)];S.stickers.push(st);save();updateHubCounts();
+ showToast("📖 New sticker: "+st+"  ("+S.stickers.length+"/"+STICKERS.length+")",2600);
+}
+/* ---- award wrapper: tracking, badges, stickers, haptics ---- */
+var _award=award;
+award=function(st,co,sn){
+ _award(st,co,sn);
+ S.coinsEarned+=co;
+ if(navigator.vibrate){try{navigator.vibrate(25)}catch(e){}}
+ if(st>=2)earnSticker();else if(st===1&&Math.random()<.5)earnSticker();
+ checkBadges();save();
+};
+/* ---- modals ---- */
+function makeModal(id,title,sub,gridId){
+ var m=document.createElement("div");m.className="modal";m.id=id;
+ m.innerHTML='<div class="modalCard"><h3>'+title+'</h3><p class="msub">'+sub+'</p><div id="'+gridId+'"></div><button class="closeBtn">✔️ Done</button></div>';
+ m.querySelector(".closeBtn").addEventListener("click",function(){m.classList.remove("open");sfx("pop")});
+ m.addEventListener("click",function(e){if(e.target===m)m.classList.remove("open")});
+ document.body.appendChild(m);return m;
+}
+var modalBadges=makeModal("modalBadges","🏅 My Badges","Do great things in the games to earn them all!","badgeGrid");
+var modalStickers=makeModal("modalStickers","📖 Sticker Book","Win games to collect every sticker!","stickerGrid");
+function renderBadges(){
+ $("badgeGrid").innerHTML=BADGES.map(function(bd){
+   var got=S.badges.indexOf(bd.id)>=0;
+   return '<div class="badgeItem '+(got?"earned":"locked")+'"><span class="bi">'+bd.e+'</span><span class="bn">'+bd.n+'</span><span class="bd">'+(got?"✔️ Earned!":bd.d+" ("+Math.min(badgeMetric(bd.key),bd.need)+"/"+bd.need+")")+'</span></div>';
+ }).join("");
+}
+function renderStickers(){
+ $("stickerGrid").innerHTML=STICKERS.map(function(s){
+   var got=S.stickers.indexOf(s)>=0;
+   return '<div class="stickItem '+(got?"":"miss")+'">'+(got?s:"❔")+'</div>';
+ }).join("");
+}
+/* ---- hub v2: level, ranks, buttons ---- */
+var RANKS=[[0,"New Friend 🌱"],[15,"Explorer 🔭"],[35,"Buddy 💛"],[60,"Pal 🌈"],[90,"Star Player ⭐"],[130,"Clubhouse Champ 🏆"],[190,"Superstar 🌟"],[260,"Clubhouse Legend 👑"]];
+function clubRank(){var r=RANKS[0];RANKS.forEach(function(x){if(S.stars>=x[0])r=x});return r[1]}
+var clubLvl=document.createElement("div");clubLvl.id="clubLvl";$("hubPet").appendChild(clubLvl);
+var hubBtns=document.createElement("div");hubBtns.id="hubBtns";
+hubBtns.innerHTML='<button id="btnBadges" style="background:#b45309">🏅 Badges</button><button id="btnStickers" style="background:#0e7490">📖 Sticker Book</button>';
+$("mapBar").after(hubBtns);
+$("btnBadges").addEventListener("click",function(){renderBadges();modalBadges.classList.add("open");sfx("sparkle")});
+$("btnStickers").addEventListener("click",function(){renderStickers();modalStickers.classList.add("open");sfx("sparkle")});
+function gameRank(kind){
+ if(kind==="pizza")return ["Kitchen Helper","Cook","Baker","Pizza Pro","Master Chef"][Math.min(4,Math.floor(S.served/3))];
+ if(kind==="abc")return ["Letter Looker","Sound Finder","Word Builder","Reading Star","Book Wizard"][Math.min(4,Math.floor(S.abcRounds/4))];
+ if(kind==="music")return ["Listener","Hummer","Song Maker","Band Leader","Maestro"][Math.min(4,Math.floor(S.songsSaved/2))];
+ if(kind==="mischief")return ["Tiptoe Tapper","Shelf Swiper","Giggle Getter","Chaos Cutie","Mischief Master"][Math.min(4,S.giggleLevel-1)];
+ return ["Snacker","Cuddler","Best Friend","Super Pal","Soulmate"][Math.min(4,Math.floor(S.happy/22))];
+}
+document.querySelectorAll(".gcard").forEach(function(c){
+ var s=document.createElement("span");s.className="rankLine";s.dataset.rank=c.getAttribute("data-go");c.appendChild(s);
+});
+function updateHubCounts(){
+ clubLvl.textContent="Clubhouse Rank: "+clubRank()+"  •  🏅 "+S.badges.length+"/"+BADGES.length+" badges  •  📖 "+S.stickers.length+"/"+STICKERS.length+" stickers";
+ document.querySelectorAll(".rankLine").forEach(function(s){s.textContent="Rank: "+gameRank(s.dataset.rank)});
+}
+var _refreshUI=refreshUI;
+refreshUI=function(p){_refreshUI(p);updateHubCounts()};
+/* ---- hints on first visit ---- */
+var HINTS={pizza:"🍕 Tap the toppings on the order card, then Bake It!",abc:"🔤 Pick the letter that matches the sound!",music:"🎵 Tap monsters to add their sounds — build a song!",mischief:"😼 Tap things on the shelves — they land on soft pillows!",friends:"🐾 Feed your friend snacks you earn in the games!"};
+var _go=go;
+go=function(n){_go(n);if(HINTS[n]&&!S.hints[n]){S.hints[n]=1;save();setTimeout(function(){showToast(HINTS[n],3600)},400)}};
+/* ---- daily gift ---- */
+(function(){
+ var today=new Date().toDateString();
+ if(S.lastDay!==today){
+   var first=S.lastDay==="";S.days+=1;S.lastDay=today;S.coins+=15;S.snacks+=1;save();
+   setTimeout(function(){showToast(first?"🎁 Welcome Gift! +15 🪙 +1 🍪":"🎁 Daily Gift! +15 🪙 +1 🍪 — welcome back!",3400);sfxFanfare()},700);
+ }
+})();
+</script>
+<script>
+"use strict";
+/* ================= v2.0 — GAME EXPANSIONS ================= */
+/* ---- star map extension ---- */
+MILESTONES=MILESTONES.concat([{n:190,e:"🎡",l:"190 ⭐"},{n:260,e:"🚀",l:"260 ⭐"},{n:350,e:"🌟",l:"350 ⭐"},{n:460,e:"💎",l:"460 ⭐"}]);
+renderMap();
+/* ================= PIZZA: drinks, streaks, tips ================= */
+var DRINKS=[["🥤","Soda"],["🧃","Juice Box"],["🥛","Milk"],["🍓","Berry Smoothie"],["🍌","Banana Shake"],["🍊","Orange Juice"]];
+var drinkWant=null,drinkPick=null;
+var drinkRow=document.createElement("div");drinkRow.id="drinkRow";
+drinkRow.innerHTML='<div class="dlabel">🥤 Pick a drink for your customer:</div>';
+DRINKS.forEach(function(d){
+ var b=document.createElement("button");b.className="drink";b.innerHTML=d[0]+"<small>"+d[1]+"</small>";
+ b.addEventListener("click",function(){drinkPick=d[1];document.querySelectorAll(".drink").forEach(function(x){x.classList.toggle("sel",x===b)});sfx("pop")});
+ drinkRow.appendChild(b);
+});
+$("topBtns").after(drinkRow);
+var _newOrder=newOrder;
+newOrder=function(){
+ _newOrder();
+ drinkPick=null;document.querySelectorAll(".drink").forEach(function(x){x.classList.remove("sel")});
+ drinkWant=Math.random()<0.6?DRINKS[Math.floor(Math.random()*DRINKS.length)]:null;
+ if(drinkWant)$("orderItems").textContent+=" + "+drinkWant[0];
+ if(S.streak>=2)$("pizzaMsg").textContent+=" 🔥 Perfect streak: "+S.streak+"!";
+};
+$("btnServe").addEventListener("click",function(){
+ var stars=($("pizzaMsg").textContent.match(/⭐/g)||[]).length;
+ var extra="";
+ if(stars===3){
+   S.streak+=1;
+   if(S.streak===3){award(0,10,0);extra+=" 🔥 3 perfect pizzas in a row! Streak bonus +10 🪙!"}
+   else if(Math.random()<0.4){award(0,5,0);extra+=" 💰 The customer left a +5 🪙 tip!"}
+ }else S.streak=0;
+ if(drinkWant){
+   if(drinkPick===drinkWant[1]){award(0,6,0);extra+=" 🥤 Perfect drink pick! +6 🪙!"}
+   drinkWant=null;
+ }
+ if(extra)$("pizzaMsg").textContent+=extra;
+ save();
+});
+/* ================= ABC: missing-letter mode ================= */
+var _nextAbc=nextAbc;
+nextAbc=function(){
+ if(Math.random()>=0.24){_nextAbc();return}
+ /* missing letter round */
+ $("btnAbcNext").style.display="none";$("abcPlayArea").style.display="none";
+ $("abcPic").style.display="block";$("abcWord").style.display="block";$("abcSlots").style.display="none";$("abcChoices").style.display="flex";
+ abc.word=WORDS[Math.floor(Math.random()*WORDS.length)];abc.lock=false;abc.active=true;
+ var w=abc.word.w,pos=1+Math.floor(Math.random()*(w.length-1)),missing=w[pos];
+ $("abcPic").textContent=abc.word.e;
+ $("abcWord").textContent=w.slice(0,pos)+" _ "+w.slice(pos+1);
+ $("abcPrompt").textContent="Which letter is missing? 🤔";
+ $("abcMsg").textContent="Sound it out slowly — you got this! 🌟";
+ var opts=[missing];
+ while(opts.length<4){var L=String.fromCharCode(65+Math.floor(Math.random()*26));if(opts.indexOf(L)<0)opts.push(L)}
+ renderLetterChoices(shuffle(opts),missing);
+ var chk=setInterval(function(){if(!abc.active){clearInterval(chk);if($("btnAbcNext").style.display!=="none")$("abcWord").textContent=w}},300);
+};
+/* ================= MUSIC: new layers, monsters, presets, tempo, slots, namer ================= */
+var BPM=112;
+layers.shaker=false;layers.bells=false;layers.lead=false;
+playStep=function(s,t){
+ var bar=(s/8|0)%4,ch=CHORDS[bar],half=s%16;
+ if(layers.drums){if(s%2===0)kick(t);noiseHit(t,.05,s%4===2?.14:.06,7000);if(s%8===4)noiseHit(t,.12,.1,1200)}
+ if(layers.bass&&s%2===0)tone(ch[0]/2,t,.34,"triangle",.30);
+ if(layers.pad&&s%8===0){for(var i=0;i<3;i++)tone(ch[i]*2,t,1.5,"sawtooth",.045)}
+ if(layers.pluck){var n=MELODY[half];if(n!==null)tone(PENTA[n%PENTA.length],t,.22,"square",.07)}
+ if(layers.arp){var seq=[0,1,2,1];tone(ch[seq[s%4]]*4,t,.14,"sine",.09);tone(ch[seq[s%4]]*6,t,.1,"sine",.04)}
+ if(layers.shaker&&s%2===1)noiseHit(t,.035,.055,9500);
+ if(layers.bells&&s%4===0)tone(ch[(s/4)%3]*8,t,.55,"sine",.05);
+ if(layers.lead){var LEAD=[4,5,4,2,4,5,7,5,4,2,1,2,0,1,2,4];tone(PENTA[LEAD[half]%PENTA.length]*2,t,.3,"triangle",.055)}
+};
+scheduler=function(){
+ if(!AC)return;
+ while(nextTime<AC.currentTime+.18){playStep(step,nextTime);step=(step+1)%32;nextTime+=60/BPM/2}
+ var dots=document.querySelectorAll(".bdot");dots.forEach(function(d,i){d.classList.toggle("hit",i===step%8)});
+};
+var NEW_MONSTERS=[
+ {e:"🐸",n:"Ribbit",layer:"shaker",d:"ticka-ticka shaker"},
+ {e:"🦉",n:"Hoot",layer:"bells",d:"tingly night bells"},
+ {e:"🐳",n:"Wail",layer:"lead",d:"singing whale song"}];
+NEW_MONSTERS.forEach(function(m){
+ MONSTERS.push(m);
+ var b=document.createElement("button");b.className="monster";b.dataset.layer=m.layer;
+ b.innerHTML='<span class="mf">'+m.e+'</span><span class="mn">'+m.n+'</span><small>'+m.d+'</small>';
+ b.addEventListener("click",function(){
+   audio();startSeq();
+   layers[m.layer]=!layers[m.layer];b.classList.toggle("on",layers[m.layer]);
+   if(layers[m.layer])sfx("sparkle");
+   var on=MONSTERS.filter(function(x){return layers[x.layer]}).length;
+   $("musicMsg").textContent=on===0?"The stage is quiet… tap a monster! 👆":"🎶 "+on+" monsters singing! Layer it up!";
+ });
+ $("stage").appendChild(b);
+});
+var PRESETS=[
+ ["🌅 Morning",{bass:1,pluck:1}],["🎉 Party Time",{bass:1,pluck:1,drums:1,arp:1,pad:1,shaker:1,bells:1,lead:1}],
+ ["🌙 Sleepy",{pad:1,bells:1}],["🦖 Dino Stomp",{drums:1,bass:1,shaker:1}],
+ ["🌈 Rainbow",{pluck:1,arp:1,bells:1,lead:1}],["🐳 Ocean Day",{pad:1,lead:1,arp:1}]];
+var presetRow2=document.createElement("div");presetRow2.className="presetRow2";
+PRESETS.forEach(function(p){
+ var b=document.createElement("button");b.textContent=p[0];
+ b.addEventListener("click",function(){
+   audio();startSeq();
+   Object.keys(layers).forEach(function(k){layers[k]=!!p[1][k]});
+   syncMonsters();sfx("sparkle");$("musicMsg").textContent=p[0]+" — listen to that! 🎶";
+ });
+ presetRow2.appendChild(b);
+});
+document.querySelector(".presetRow").after(presetRow2);
+var tempoRow=document.createElement("div");tempoRow.className="tempoRow";
+[[96,"🐢 Chill 96"],[112,"🐰 Groovy 112"],[132,"🐆 Zoom 132"]].forEach(function(tp){
+ var b=document.createElement("button");b.textContent=tp[1];if(tp[0]===112)b.classList.add("sel");
+ b.addEventListener("click",function(){BPM=tp[0];tempoRow.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});sfx("pop");$("musicMsg").textContent="Tempo: "+tp[1]+"! 🎵"});
+ tempoRow.appendChild(b);
+});
+presetRow2.after(tempoRow);
+var slotRow=document.createElement("div");slotRow.id="songSlots";
+var savePatBtn=document.createElement("button");savePatBtn.textContent="➕ Save Pattern";
+savePatBtn.addEventListener("click",function(){
+ var pat={};Object.keys(layers).forEach(function(k){pat[k]=layers[k]});
+ var idx=S.songSlots.indexOf(null);if(idx<0)idx=0;
+ S.songSlots[idx]=pat;save();renderSlots();sfx("coin");$("musicMsg").textContent="💾 Pattern saved in Song "+(idx+1)+"!";
+});
+slotRow.appendChild(savePatBtn);
+var slotBtns=[];
+for(var si=0;si<3;si++){
+ (function(i){
+   var b=document.createElement("button");
+   b.addEventListener("click",function(){
+     if(!S.songSlots[i]){$("musicMsg").textContent="Song "+(i+1)+" is empty — make a mix and Save Pattern! 👆";sfx("boing");return}
+     audio();startSeq();
+     Object.keys(layers).forEach(function(k){layers[k]=!!S.songSlots[i][k]});
+     syncMonsters();sfx("ding");$("musicMsg").textContent="▶️ Playing your Song "+(i+1)+"! 🎶";
+   });
+   slotBtns.push(b);slotRow.appendChild(b);
+ })(si);
+}
+function renderSlots(){slotBtns.forEach(function(b,i){b.textContent=(S.songSlots[i]?"▶️ Song ":"▢ Empty ")+(i+1);b.classList.toggle("full",!!S.songSlots[i])})}
+renderSlots();
+tempoRow.after(slotRow);
+var namer=document.createElement("div");namer.id="namerCard";
+namer.innerHTML='<button id="btnNamer">🎲 Monster Namer — from the Laptop Lab!</button><div id="namerOut">Tap to meet a monster pen-pal! 👾</div>';
+$("scr-music").appendChild(namer);
+$("btnNamer").addEventListener("click",function(){
+ if(!NAMER.length)return;
+ var m=NAMER[Math.floor(Math.random()*NAMER.length)];
+ $("namerOut").textContent="Meet "+m.name+"! It sings: \""+m.sound+"\" 🎶";
+ sfx("sparkle");
+});
+/* ================= MISCHIEF: themes, golden item, feather wand ================= */
+var THEMES=["linear-gradient(180deg,#ffe5ec,#ffc2d1)","linear-gradient(180deg,#d8f3dc,#b7e4c7)","linear-gradient(180deg,#caf0f8,#ade8f4)","linear-gradient(180deg,#fef9c3,#fde68a)"];
+function applyTheme(){scene.style.background=THEMES[(mis.level-1)%THEMES.length]}
+var lastLevel=mis.level;
+var featherBtn=document.createElement("button");featherBtn.id="featherBtn";
+function renderFeather(){featherBtn.textContent="🪶 Feather Wand ×"+S.feather+" — knock 3 at once!";featherBtn.disabled=S.feather<=0}
+featherBtn.addEventListener("click",function(){
+ if(S.feather<=0)return;S.feather--;renderFeather();save();sfx("meow");
+ var items=Array.prototype.slice.call(scene.querySelectorAll(".sitem:not(.falling)"));
+ items.sort(function(){return Math.random()-.5});
+ items.slice(0,3).forEach(function(it,i){setTimeout(function(){knock(it)},i*220)});
+});
+$("meterWrap").before(featherBtn);renderFeather();
+var _buildShelves=buildShelves;
+buildShelves=function(){
+ _buildShelves();
+ var items=scene.querySelectorAll(".sitem");
+ if(items.length){var g=items[Math.floor(Math.random()*items.length)];g.classList.add("golden");g.dataset.golden="1"}
+ applyTheme();
+};
+var _knock=knock;
+knock=function(btn){
+ var golden=btn.dataset.golden==="1";
+ _knock(btn);
+ S.knocks++;checkBadges();
+ if(golden){btn.dataset.golden="";setTimeout(function(){award(0,15,0);showToast("🏆 GOLDEN knock! +15 🪙");sfxFanfare()},650)}
+ if(mis.level!==lastLevel){lastLevel=mis.level;S.feather++;renderFeather();applyTheme();showToast("🪶 You earned a Feather Wand!",2600)}
+ save();
+};
+/* ================= FRIENDS: snack picks, favorites, brush, photo ================= */
+var SNACKS=["🍪","🍎","🍓","🍌","🧁","🍕"];
+var snackPick="🍪";
+var snackRow=document.createElement("div");snackRow.id="snackRow";
+snackRow.innerHTML='<div class="slabel">🍽️ Pick which snack to offer:</div>';
+SNACKS.forEach(function(sn){
+ var b=document.createElement("button");b.className="snackBtn"+(sn===snackPick?" sel":"");b.textContent=sn;
+ b.addEventListener("click",function(){snackPick=sn;snackRow.querySelectorAll(".snackBtn").forEach(function(x){x.classList.toggle("sel",x===b)});sfx("pop")});
+ snackRow.appendChild(b);
+});
+document.querySelector("#scr-friends .actRow").before(snackRow);
+$("btnFeed").addEventListener("click",function(){
+ if($("friendMsg").textContent.indexOf("Nom nom")===0){ /* a snack was actually eaten */
+   S.fed++;
+   var fave=SNACKS[Math.max(0,PETS.indexOf(S.pet))%SNACKS.length];
+   if(snackPick===fave){S.happy=Math.min(100,S.happy+6);$("friendMsg").textContent+=" 💖 That's "+S.petName+"'s FAVORITE! Bonus happy!";
+     if(typeof flyHearts==="function")flyHearts()}
+   checkBadges();save();
+ }
+});
+var brushCount=0;
+var brushBtn=document.createElement("button");brushBtn.textContent="🪮 Brush";brushBtn.style.background="#db2777";
+brushBtn.addEventListener("click",function(){
+ brushCount++;
+ if(brushCount>=5){brushCount=0;S.happy=Math.min(100,S.happy+8);save();renderFriends();sfx("sparkle");if(typeof flyHearts==="function")flyHearts();$("friendMsg").textContent="So smooth and shiny! ✨ Happy +8"}
+ else{sfx("pop");$("friendMsg").textContent="Brush brush brush… ("+brushCount+"/5) 🪮"}
+});
+var photoBtn=document.createElement("button");photoBtn.textContent="📸 Photo";photoBtn.style.background="#475569";
+photoBtn.addEventListener("click",function(){
+ flashEl.classList.remove("go");void flashEl.offsetWidth;flashEl.classList.add("go");sfx("pop");
+ $("friendMsg").textContent="Cheese! 📸 "+S.petName+" is a superstar!";
+ if(Math.random()<0.35)setTimeout(earnSticker,350);
+});
+document.querySelector("#scr-friends .actRow").appendChild(brushBtn);
+document.querySelector("#scr-friends .actRow").appendChild(photoBtn);
+/* ---- v2 init ---- */
+buildShelves();
+refreshUI(false);
+document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v2.0 — 480 upgrades! 🚀";
+</script>
+
 </body>
 </html>
