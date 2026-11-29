@@ -853,6 +853,25 @@ h2.title{margin:2px 0 8px}
  #scr-friends .backbtn,#scr-friends h2.title,#scr-friends .sub{column-span:all}
 }
 
+/* ================= v3.4 — STEADY PACK: no load jumping, no lost screen tops ================= */
+/* Kill scroll anchoring: the browser must never "helpfully" re-scroll a screen
+   while the fit engine measures — that ratchet is what buried the Music top. */
+.screen{overflow-anchor:none}
+.fitWrap{overflow-anchor:none}
+/* ---- short screens (landscape phones / Fire CSS viewport): Music slim-down ----
+   Decorative stage dressing tucks away and the stage becomes a one-row swipe
+   strip, so the whole Music screen fits at wrap scale without losing the top
+   OR the bottom. Core controls (Play My Song, readout, volume, grid) stay. */
+@media (max-height:700px){
+ #scr-music #stageFx,#scr-music .propRow{display:none}
+ #scr-music .bannerPic{display:none}
+ #scr-music .sub{display:none}
+ #scr-music #stage{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;min-height:100px}
+ #scr-music #musicMsg{margin:2px auto;min-height:0}
+ #scr-music .gCell{height:21px}
+ #scr-music .gRow{margin:1px 0}
+ #loudCanvas{height:22px}
+}
 </style>
 </head>
 <body>
@@ -3196,7 +3215,7 @@ document.addEventListener("visibilitychange",function(){
  else if(window.__wasPlaying&&current==="music"){window.__wasPlaying=false;startSeq();updPlayBtn()}
 });
 var _goV6=go;
-go=function(n){_goV6(n);if(n==="music")setTimeout(function(){gridWrap.scrollIntoView({behavior:"smooth",block:"nearest"})},450)};
+go=function(n){_goV6(n)};
 var _burstV6=burst,particleCount=0;
 burst=function(x,y){if(particleCount>90)return;particleCount+=12;setTimeout(function(){particleCount=Math.max(0,particleCount-12)},900);return _burstV6(x,y)};
 setInterval(function(){
@@ -3243,28 +3262,38 @@ document.querySelector("#scr-hub footer").textContent="Made for giggles • Work
 /* ================= v3.3 — FIT ENGINE: escalate compact tiers until the screen fits ================= */
 function unwrapFit(s){var w=s.querySelector(":scope > .fitWrap");if(!w)return;while(w.firstChild)s.appendChild(w.firstChild);w.remove();s.style.overflowY="";}
 function fitCheck(){
+ /* v3.4 STEADY ENGINE: measure + apply in ONE synchronous pass (no rAF chain, no
+    unwrap-first cycle) so the screen never paints an intermediate state.
+    When already wrapped, the wrap is neutralized in place (transform off,
+    width 100%) so heights are always measured at the screen's natural width —
+    measuring at wrap width feeds back and inflates the scale. No reparenting
+    unless the wrap state itself changes, so animations and swipe strips are
+    never reset. Wrapped screens are pinned to scrollTop 0 so the top
+    (back button + title) is always visible. */
  var app=$("app");if(!app)return;
  var s=document.querySelector(".screen.on");if(!s)return;
- unwrapFit(s);
+ var wrap=s.querySelector(":scope > .fitWrap");
+ var hadWrap=!!wrap;
+ if(hadWrap){wrap.style.transform="none";wrap.style.width="100%";}
+ function contentH(){return hadWrap?wrap.scrollHeight:s.scrollHeight;}
  app.classList.remove("fit1","fit2");
- requestAnimationFrame(function(){
-   if(s.scrollHeight<=s.clientHeight+4)return;
-   app.classList.add("fit1");
-   requestAnimationFrame(function(){
-     if(s.scrollHeight>s.clientHeight+4)app.classList.add("fit2");
-     requestAnimationFrame(function(){
-       if(s.scrollHeight<=s.clientHeight+30||(window.innerWidth>700&&window.innerHeight>860))return;
-       var w=document.createElement("div");w.className="fitWrap";
-       while(s.firstChild)w.appendChild(s.firstChild);
-       s.appendChild(w);
-       var k=s.clientHeight/w.scrollHeight;
-       if(k>=0.99){unwrapFit(s);return;}
-       k=Math.max(k,0.5);
-       w.style.transform="scale("+k+")";w.style.width=(100/k)+"%";
-       s.style.overflowY="hidden";
-     });
-   });
- });
+ if(contentH()>s.clientHeight+4){app.classList.add("fit1");
+  if(contentH()>s.clientHeight+4)app.classList.add("fit2");}
+ var scale=1;
+ if(contentH()>s.clientHeight+30&&(window.innerWidth<=700||window.innerHeight<=860)){
+  var k=s.clientHeight/contentH()*0.97;
+  if(k<0.99)scale=Math.max(k,0.42);
+ }
+ if(scale<1){
+  if(!hadWrap){
+   wrap=document.createElement("div");wrap.className="fitWrap";
+   while(s.firstChild)wrap.appendChild(s.firstChild);
+   s.appendChild(wrap);
+  }
+  wrap.style.transform="scale("+scale+")";wrap.style.width=(100/scale)+"%";
+  s.style.overflowY="hidden";
+  s.scrollTop=0;
+ }else if(hadWrap){unwrapFit(s);}
 }
 var _goV7=go;
 go=function(n){_goV7(n);tagScramble();setTimeout(fitCheck,60);setTimeout(fitCheck,420)};
@@ -3272,7 +3301,9 @@ var fitResizeT=null;
 window.addEventListener("resize",function(){clearTimeout(fitResizeT);fitResizeT=setTimeout(fitCheck,180)});
 window.addEventListener("orientationchange",function(){setTimeout(fitCheck,350)});
 setTimeout(fitCheck,500);setTimeout(fitCheck,1400);
-document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.3 — fits your screen, no scrolling to play! 📐";
+fitCheck();
+window.addEventListener("load",function(){setTimeout(fitCheck,120)});
+document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.4 — steady load, fits your screen, no scrolling to play! 📐";
 ["scr-music","scr-abc","scr-hub","scr-friends"].forEach(function(id){
  var sc=document.getElementById(id);if(!sc)return;
  var t=sc.querySelector(".title")||sc.querySelector("#hubGreet");if(!t)return;
