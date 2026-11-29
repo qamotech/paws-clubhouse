@@ -872,6 +872,72 @@ h2.title{margin:2px 0 8px}
  #scr-music .gRow{margin:1px 0}
  #loudCanvas{height:22px}
 }
+/* ================= v3.5 — 24 IMPROVEMENTS ================= */
+/* #13 screen enter transition */
+@keyframes scrIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.screen.on{animation:scrIn .22s ease-out}
+/* #1 title stat chips */
+.statChip{display:inline-block;vertical-align:middle;margin-left:8px;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.65);color:#fff;font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:99px;letter-spacing:.2px}
+/* #2 wallet pill pop */
+@keyframes pillPop{35%{transform:scale(1.22) rotate(-2deg)}}
+.pill.pop{animation:pillPop .38s ease-out}
+/* #3 star map: next milestone pulse */
+@keyframes nextPulse{from{filter:drop-shadow(0 0 2px gold)}to{filter:drop-shadow(0 0 12px gold);transform:scale(1.13)}}
+.mnode.nextUp{animation:nextPulse .8s ease-in-out infinite alternate;border-radius:14px}
+.mnode.reached{filter:drop-shadow(0 0 5px rgba(255,217,61,.8))}
+/* #4 rank progress bar */
+#rankBar{height:10px;background:rgba(255,255,255,.25);border-radius:99px;margin:4px auto 2px;max-width:420px;overflow:hidden;border:2px solid rgba(255,255,255,.5)}
+#rankFill{height:100%;background:linear-gradient(90deg,#f472b6,#facc15,#4ade80);border-radius:99px;transition:width .6s ease}
+/* #6 quest reroll button */
+#btnReroll{display:block;margin:6px auto 2px;background:linear-gradient(180deg,#0ea5e9,#0369a1);color:#fff;border:3px solid #bae6fd;border-radius:99px;font-weight:900;font-size:13px;padding:6px 14px;cursor:pointer}
+#btnReroll:disabled{opacity:.45;cursor:default}
+/* #14 monster stagger pop-in */
+@keyframes monPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#stage.stageIn .monster{animation:monPop .45s cubic-bezier(.34,1.56,.64,1) backwards}
+#stage.stageIn .monster:nth-child(1){animation-delay:.02s}#stage.stageIn .monster:nth-child(2){animation-delay:.06s}
+#stage.stageIn .monster:nth-child(3){animation-delay:.1s}#stage.stageIn .monster:nth-child(4){animation-delay:.14s}
+#stage.stageIn .monster:nth-child(5){animation-delay:.18s}#stage.stageIn .monster:nth-child(6){animation-delay:.22s}
+#stage.stageIn .monster:nth-child(7){animation-delay:.26s}#stage.stageIn .monster:nth-child(8){animation-delay:.3s}
+#stage.stageIn .monster:nth-child(9){animation-delay:.34s}#stage.stageIn .monster:nth-child(10){animation-delay:.38s}
+#stage.stageIn .monster:nth-child(11){animation-delay:.42s}#stage.stageIn .monster:nth-child(12){animation-delay:.46s}
+#stage.stageIn .monster:nth-child(13){animation-delay:.5s}#stage.stageIn .monster:nth-child(14){animation-delay:.54s}
+/* #15 topping tap pop */
+@keyframes popTap{45%{transform:scale(1.2) rotate(-4deg)}}
+.topping.popTap{animation:popTap .3s ease-out}
+@keyframes baseWiggle{25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+#pizzaBase.wiggle{animation:baseWiggle .3s ease-in-out}
+/* #16 confetti layer */
+.confettiLayer{position:fixed;inset:0;pointer-events:none;z-index:9990;overflow:hidden}
+.confettiLayer span{position:absolute;font-size:19px;line-height:1;will-change:transform,opacity}
+/* #17 hub game-card shine sweep */
+.gcard{position:relative;overflow:hidden}
+.gcard::after{content:"";position:absolute;top:-30%;bottom:-30%;left:-25%;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-220%) rotate(4deg);animation:cardShine 4.6s ease-in-out infinite;pointer-events:none}
+@keyframes cardShine{0%,72%{transform:translateX(-220%) rotate(4deg)}88%,100%{transform:translateX(560%) rotate(4deg)}}
+/* #18 pet idle bob */
+@keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#petBig{animation:petBob 2.6s ease-in-out infinite}
+/* #19 stage beat pulse + live monster spotlight */
+@keyframes beatP{from{box-shadow:0 0 0 0 rgba(255,217,61,.0),0 0 22px 4px rgba(255,217,61,.55)}to{box-shadow:0 0 0 0 rgba(255,217,61,0)}}
+#stage.beatPulse{animation:beatP .2s ease-out}
+.monster.lit .mf{filter:drop-shadow(0 0 9px gold) drop-shadow(0 0 3px #fff)}
+.monster.lit .mn{background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff}
+/* #20 light-cone hue cycle */
+.lightCone{animation:coneSway 3.2s ease-in-out infinite alternate,coneHue 7s linear infinite}
+@keyframes coneHue{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(38deg)}}
+/* #21 oven glow while baking */
+@keyframes ovenGlow{from{box-shadow:0 0 12px 2px rgba(249,115,22,.55)}to{box-shadow:0 0 30px 9px rgba(239,68,68,.85)}}
+#pizzaBase.baking{animation:ovenGlow .45s ease-in-out infinite alternate}
+/* #22 badge shine sweep */
+#badgeGrid>div{position:relative;overflow:hidden}
+#badgeGrid>div::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-30%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-240%) rotate(5deg);animation:cardShine 3.8s ease-in-out infinite;pointer-events:none}
+#badgeGrid>div:nth-child(3n)::after{animation-delay:1.2s}
+#badgeGrid>div:nth-child(4n)::after{animation-delay:2.1s}
+/* #23 hub pet golden aura */
+@keyframes auraPulse{from{filter:drop-shadow(0 0 3px rgba(255,217,61,.45))}to{filter:drop-shadow(0 0 14px rgba(255,217,61,.95))}}
+#hubPetFace{animation:auraPulse 2.4s ease-in-out infinite alternate;display:inline-block}
+/* #24 twinkling hub stars */
+.starDot{position:absolute;color:#fef08a;pointer-events:none;line-height:1;animation:twinkle 2.8s ease-in-out infinite alternate;text-shadow:0 0 6px rgba(254,240,138,.9)}
+@keyframes twinkle{from{opacity:.18;transform:scale(.75)}to{opacity:.85;transform:scale(1.15)}}
 </style>
 </head>
 <body>
@@ -3316,5 +3382,211 @@ setTimeout(tagScramble,1200);setTimeout(tagScramble,2600);
 setTimeout(fitCheck,300);
 </script>
 
+<script>
+/* ================= v3.5 — 24 IMPROVEMENTS ================= */
+["v9RerollDay","v9AbcDay","v9SongDay","v9MoodDay"].forEach(function(k){if(S[k]===undefined)S[k]="";});
+if(S.v9AbcN===undefined)S.v9AbcN=0;
+function v9Today(){return new Date().toDateString()}
+
+/* #16 — confetti burst utility (shared by #7, #9, #12 and milestone moments) */
+var confLayer=document.createElement("div");confLayer.className="confettiLayer";document.body.appendChild(confLayer);
+var CONF_EMOJI=["⭐","🪙","🎉","✨","💜","🍕"];
+window.__confettiBurst=function(n){
+ n=Math.min(n||16,26);
+ for(var i=0;i<n;i++){
+  var sp=document.createElement("span");
+  sp.textContent=CONF_EMOJI[Math.floor(Math.random()*CONF_EMOJI.length)];
+  sp.style.left=(8+Math.random()*84)+"%";sp.style.top="-30px";
+  confLayer.appendChild(sp);
+  var dx=Math.round(Math.random()*160-80),dy=Math.round(window.innerHeight*(0.45+Math.random()*0.4)),rot=Math.round(Math.random()*320-160);
+  var anim=sp.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},
+   {transform:"translate("+dx+"px,"+dy+"px) rotate("+rot+"deg)",opacity:0}],
+   {duration:1150+Math.random()*650,easing:"cubic-bezier(.17,.67,.35,1)"});
+  (function(el,a){a.onfinish=function(){el.remove()}})(sp,anim);
+ }
+};
+
+/* #1 — live stat chips in every game screen title */
+var CHIP_DEFS={
+ pizza:["scr-pizza",function(){return "🍕 "+S.served+" served"}],
+ abc:["scr-abc",function(){return "🔤 "+S.abcRounds+" rounds"}],
+ music:["scr-music",function(){return "🎵 "+S.songsSaved+" songs"}],
+ mischief:["scr-mischief",function(){return "😼 "+(S.knocks||0)+" knocks"}],
+ friends:["scr-friends",function(){return "💖 "+Math.round(S.happy)+"% happy"}]};
+var chipEls={};
+Object.keys(CHIP_DEFS).forEach(function(k){
+ var scr=document.getElementById(CHIP_DEFS[k][0]);if(!scr)return;
+ var t=scr.querySelector(".title");if(!t)return;
+ var c=document.createElement("span");c.className="statChip";t.appendChild(c);chipEls[k]=c;
+});
+function updChips(){Object.keys(chipEls).forEach(function(k){try{chipEls[k].textContent=CHIP_DEFS[k][1]()}catch(e){}})}
+
+/* #2 wallet pill pop + #4 rank progress bar, via one more refreshUI wrap */
+var lastWallet={stars:S.stars,coins:S.coins,snacks:S.snacks};
+function pillPop(id){var p=document.getElementById(id);if(!p)return;p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");setTimeout(function(){p.classList.remove("pop")},430)}
+var rankBarEl=document.createElement("div");rankBarEl.id="rankBar";rankBarEl.innerHTML='<div id="rankFill"></div>';
+var clubLvlEl=document.getElementById("clubLvl");
+if(clubLvlEl&&clubLvlEl.parentNode)clubLvlEl.parentNode.insertBefore(rankBarEl,clubLvlEl.nextSibling);
+function updRank(){
+ var fill=document.getElementById("rankFill");if(!fill||typeof MILESTONES==="undefined")return;
+ var next=null,prev=0,i;
+ for(i=0;i<MILESTONES.length;i++){if(S.stars<MILESTONES[i].n){next=MILESTONES[i];break}prev=MILESTONES[i].n}
+ fill.style.width=next?Math.max(2,Math.round((S.stars-prev)/(next.n-prev)*100))+"%":"100%";
+}
+var _refV9=refreshUI;
+refreshUI=function(pop){_refV9(pop);
+ if(S.stars!==lastWallet.stars)pillPop("pillStars");
+ if(S.coins!==lastWallet.coins)pillPop("pillCoins");
+ if(S.snacks!==lastWallet.snacks)pillPop("pillSnacks");
+ lastWallet={stars:S.stars,coins:S.coins,snacks:S.snacks};
+ updRank();updChips();
+};
+
+/* #3 — star map: reached nodes glow, next milestone pulses */
+var _rmV9=renderMap;
+renderMap=function(){_rmV9();
+ var nodes=document.querySelectorAll("#mapNodes .mnode"),marked=false;
+ nodes.forEach(function(nd,i){
+  nd.classList.remove("nextUp","reached");
+  if(typeof MILESTONES!=="undefined"&&MILESTONES[i]&&S.stars>=MILESTONES[i].n)nd.classList.add("reached");
+  else if(!marked){nd.classList.add("nextUp");marked=true}
+ });
+};
+try{renderMap()}catch(e){}
+
+/* #5 — toasts get an icon when they start with plain words */
+var _stV9=showToast;
+showToast=function(txt,ms){
+ try{
+  if(typeof txt==="string"&&!/^[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u.test(txt)){
+   var low=txt.toLowerCase(),pre="✨ ";
+   if(low.indexOf("coin")>=0)pre="🪙 ";
+   else if(low.indexOf("star")>=0)pre="⭐ ";
+   else if(low.indexOf("snack")>=0||low.indexOf("cookie")>=0)pre="🍪 ";
+   else if(low.indexOf("quest")>=0)pre="📜 ";
+   else if(low.indexOf("song")>=0||low.indexOf("music")>=0)pre="🎵 ";
+   txt=pre+txt;
+  }
+ }catch(e){}
+ return _stV9(txt,ms);
+};
+
+/* #6 — quest reroll, free once a day */
+(function(){
+ var qp=document.getElementById("questPanel");if(!qp)return;
+ var rb=document.createElement("button");rb.id="btnReroll";rb.textContent="🔀 Reroll a quest (free, 1/day)";
+ rb.addEventListener("click",function(){
+  if(S.v9RerollDay===v9Today()){showToast("🔀 Reroll is back tomorrow!");return}
+  if(!S.quests||!S.quests.length){showToast("No quests to reroll yet");return}
+  var idx=-1,i;
+  for(i=0;i<S.quests.length;i++){var q=S.quests[i];if(!q.claimed&&((S[q.m]||0)-q.start)<q.n){idx=i;break}}
+  if(idx<0){showToast("🎁 Claim your finished quest first!");return}
+  var have={};S.quests.forEach(function(q){have[q.m]=true});
+  var opts=QUEST_POOL.filter(function(q){return !have[q.m]});
+  if(!opts.length){showToast("No other quests to swap in");return}
+  var nq=opts[Math.floor(Math.random()*opts.length)];
+  S.quests[idx]={m:nq.m,n:nq.n,c:nq.c,label:nq.label,start:S[nq.m]||0,claimed:false};
+  S.v9RerollDay=v9Today();save();renderQuests();
+  showToast("🔀 New quest: "+nq.label);
+ });
+ qp.appendChild(rb);
+})();
+
+/* go wrap: #1 chip refresh, #14 monster stagger on Music entry, #11 mood bonus */
+var _goV9=go;
+go=function(n){_goV9(n);updChips();
+ if(n==="music"){var st=$("stage");if(st){st.classList.remove("stageIn");void st.offsetWidth;st.classList.add("stageIn");setTimeout(function(){st.classList.remove("stageIn")},780)}}
+ if(n==="friends"){try{
+   if(S.needs&&S.needs.h>=80&&S.needs.c>=80&&S.needs.s>=80&&S.v9MoodDay!==v9Today()){
+    S.v9MoodDay=v9Today();award(0,3,0);save();
+    showToast("💖 "+S.petName+" is over the moon — mood bonus +3 🪙!");
+   }}catch(e){}}
+};
+
+/* #15 — topping tap pop + pizza wiggle */
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest(".topping"):null;
+ if(!t)return;
+ t.classList.remove("popTap");void t.offsetWidth;t.classList.add("popTap");
+ var pb=$("pizzaBase");
+ if(pb){pb.classList.remove("wiggle");void pb.offsetWidth;pb.classList.add("wiggle");setTimeout(function(){pb.classList.remove("wiggle")},360)}
+});
+
+/* #21 — oven glow while baking (watcher clears it when the pizza is served) */
+(function(){var bb=$("btnBake");if(!bb)return;
+ bb.addEventListener("click",function(){var pb=$("pizzaBase");if(!pb)return;
+  pb.classList.add("baking");setTimeout(function(){pb.classList.remove("baking")},6000)});
+})();
+
+/* watcher: #7 pizza tips, #8 ABC daily five, #9 first song, #10 combo bonus,
+   #12 quest-claim celebration, milestone confetti, #19 monster spotlight sync */
+var wBase={served:S.served,abc:S.abcRounds,songs:S.songsSaved,
+ combo:(typeof mis!=="undefined"?mis.combo:0),
+ claimed:(S.quests||[]).filter(function(q){return q.claimed}).length};
+var lastMilestone=(typeof MILESTONES!=="undefined")?MILESTONES.filter(function(m){return S.stars>=m.n}).length:0;
+setInterval(function(){
+ try{
+  if(S.served>wBase.served){
+   var after=Math.floor(S.served/3),before=Math.floor(wBase.served/3);
+   wBase.served=S.served;
+   var pb=$("pizzaBase");if(pb)pb.classList.remove("baking");
+   if(after>before){award(0,5,0);showToast("🔥 Hot-streak tip! Every 3rd pizza earns +5 🪙");window.__confettiBurst(8)}
+  }
+  if(S.abcRounds>wBase.abc){
+   if(S.v9AbcDay!==v9Today()){S.v9AbcDay=v9Today();S.v9AbcN=0}
+   S.v9AbcN+=S.abcRounds-wBase.abc;wBase.abc=S.abcRounds;
+   if(S.v9AbcN>=5){S.v9AbcN-=5;award(1,0,0);showToast("🔤 ABC power! 5 rounds today = +1 ⭐");save()}
+  }
+  if(S.songsSaved>wBase.songs){
+   wBase.songs=S.songsSaved;
+   if(S.v9SongDay!==v9Today()){S.v9SongDay=v9Today();award(1,0,0);showToast("🎵 First song of the day — composer bonus +1 ⭐!");window.__confettiBurst(10);save()}
+  }
+  if(typeof mis!=="undefined"){
+   if(Math.floor(mis.combo/5)>Math.floor(wBase.combo/5)){award(0,2,0);showToast("😼 Combo x"+mis.combo+"! Bonus +2 🪙")}
+   wBase.combo=mis.combo;
+  }
+  var cl=(S.quests||[]).filter(function(q){return q.claimed}).length;
+  if(cl>wBase.claimed){wBase.claimed=cl;window.__confettiBurst(18);if(typeof sfx==="function")sfx("coin")}
+  if(typeof MILESTONES!=="undefined"){
+   var ms=MILESTONES.filter(function(m){return S.stars>=m.n}).length;
+   if(ms>lastMilestone){window.__confettiBurst(22);showToast("🏆 New clubhouse milestone reached!")}
+   lastMilestone=ms;
+  }
+  document.querySelectorAll("#stage .monster").forEach(function(mo){
+   var mf=mo.querySelector(".mf");if(!mf)return;
+   var f=getComputedStyle(mf).filter||"";
+   mo.classList.toggle("lit",f!==""&&f.indexOf("grayscale")!==0);
+  });
+ }catch(e){}
+},300);
+
+/* #19 — stage beat pulse, synced to the sequencer's step counter */
+var lastStep=-1;
+setInterval(function(){
+ try{
+  var on=document.querySelector(".screen.on");
+  if(!on||on.id!=="scr-music"||typeof stepEcho==="undefined")return;
+  if(stepEcho!==lastStep){lastStep=stepEcho;
+   var st=$("stage");if(st){st.classList.remove("beatPulse");void st.offsetWidth;st.classList.add("beatPulse")}}
+ }catch(e){}
+},90);
+
+/* #24 — twinkling stars over the hub */
+try{
+ var hubEl=document.getElementById("scr-hub");
+ var host=hubEl.querySelector(":scope > .fitWrap")||hubEl;
+ for(var si=0;si<14;si++){
+  var sd=document.createElement("span");sd.className="starDot";sd.textContent="✦";
+  sd.style.left=(2+Math.random()*94)+"%";sd.style.top=(1+Math.random()*26)+"%";
+  sd.style.fontSize=(8+Math.random()*6).toFixed(0)+"px";
+  sd.style.animationDelay=(Math.random()*2.4).toFixed(2)+"s";
+  sd.style.animationDuration=(2.2+Math.random()*1.8).toFixed(2)+"s";
+  host.appendChild(sd);
+ }
+}catch(e){}
+
+updChips();updRank();
+document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.5 — Steady Pack + 24 improvements! ✨";
+</script>
 </body>
 </html>
