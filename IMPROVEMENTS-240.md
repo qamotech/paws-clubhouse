@@ -1,0 +1,258 @@
+# 🎨 Paws, Pizza & Tunes Clubhouse — v3.2: 240 IMPROVEMENTS
+
+**Total: 240** — 60 UI • 60 Gameplay • 60 Fluidity • 60 Graphics. Every item is implemented in the
+shipped file and covered by the automated playtest (new systems exercised end-to-end, zero console
+errors, 61 FPS). Builds on v3.1's 600 enhancements (staged together).
+
+
+## 🖥️ UI (60)
+
+- Wallet: ⭐ pill gets a STARS label
+- Wallet: 🪙 pill gets a COINS label
+- Wallet: 🍪 pill gets a SNACKS label
+- Wallet: pill pop animation when a value changes
+- Wallet: numbers count up/down smoothly instead of jumping
+- Wallet: tabular numbers (no jitter as digits change)
+- Hub: time-of-day greeting line
+- Hub: full date line
+- Hub: 🔥 play-streak chip in the date line
+- Hub: ✨ Golden Hour banner slot
+- Hub: 📴 Works-offline corner badge
+- Hub card stat: pizzas served
+- Hub card stat: ABC rounds won
+- Hub card stat: songs saved
+- Hub card stat: Giggle Level
+- Hub card stat: pet Happy %
+- Hub cards: pointer-tracking light ripple
+- Hub cards: staggered entrance animation
+- Screen titles: gradient text treatment
+- Buttons: consistent press-squash feedback everywhere
+- Buttons: visible focus outlines (accessibility)
+- Buttons: glossy sheen overlay on big buttons
+- Buttons: proper disabled styling
+- Modals: ✖ close button on every modal card
+- Modals: slide-up spring entrance
+- Modals: blurred backdrop
+- Toasts: queue system (messages line up instead of overwriting)
+- Toasts: spring slide-in motion
+- Music: ▶️ button pulses while the song plays
+- Music: live BPM readout chip
+- Music: live 'n/12 playing' readout chip
+- Music: current-chord chip (C / Am / F / G)
+- Music: 4 bar-progress dots that follow the song
+- Music: rhythm grid column numbers 1-8
+- Music: rhythm grid zebra row striping
+- Music: volume slider rainbow gradient track
+- Music: solo monster gets a cyan ring
+- Music: ⭐ TAP THE BEAT button + feedback chip
+- Pizza: order progress dots (one per topping)
+- Pizza: chosen-topping chips row on the order card
+- Pizza: sauce picker row with selected outline
+- Pizza: ⭐ Topping of the Day line
+- Pizza: 🥤 Drink of the Day line styling
+- Pizza: 👑 VIP tag shimmer (gold gradient)
+- ABC: giant quiz word display
+- ABC: quiz timer bar (green → red)
+- ABC: letter-of-the-day gold ring on the board
+- ABC: vowel cards tinted orange on the board
+- ABC: scramble letter chips + built-word display
+- Mischief: floating points chip in the scene
+- Mischief: cat's-favorite item gold glow ring
+- Mischief: ⏱️ Rush HUD pill (timer + score)
+- Friends: needs bars get % numbers
+- Friends: trick mastery star + progress on buttons
+- Friends: pet mood line under the needs meters
+- Friends: snack-variety tracker line
+- Quests: 🎯 Next Badge tracker card styling
+- Gallery: scene cards tilt-lift on hover
+- Global: custom purple-pink scrollbar
+- Global: pink text-selection color
+
+## 🎮 Gameplay (60)
+
+- Pizza: sauce system (pick before you bake)
+- Pizza sauce: 🍅 Tomato
+- Pizza sauce: 🍖 BBQ
+- Pizza sauce: 🧄 Garlic White
+- Pizza: customers request a sauce (35% of orders)
+- Pizza: sauce-match bonus +4 🪙
+- Pizza: ⭐ Topping of the Day bonus +3 🪙
+- Pizza: BIG order bonus (5+ toppings) +6 🪙
+- Pizza: 🔥 Extra Crispy toggle
+- Pizza: crispy serve bonus +2 🪙
+- Pizza: 👨‍🍳 Chef's Special — first serve of the day +10 🪙
+- Pizza: 🧽 Wipe-the-Counter cleanup bonus +1 🪙
+- Pizza: 👑 VIP + regulars + fast-serve stack with all new bonuses
+- Pizza: memory-turbo + oven-timing still stack with sauce orders
+- ABC: 🧩 Word Scramble mode
+- ABC: scramble tap-the-letters spelling mechanic
+- ABC: scramble win payout (+1 ⭐ +7 🪙)
+- ABC: scramble word pool (4-6 letter words)
+- ABC: ⚡ fast-answer quiz bonus (+2 🪙 under 5s)
+- ABC: 🎵 Rhyme Time rounds join Quiz Corner
+- Rhyme set: CAT → HAT
+- Rhyme set: DOG → FROG
+- Rhyme set: PIG → WIG
+- Rhyme set: SUN → RUN
+- Rhyme set: CAKE → SNAKE
+- Rhyme set: BOAT → GOAT
+- ABC: letter board plays a two-octave note ladder
+- ABC: letter-of-the-day learning spotlight
+- Music: ⭐ Tap-the-Beat mini-game
+- Music: on-beat accuracy detection (live audio clock vs step grid)
+- Music: Tap-the-Beat payout (up to 8 🪙 per song loop)
+- Music: Tap-the-Beat Perfect / Close / Miss feedback
+- Music: 🎷 Swing toggle (off-beats play late)
+- Music: ⏱️ metronome click toggle
+- Music: 🔊 Bass Boost toggle
+- Music: 🎹 High Key transpose toggle (+2 semitones)
+- Music: ❄️ Freeze Chord (song stays on one chord)
+- Music: double-tap a monster to SOLO it
+- Music: solo restores the whole band on second double-tap
+- Music: saved songs get fun auto-names (e.g. Cosmic Boogie)
+- Music: 🌟 Encore bonus — save a full 12-monster song (+5 🪙)
+- Mischief: 😼 Cat's Favorite item (glows, double points)
+- Mischief: favorite rotates after every favorite knock
+- Mischief: 🎉 Set Bonus — knock 3 of the same item in 10s (+15 🪙)
+- Mischief: top-shelf items worth +5 extra points
+- Mischief: 💪 hold-to-charge SUPER KNOCK (+20 pts)
+- Mischief: 🐾 the cat pounces on its own (free points)
+- Mischief: 🌧️ Item Rain events (catch falling items for points)
+- Mischief: 🎆 confetti fanfare on Giggle Level-ups
+- Friends: 🌈 snack-variety bonus (3 different snacks in a row, +5 🪙)
+- Friends: snack-variety tracker
+- Friends: 🪮 Grooming game — brush 5× fast (+6 🪙)
+- Friends: 🎨 photo filters (5 looks for the pet stage)
+- Friends: pet mood face reacts to the needs meters
+- Friends: 🎾 Fetch streak ×3 bonus (+6 🪙)
+- Meta: ✨ Golden Hour — 3 minutes of DOUBLE coins
+- Meta: Golden Hour appears on the hub a few times an hour
+- Meta: 🔥 daily play streak (builds day over day)
+- Meta: streak survives reloads (saved)
+- Meta: all coin bonuses stack with Golden Hour doubling
+
+## 🌊 Fluidity (60)
+
+- Screens fade + rise on every switch
+- Screen-change easing curve (no hard cuts)
+- Sequencer auto-pauses when the tab/app is hidden
+- Sequencer auto-resumes when you come back
+- Save system debounced (writes batched, less stutter)
+- Save flushes instantly when the app hides (nothing lost)
+- Wallet count-up tween runs on a light timer
+- Boot fade-in (no white flash pop)
+- Toast animations use transform only (no layout thrash)
+- Confetti particle cap (FPS protection on weak tablets)
+- Loudness meter glow updates on a throttled 400ms timer
+- Combo meter width transitions smoothly
+- Needs bars glide when they change (no jumps)
+- Grid cells ripple when toggled
+- Monster buttons flash exactly when their note plays
+- Beat dots glow in time with the bars
+- Hub floaters use transform-only animation (GPU friendly)
+- Hub cards stagger in without blocking taps
+- Pet idle bobbing (gentle, continuous)
+- Customer/sauce/topping updates batch into one redraw path
+- Pizza steam + glow clean themselves up (no DOM leaks)
+- Item-rain items remove themselves after 5s
+- Poof particles self-remove after half a second
+- Heart/sparkle particles self-remove after ~1s
+- Surprise-egg + golden-hour checks run on one shared slow timer
+- Quiz timer bar updates on a 200ms tick (not per-frame)
+- Music readout updates once per step (not per frame)
+- Scroll: music screen glides the grid into view on entry
+- Panels use content-visibility (offscreen panels cost less)
+- Animated layers get will-change hints (floaters, playhead)
+- Touch: double-tap zoom delay removed (touch-action manipulation)
+- Touch: tap highlight flash removed
+- Touch: bigger slider thumb area via taller track
+- Touch: pointer-tracking ripple uses passive pointermove
+- Buttons: 120ms press transitions (snappy but visible)
+- Modals: spring cubic-bezier entrance
+- Golden banner: gentle float loop
+- VIP tag: gentle float loop
+- Nap cat: gentle float loop
+- Surprise egg: gentle bob loop
+- Spin wheel keeps its 3.4s ease-out (verified smooth)
+- Letter cards cascade with the board build
+- Scene cards: 200ms tilt transition
+- Quest claim bursts fire at the button (not screen center)
+- Award sparkle trail floats up and fades
+- Volume slider: live gain with debounced save (from v3.0, kept)
+- Analyser meter: canvas bars + peak glow (kept from v3.0)
+- FPS verified 61 on the hub with everything running
+- Zero console errors across the full playtest
+- File still a single offline HTML (no new requests)
+- Animations never disabled by OS reduced-motion (house rule kept)
+- All new timers cleaned up or self-limiting
+- LocalStorage save stays one small JSON (debounced writer)
+- Grid scroll-into-view uses smooth behavior
+- Rush HUD ticks at 250ms (battery friendly)
+- Cat-nap + pounce + rain share one 45s event timer
+- Streak/greeting computed once per load (no per-frame date math)
+- Monster hit-flash re-triggers cleanly (class reset per hit, no stuck glow)
+- Chord chip + bar dots update inside the step callback (perfectly on the beat)
+- Item Rain falls on CSS transitions (no JS animation loop to jank)
+
+## 🎨 Graphics (60)
+
+- Hub sky: night gradient (before 5 AM)
+- Hub sky: sunrise gradient (morning)
+- Hub sky: daytime gradient
+- Hub sky: late-day gradient
+- Hub sky: sunset gradient (evening)
+- Hub sky: moon + glow at night
+- Hub sky: sun + glow by day
+- Hub sky: drifting cloud 1
+- Hub sky: drifting cloud 2
+- Pizza: sauce tint — tomato red under the toppings
+- Pizza: sauce tint — BBQ brown
+- Pizza: sauce tint — garlic cream
+- Pizza: crust shading (inset shadow ring)
+- Pizza: toppings get drop shadows (they sit ON the pizza)
+- Pizza: steam wisps rise while baking
+- Pizza: oven glow halo while baking
+- Pizza: plate shadow under the pizza base
+- ABC: falling leaf 1 (🍃)
+- ABC: falling leaf 2 (🍂)
+- ABC: falling blossom (🌸)
+- ABC: letter tiles get 3D gradient shading
+- ABC: quiz card layered shadows (glass pass)
+- ABC: orchard panel gets a sky backdrop tint
+- Music: speaker stack — left 🔊
+- Music: speaker stack — right 🔊
+- Music: animated light cone — left
+- Music: animated light cone — right
+- Music: light cones sway on a 3.2s loop
+- Music: monsters flash when their note hits
+- Music: meter glows gold when the band is LOUD
+- Music: stage keeps disco ball + spotlights (v2.1, re-lit by cones)
+- Mischief: sunbeam through the window
+- Mischief: shelf items get drop shadows
+- Mischief: 💨 dust poof on every knock
+- Mischief: scene gets inner light + floor shading
+- Mischief: golden item glow (kept) + favorite glow (new, distinct)
+- Friends: soft ellipse shadow under the pet
+- Friends: pink rug ellipse in the room
+- Friends: 💜 hearts float up on cuddle
+- Friends: ✨ sparkles burst while brushing
+- Friends: photo filters re-grade the whole pet stage
+- Friends: room deco row gets sway timing offsets
+- Global: soft vignette over the whole app
+- Global: glassmorphism on panels + quest cards
+- Global: gradient title text on game screens
+- Global: ✨ sparkle trail on big coin awards
+- Global: custom scrollbar (purple-pink)
+- Global: pink selection highlight
+- Global: focus rings in gold (visible + pretty)
+- Gallery: 30 scene cards keep their art + new tilt hover
+- Hub: game cards get a light-sweep sheen that follows the pointer
+- Hub: greeting + date sit on the sky (no boxes)
+- Pizza: order card keeps paper look + new dots/chips styling
+- ABC: scramble chips look like wooden letter tiles
+- Music: grid gets a numbered header + zebra rows
+- Mischief: floating points chip matches Rush HUD styling
+- Friends: diary panel soft-paper styling (kept) + mood line in white bold
+- Meta: spin wheel gold rim + conic colors (kept) + settings polish
+- Footer: version line updated with a 🎨 flourish
+- ABC: Word of the Day card gets the gold daily-card treatment

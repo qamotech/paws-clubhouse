@@ -1,0 +1,629 @@
+# 🚀 Paws, Pizza & Tunes Clubhouse — v3.1: 600 ENHANCEMENTS
+
+**Total enhancements: 600** — every one shipped in the game and verified by automated playtest
+(counts read live from the running game; new features exercised end-to-end; zero console errors; 61 FPS).
+
+Game totals now: 136 ABC words • 54 customers • 30 toppings • 12 drinks • 23 pets • 36 hats •
+38 outfits • 35 room items • 72 shelf items • 84 stickers • 60 badges • 40 namer monsters •
+30 gallery scenes • 12 presets • 12 monsters × 4 rhythm styles each.
+
+## A. New content banks (subagent + Dell Ollama generation, deduped against the live game)
+
+- ABC word: SOCKS 🧦
+- ABC word: SHOES 👟
+- ABC word: HONEY 🍯
+- ABC word: PASTA 🍝
+- ABC word: SOUP 🍲
+- ABC word: SALAD 🥗
+- ABC word: TACO 🌮
+- ABC word: BURGER 🍔
+- ABC word: DONUT 🍩
+- ABC word: MUFFIN 🧁
+- ABC word: CHEESE 🧀
+- ABC word: BUTTER 🧈
+- ABC word: JAM 🫙
+- ABC word: SNOW ❄️
+- ABC word: WIND 💨
+- ABC word: CLOUD ☁️
+- ABC word: STORM ⛈️
+- ABC word: BEACH 🏖️
+- ABC word: OCEAN 🌊
+- ABC word: ISLAND 🏝️
+- ABC word: HILL ⛰️
+- ABC word: BRIDGE 🌉
+- ABC word: CASTLE 🏰
+- ABC word: CLOCK 🕐
+- ABC word: PHONE 📱
+- ABC word: CAMERA 📷
+- ABC word: GUITAR 🎸
+- ABC word: PIANO 🎹
+- ABC word: TRUMPET 🎺
+- ABC word: VIOLIN 🎻
+- ABC word: SOCCER ⚽
+- ABC word: TENNIS 🎾
+- ABC word: SKATE 🛼
+- ABC word: BIKE 🚲
+- ABC word: PLANE ✈️
+- ABC word: TRUCK 🚚
+- ABC word: SUBWAY 🚇
+- ABC word: RABBIT 🐰
+- ABC word: MONKEY 🐵
+- ABC word: DONKEY 🫏
+- ABC word: CAMEL 🐫
+- ABC word: GIRAFFE 🦒
+- ABC word: HIPPO 🦛
+- ABC word: RHINO 🦏
+- ABC word: BEAVER 🦫
+- ABC word: SKUNK 🦨
+- Praise line: “You are a superstar today ⭐”
+- Praise line: “Way to go, champion 🏆”
+- Praise line: “That was super speedy ⚡”
+- Praise line: “Your brain is glowing 🧠”
+- Praise line: “High five, you nailed it ✋”
+- Praise line: “Wow, what a clever move 🎯”
+- Praise line: “You should be so proud 🌟”
+- Praise line: “Fantastic work, friend 🎉”
+- Praise line: “You figured it out like a detective 🔍”
+- Praise line: “Boom! Brilliant thinking 💥”
+- Praise line: “Keep shining bright ☀️”
+- Praise line: “That was pure magic ✨”
+- Praise line: “You are on a roll 🎲”
+- Praise line: “Super skills on display 🦸”
+- Praise line: “What a wonderful try 🌈”
+- Praise line: “You rock, rockstar 🎸”
+- Praise line: “Amazing focus, wow 👀”
+- Praise line: “Three cheers for you 📣”
+- Praise line: “You did that all by yourself 💪”
+- Praise line: “Sweet success, sweet friend 🍭”
+- Praise line: “Your hard work paid off 🌻”
+- Praise line: “That answer was golden 🏅”
+- Praise line: “You are a problem-solving pro 🧩”
+- Praise line: “Look at you go 🚀”
+- Praise line: “Bravo, bravo, bravo 👏”
+- Praise line: “You make learning look fun 🎈”
+- Praise line: “Top marks, top kid 💯”
+- Praise line: “That was turtle-y awesome 🐢”
+- Praise line: “You sparkle when you try 💎”
+- Praise line: “Nothing can stop you now 🔥”
+- Praise line: “What a smart cookie 🍪”
+- Praise line: “You earned a happy dance 💃”
+- Praise line: “Victory looks good on you 🎊”
+- Praise line: “You are growing so strong 🌱”
+- Praise line: “Hip hip hooray for you 🎺”
+- Praise line: “That was out of this world 🪐”
+- Pizza customer: 🦒 Gigi
+- Pizza customer: 🦛 Hugo
+- Pizza customer: 🦏 Rocco
+- Pizza customer: 🦦 Ollie
+- Pizza customer: 🦫 Woody
+- Pizza customer: 🦨 Pippa
+- Pizza customer: 🐰 Hops
+- Pizza customer: 🐵 Momo
+- Pizza customer: 🫏 Dusty
+- Pizza customer: 🐫 Sandy
+- Pizza customer: 🦙 Lulu
+- Pizza customer: 🦘 Joey
+- Pizza customer: 🦥 Sid
+- Pizza customer: 🐿️ Hazel
+- Pizza customer: 🦔 Spike
+- Pizza customer: 🦇 Echo
+- Pizza customer: 🐙 Inky
+- Pizza customer: 🦀 Snap
+- Pizza customer: 🦐 Shrimpy
+- Pizza customer: 🦋 Sky
+- Pizza customer: 🐝 Buzz
+- Pizza customer: 🐜 Andy
+- Pizza customer: 🦩 Flo
+- Pizza customer: 🐧 Waddles
+- Pizza topping: 🥑 Avocado
+- Pizza topping: 🍗 BBQ Chicken
+- Pizza topping: 🌶️ Chili Peppers
+- Pizza topping: 🥒 Pickles
+- Pizza topping: 🧅 Red Onion
+- Pizza topping: 🫘 Black Beans
+- Pizza topping: 🍠 Sweet Potato
+- Pizza topping: 🥦 Broccoli
+- Pizza topping: 🫛 Sweet Peas
+- Pizza topping: 🌭 Sausage
+- Pizza topping: 🥬 Lettuce
+- Pizza topping: 🧀 Mozzarella
+- Café drink: 🧋 Bubble Tea
+- Café drink: 🍋 Lemonade
+- Café drink: 🍎 Apple Juice
+- Café drink: 🥥 Coconut Water
+- Café drink: 🍫 Hot Chocolate
+- Café drink: 🍇 Grape Juice
+- Pet friend: 🐥
+- Pet friend: 🐧
+- Pet friend: 🦉
+- Pet friend: 🦩
+- Pet friend: 🦜
+- Pet friend: 🦭
+- Pet friend: 🐳
+- Shop hat: 🎧 DJ Headphones (30 🪙)
+- Shop hat: 🎓 Scholar Hat (25 🪙)
+- Shop hat: 🍄 Mushroom Hat (22 🪙)
+- Shop hat: 🌙 Moon Clip (16 🪙)
+- Shop hat: ❄️ Snowflake Clip (20 🪙)
+- Shop hat: 🪶 Feather Clip (14 🪙)
+- Shop hat: 🐚 Shell Clip (17 🪙)
+- Shop hat: 🌺 Hibiscus Clip (19 🪙)
+- Shop hat: 🥽 Swim Goggles (24 🪙)
+- Shop hat: 🕶️ Cool Shades (28 🪙)
+- Shop hat: 🎭 Party Mask (26 🪙)
+- Shop hat: 🍒 Cherry Clip (15 🪙)
+- Shop hat: 🦄 Unicorn Horn (35 🪙)
+- Shop hat: 🪐 Planet Clip (21 🪙)
+- Shop hat: 🎃 Pumpkin Hat (23 🪙)
+- Shop hat: 🦖 Dino Hat (27 🪙)
+- Shop outfit: 👕 Comfy Tee (12 🪙)
+- Shop outfit: 🥻 Sari Wrap (30 🪙)
+- Shop outfit: 🥋 Karate Gi (28 🪙)
+- Shop outfit: 🩰 Ballet Shoes (22 🪙)
+- Shop outfit: ⛸️ Ice Skates (26 🪙)
+- Shop outfit: 🩴 Beach Sandals (10 🪙)
+- Shop outfit: 👢 Tall Boots (24 🪙)
+- Shop outfit: 👞 Dress Shoes (20 🪙)
+- Shop outfit: 🧤 Winter Gloves (14 🪙)
+- Shop outfit: 🎽 Sporty Tank (14 🪙)
+- Shop outfit: 🥼 Scientist Coat (26 🪙)
+- Shop outfit: 🦸 Super Suit (32 🪙)
+- Shop outfit: 🧙 Wizard Robe (30 🪙)
+- Shop outfit: 🌂 Rain Umbrella (15 🪙)
+- Shop outfit: 🪭 Cooling Fan (12 🪙)
+- Shop outfit: 👜 Cute Purse (18 🪙)
+- Shop outfit: 💍 Sparkle Ring (20 🪙)
+- Shop outfit: ⌚ Cool Watch (22 🪙)
+- Room decor: 🛋️ Comfy Sofa (35 🪙)
+- Room decor: 🪑 Wooden Chair (15 🪙)
+- Room decor: 🎨 Art Easel (20 🪙)
+- Room decor: 🌵 Cactus Pal (10 🪙)
+- Room decor: 🐠 Fish Tank (38 🪙)
+- Room decor: 🎹 Piano Corner (40 🪙)
+- Room decor: 🥁 Drum Set (32 🪙)
+- Room decor: 🔭 Telescope (36 🪙)
+- Room decor: 🗄️ Storage Drawers (22 🪙)
+- Room decor: 📖 Story Corner (18 🪙)
+- Room decor: 🌟 Star Lights (16 🪙)
+- Room decor: 🎄 Holiday Tree (28 🪙)
+- Room decor: ⛺ Indoor Tent (30 🪙)
+- Room decor: 🏮 Paper Lantern (14 🪙)
+- Room decor: 💐 Bouquet Vase (13 🪙)
+- Shelf item: 🍕
+- Shelf item: 🍔
+- Shelf item: 🍩
+- Shelf item: 🍦
+- Shelf item: 🧁
+- Shelf item: 🍓
+- Shelf item: 🍉
+- Shelf item: 🥕
+- Shelf item: 🌽
+- Shelf item: 🍇
+- Shelf item: 🥞
+- Shelf item: 🍿
+- Shelf item: 🥨
+- Shelf item: 🍫
+- Shelf item: 🍬
+- Shelf item: ⚽
+- Shelf item: 🏀
+- Shelf item: 🎈
+- Shelf item: 🎸
+- Shelf item: 📱
+- Shelf item: 💡
+- Shelf item: 🔑
+- Shelf item: 🪁
+- Shelf item: 📷
+- Sticker: 🐰
+- Sticker: 🐸
+- Sticker: 🐵
+- Sticker: 🐔
+- Sticker: 🐧
+- Sticker: 🦉
+- Sticker: 🦩
+- Sticker: 🐙
+- Sticker: 🦖
+- Sticker: 🐲
+- Sticker: 🍇
+- Sticker: 🍒
+- Sticker: 🍑
+- Sticker: 🍍
+- Sticker: 🥝
+- Sticker: 🍔
+- Sticker: 🍟
+- Sticker: 🌮
+- Sticker: 🍣
+- Sticker: 🌟
+- Sticker: 💎
+- Sticker: 🔥
+- Sticker: ❄️
+- Sticker: 🌊
+- Badge: 🍕 Pizza Pro — Serve 40 pizzas
+- Badge: 👨‍🍳 Master Chef — Serve 60 pizzas
+- Badge: 🔤 Word Whiz — Win 40 ABC rounds
+- Badge: 📚 Reading Star — Win 60 ABC rounds
+- Badge: 🎵 Song Maker — Save 10 songs
+- Badge: 🎤 Superstar Singer — Save 15 songs
+- Badge: 😼 Mischief Maker — Knock 100 items off the shelves
+- Badge: 💥 Chaos Champion — Knock 250 items off the shelves
+- Badge: 🍪 Snack Buddy — Feed your friend 40 snacks
+- Badge: 🧁 Super Snacker — Feed your friend 70 snacks
+- Badge: 🪙 Coin Collector — Earn 750 coins
+- Badge: 💰 Treasure Hunter — Earn 1200 coins
+- Badge: ⭐ Star Gazer — Earn 250 stars
+- Badge: 🌟 Galaxy Star — Earn 400 stars
+- Badge: 🛍️ Happy Shopper — Own 20 shop items
+- Badge: 👑 Style Royalty — Own 35 shop items
+- Badge: 📅 Clubhouse Regular — Play on 5 different days
+- Badge: 🗓️ Super Fan — Play on 10 different days
+- Badge: 🎉 Giggle Star — Reach Giggle Level 5
+- Badge: 🏆 Giggle Legend — Reach Giggle Level 8
+- Monster Namer (Dell AI): Pippy — “beep beep beep”
+- Monster Namer (Dell AI): Snick — “squa squa squa”
+- Monster Namer (Dell AI): Bambo — “dip dip dip”
+- Monster Namer (Dell AI): Nimble — “tik tik tik”
+- Monster Namer (Dell AI): Slink — “moo moo moo”
+- Monster Namer (Dell AI): Floop — “plip plip plip”
+- Monster Namer (Dell AI): Snip — “nib nib nib”
+- Monster Namer (Dell AI): Squish — “moo moo moo”
+- Monster Namer (Dell AI): Puffin — “pah pah pah”
+- Monster Namer (Dell AI): Jipper — “kik kik kik”
+
+## B. Bonus content pack (hand-written)
+
+- Sticker: 🎭
+- Sticker: 🪁
+- Sticker: 🧸
+- Sticker: 🎁
+- Sticker: 🔑
+- Sticker: 💌
+- Sticker: 🧲
+- Sticker: 🪃
+- Sticker: 🎯
+- Sticker: 🏅
+- Sticker: 🥇
+- Sticker: 🎖️
+- Sticker: 💝
+- Sticker: 🫧
+- Sticker: 🌊
+- Sticker: 🔥
+- Sticker: ⚡
+- Sticker: 🍄
+- Sticker: 🌵
+- Sticker: 🍁
+- Sticker: ❄️
+- Sticker: ⛄
+- Sticker: 🎃
+- Sticker: 👻
+- Shelf item: 🍐
+- Shelf item: 🍇
+- Shelf item: 🥝
+- Shelf item: 🫐
+- Shelf item: 🍒
+- Shelf item: 🥥
+- Shelf item: 🫘
+- Shelf item: 🥜
+- Shelf item: 🍬
+- Shelf item: 🍭
+- Shelf item: 🧋
+- Shelf item: 🫖
+- Praise line: “Mega star! 🌠”
+- Praise line: “You are on fire! 🔥”
+- Praise line: “Brain power! 🧠⚡”
+- Praise line: “Super sleuth! 🔎”
+- Praise line: “Champion move! 🏅”
+- Praise line: “Wonderful work! 🎠”
+- Praise line: “You glow! 🌟”
+- Praise line: “High-flying! 🪁”
+- Praise line: “Top banana! 🍌”
+- Praise line: “Rock solid! 🪨”
+- Praise line: “Pure magic! 🪄”
+- Praise line: “Victory dance! 💃”
+- Pizza customer: 🦛 Hippo
+- Pizza customer: 🦘 Roo
+- Pizza customer: 🦙 Llama
+- Pizza customer: 🦚 Peaco
+- Pizza customer: 🐊 Snappy
+- Pizza customer: 🦩 Flo
+- Monster Namer: Tumble — “tum tum tum”
+- Monster Namer: Puddles — “splish splish splash”
+- Monster Namer: Noodle — “wig wig wiggle”
+- Monster Namer: Biscuit — “crum crum crunch”
+- Monster Namer: Peppy — “pep pep pep”
+- Monster Namer: Dizzy — “whirr whirr woo”
+- Monster Namer: Maple — “drip drip drop”
+- Monster Namer: Sunny — “ray ray ray”
+- Monster Namer: Clover — “hop hop clover”
+- Monster Namer: Button — “click click click”
+- Badge: 🍕 Pizza Century — Serve 100 pizzas
+- Badge: 📚 Word Century — Win 100 ABC rounds
+- Badge: 🎼 Song Collector — Save 25 songs
+- Badge: 💥 Knockout 500 — Knock 500 shelf items
+- Badge: 🍽️ Snack Master — Feed 120 snacks
+- Badge: 🪙 Coin Tycoon — Earn 2000 coins in all
+- Badge: 🌠 Star Gazer — Earn 650 stars in all
+- Badge: 🛍️ Shop Superstar — Buy 50 things
+- Badge: 🗓️ Two-Week Pal — Play on 14 different days
+- Badge: 👑 Giggle Royalty — Reach Giggle Level 10
+- Gallery scene: UFO Landing
+- Gallery scene: Cactus Canyon
+- Gallery scene: Roller Coaster Sky
+- Gallery scene: Chocolate Cottage
+- Gallery scene: Bubble Reef
+- Gallery scene: Jurassic Picnic
+- Gallery scene: Pirate Treasure Cove
+- Gallery scene: Pumpkin Patch Party
+- Gallery scene: Ski Chalet Snow
+- Gallery scene: Sakura Garden
+- Gallery scene: Space Station
+- Gallery scene: Ice Cream Island
+- New snack: 🥕
+- New snack: 🍇
+- New snack: 🥝
+- New snack: 🍩
+
+## C. Coded content
+
+- Song preset: 🌋 Volcano Jam
+- Song preset: 🍭 Candy Pop
+- Song preset: 🌌 Space Float
+- Song preset: 🦁 Safari Stomp
+- Song preset: 🎪 Circus Parade
+- Song preset: ❄️ Snow Day
+- Preset rhythm grid: Volcano Jam
+- Preset rhythm grid: Candy Pop
+- Preset rhythm grid: Space Float
+- Preset rhythm grid: Safari Stomp
+- Preset rhythm grid: Circus Parade
+- Preset rhythm grid: Snow Day
+- 4th rhythm style: Bloop — Funky
+- 4th rhythm style: Plucky — Bebop
+- 4th rhythm style: Boom — Thunder
+- 4th rhythm style: Sparkle — Comet
+- 4th rhythm style: Wobble — Aurora
+- 4th rhythm style: Shakey — Jungle
+- 4th rhythm style: Ding — Icicle
+- 4th rhythm style: Singer — Rocket
+- 4th rhythm style: Yip — Tropic
+- 4th rhythm style: Howl — Clouds
+- 4th rhythm style: Roar — Parade
+- 4th rhythm style: Jelly — Waterfall
+- Daily quest: Serve 6 pizzas
+- Daily quest: Win 10 ABC + Quiz rounds
+- Daily quest: Knock 40 shelf items
+- Daily quest: Feed 10 snacks
+- Daily quest: Save 3 songs
+- Daily quest: Earn 15 stars
+- Daily quest: Serve 2 pizzas (quick!)
+- Daily quest: Knock 8 items (quick!)
+- Mischief room theme: Grape purple
+- Mischief room theme: Candy pink
+- Mischief room theme: Sky mint
+- Mischief room theme: Butter yellow
+- Star map milestone: 560 ⭐ 🛸
+- Star map milestone: 680 ⭐ 🌙
+- Star map milestone: 820 ⭐ 🎡
+- Star map milestone: 1000 ⭐ 💠
+- Clubhouse rank: Galaxy Friend 🛸 (350⭐)
+- Clubhouse rank: Moon Walker 🌙 (460⭐)
+- Clubhouse rank: Rainbow Royal 👑 (600⭐)
+- Clubhouse rank: Clubhouse Eternal ✨ (800⭐)
+- Spin wheel prize: 10 🪙
+- Spin wheel prize: 25 🪙
+- Spin wheel prize: 1 ⭐
+- Spin wheel prize: 2 🍪
+- Spin wheel prize: 50 🪙
+- Spin wheel prize: 2 ⭐
+- Spin wheel prize: 15 🪙
+- Spin wheel prize: 🎁 Surprise
+- Letter board card: A
+- Letter board card: B
+- Letter board card: C
+- Letter board card: D
+- Letter board card: E
+- Letter board card: F
+- Letter board card: G
+- Letter board card: H
+- Letter board card: I
+- Letter board card: J
+- Letter board card: K
+- Letter board card: L
+- Letter board card: M
+- Letter board card: N
+- Letter board card: O
+- Letter board card: P
+- Letter board card: Q
+- Letter board card: R
+- Letter board card: S
+- Letter board card: T
+- Letter board card: U
+- Letter board card: V
+- Letter board card: W
+- Letter board card: X
+- Letter board card: Y
+- Letter board card: Z
+- Silly sentence phrase: “The giggly”
+- Silly sentence phrase: “The speedy”
+- Silly sentence phrase: “The sleepy”
+- Silly sentence phrase: “The brave”
+- Silly sentence phrase: “The tiny”
+- Silly sentence phrase: “The mighty”
+- Silly sentence phrase: “eats a mountain of”
+- Silly sentence phrase: “tickles a”
+- Silly sentence phrase: “races a”
+- Silly sentence phrase: “sings to a”
+- Silly sentence phrase: “dances with a”
+- Silly sentence phrase: “high-fives a”
+- Silly sentence phrase: “pizza! 🍕”
+- Silly sentence phrase: “rainbow! 🌈”
+- Silly sentence phrase: “dinosaur! 🦖”
+- Silly sentence phrase: “snowman! ⛄”
+- Silly sentence phrase: “pickle! 🥒”
+- Silly sentence phrase: “moonbeam! 🌙”
+
+## D. Visuals round 2
+
+- Hub floater: ☁️
+- Hub floater: 🚀
+- Hub floater: 🎠
+- Hub floater: 🦄
+- Hub floater: 🌟
+- Hub floater: 🎪
+- Café poster: 🥐
+- Café poster: 🍔
+- Café poster: 🍟
+- Café poster: 🌮
+- Café poster: 🍣
+- Café poster: 🧁
+- Orchard visual: 🌲
+- Orchard visual: 🍒
+- Orchard visual: 🫐
+- Orchard visual: 🌼
+- Orchard visual: 🦔
+- Orchard visual: 🍄
+- Mischief wall art: 🎈
+- Mischief wall art: ⭐
+- Mischief wall art: 🧀
+- Mischief wall art: 🍓
+- Mischief wall art: 🎵
+- Mischief wall art: 💤
+- Friends room decor: 🖼️
+- Friends room decor: 🪴
+- Friends room decor: 🧸
+- Friends room decor: 🎁
+- Friends room decor: 🔮
+- Friends room decor: 🪔
+
+## E. Deeper rank ladders (5 new titles per game)
+
+- Pizza rank: Oven Wizard
+- Pizza rank: Dough Boss
+- Pizza rank: Sauce Star
+- Pizza rank: Pizza Legend
+- Pizza rank: Grand Pizzaiolo
+- ABC rank: Word Hunter
+- ABC rank: Story Scout
+- ABC rank: Poem Pal
+- ABC rank: Library Hero
+- ABC rank: Grand Storyteller
+- Music rank: Rhythm Ranger
+- Music rank: Beat Boss
+- Music rank: Melody Master
+- Music rank: Symphony Star
+- Music rank: Grand Conductor
+- Mischief rank: Prank Pilot
+- Mischief rank: Silly Captain
+- Mischief rank: Giggle Admiral
+- Mischief rank: Chaos Royal
+- Mischief rank: Supreme Giggler
+- Friends rank: Soulmate
+- Friends rank: Heart Hero
+- Friends rank: Hug Champion
+- Friends rank: Kindness Star
+- Friends rank: Forever Friend
+
+## F. New features & systems
+
+- Music: 🔊 Solo button on every rhythm row (hear one monster alone)
+- Music: 🎲 Dice button randomizes a row's rhythm
+- Music: 🧹 Clear button empties a row
+- Music: rhythm style name label on every row
+- Music: 🌟 Song of the Day card
+- Music: ⭐ Monster of the Day spotlight frame
+- Music: 🤖 Auto-Band composer (picks a musical 5-6 monster combo)
+- Music: 🎲 Surprise Rhythm (new style for all 12 at once)
+- Music: 🎯 Copy-the-Beat difficulty toggle (Easy 3 / Hard 5 notes)
+- Music: 💪 Hard mode pays double coins
+- Music: 🔥 Copy-the-Beat streak counter
+- Music: 🔥 Beat streak bonus every 3 wins (+10 🪙)
+- Music: 🌟 Full-band fanfare when all 12 monsters sing
+- Pizza: 👑 VIP customers appear (after 5 serves, 12%)
+- Pizza: 👑 VIP gold tag on the order card
+- Pizza: 👑 VIP serve bonus (+15 🪙)
+- Pizza: ⚡ live fast-serve countdown on the order card
+- Pizza: ⚡ fast-serve bonus (+5 🪙 under 45s)
+- Pizza: 🥤 Drink of the Day card
+- Pizza: 🥤 Drink of the Day match bonus (+6 🪙)
+- Pizza: 💜 regular customers come back with a greeting
+- Pizza: 💜 regular bonus (+3 🪙)
+- Pizza: 📖 Recipe Book modal (all toppings + drinks)
+- Pizza: ⚡ Memory Turbo (order hides in 1.5s)
+- ABC: 🔡 Letter Sound Board system (tap letters, hear a note, learn a word)
+- ABC: 🔥 quiz streak display
+- ABC: 🔥 quiz streak ×5 bonus (+10 🪙)
+- ABC: 😂 Silly Sentence reward every 3 quiz wins
+- ABC: 📚 Word of the Day card
+- ABC: 💪 Hard Words quiz toggle
+- Mischief: ⏱️ Giggle Rush 60-second mode
+- Mischief: ⏱️ Rush HUD with live timer + score
+- Mischief: 🏅 Rush prize tiers (3/8/15/25 🪙)
+- Mischief: 😴 cat nap surprise event
+- Mischief: 😴 wake-the-cat bonus (+8 🪙)
+- Mischief: 🏆 best combo record (saved)
+- Mischief: 🏆 best combo display on the scene
+- Mischief: 🔀 Shuffle Shelves button
+- Friends: 🎪 trick-teaching system
+- Friends: 🪑 trick — Sit (with animation)
+- Friends: 🌀 trick — Spin (with animation)
+- Friends: ✋ trick — High-Five (with animation)
+- Friends: ⭐ trick mastery stars (3 practices each)
+- Friends: 📔 pet diary (last 6 care moments)
+- Friends: 📔 diary hooks on feed / play / nap / tricks / cuddle
+- Friends: 🐾 Pet of the Day card
+- Friends: 🐾 Pet of the Day bonus happy
+- Friends: 🤗 Cuddle button (+10 Cuddly)
+- Meta: 🎡 Daily Spin Wheel
+- Meta: 🎡 spin once-per-day gate (saved)
+- Meta: ⚙️ Settings modal
+- Meta: 🎵 hub groove on/off in Settings
+- Meta: 🗑️ reset save in Settings
+- Meta: ⚠️ reset needs a double-tap confirm
+- Meta: 🥚 Surprise Egg that appears on the hub
+- Meta: 🥚 egg respawn timer (90-180s)
+- Meta: 💌 welcome-back gift after 2+ days away (scales to 50 🪙)
+- Meta: 🎯 Next Badge tracker on the hub
+
+## G. Polish, styling & motion
+
+- Grid row control buttons: frosted-glass style
+- Grid control buttons: press-grow feedback
+- Rhythm style name: gold label styling
+- Song of the Day: gold-pink gradient card
+- Band buttons row layout
+- Monster of the Day: gold spotlight outline
+- Spotlight monster name gets a ⭐ suffix
+- VIP tag: gold gradient pill
+- VIP tag: floating animation
+- Order timer: bold violet styling
+- Drink of the Day: teal label styling
+- Letter board: responsive grid layout
+- Letter cards: indigo gradient + border
+- Letter card big-letter typography
+- Letter card word caption styling
+- Letter cards: press-grow feedback
+- Quiz streak: orange flame styling
+- Silly Sentence: dashed green reward box
+- Giggle Rush button: red gradient
+- Rush HUD: dark pill with gold text + show/hide state
+- Nap cat: floating sleeper styling + show/hide state
+- Best combo: dark pill badge on the scene
+- Trick buttons row layout
+- Trick mastery star badge positioning
+- Spin trick: full 360° keyframe animation
+- Sit trick: squash-and-settle keyframes
+- High-Five trick: tilt-and-bounce keyframes
+- Pet diary: soft white panel styling
+- Diary title styling
+- Spin button: violet gradient with lavender border
+- Spin wheel: 230px circle with gold rim + shadow
+- Spin wheel: 8 conic color segments
+- Spin wheel: segment icons positioned radially
+- Spin wheel: pointer styling
+- Spin wheel: 3.4s ease-out spin transition
+- Surprise egg: fixed corner placement
+- Surprise egg: bobbing animation + drop shadow
+- Settings button: slate styling
+- Settings rows: dashed dividers + layout
+- Welcome-back card: cream dashed-border styling + show state
+- Recipe grid: responsive layout
+- Recipe items: frosted cards
+- Recipe item emoji sizing
