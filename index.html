@@ -938,6 +938,16 @@ h2.title{margin:2px 0 8px}
 /* #24 twinkling hub stars */
 .starDot{position:absolute;color:#fef08a;pointer-events:none;line-height:1;animation:twinkle 2.8s ease-in-out infinite alternate;text-shadow:0 0 6px rgba(254,240,138,.9)}
 @keyframes twinkle{from{opacity:.18;transform:scale(.75)}to{opacity:.85;transform:scale(1.15)}}
+/* ================= v3.6 — SEASONAL TUNES ================= */
+.presetRow2 .seasonBtn{background:linear-gradient(180deg,#fef9c3,#fde68a);border:3px solid #f59e0b;color:#78350f}
+.seasonLbl{display:inline-flex;align-items:center;font-weight:900;font-size:13.5px;color:#fff;background:linear-gradient(90deg,#0ea5e9,#22c55e,#f59e0b,#ef4444);padding:6px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+/* ================= v3.7 — STUDIO PACK ================= */
+.monster{position:relative}
+@keyframes singPulseK{0%{transform:scale(1)}30%{transform:scale(1.13) rotate(-2deg)}100%{transform:scale(1)}}
+.monster.singPulse{animation:singPulseK .26s ease-out;box-shadow:0 0 0 4px rgba(255,217,61,.75),0 0 22px rgba(255,217,61,.8);z-index:3}
+.noteSpark{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:17px;color:#ffd93d;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none;animation:sparkUpK .9s ease-out forwards;z-index:5}
+@keyframes sparkUpK{to{transform:translate(-50%,-36px) rotate(14deg);opacity:0}}
+.rowGlow{background:rgba(255,217,61,.14)!important;border-radius:12px}
 </style>
 </head>
 <body>
@@ -3587,6 +3597,337 @@ try{
 
 updChips();updRank();
 document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.5 — Steady Pack + 24 improvements! ✨";
+</script>
+<script>
+/* ================= v3.6 — SEASONAL TUNES: 2 per season, composed for the 12-monster band =================
+   Each tune = band (layers) + an 8-step grid per instrument + its own tempo.
+   Pitches come from each instrument's built-in melodic contour over the
+   4-bar chord loop, so the grids below are written as arrangements:
+   groove first (drums/bass interlock), one lead voice, one texture, one sparkle. */
+var SEASON_PRESETS=[
+ /* SPRING */
+ ["🌸 Blossom Bounce",{drums:1,bass:1,marimba:1,pluck:1,bells:1,shaker:1},112],
+ ["🌧️ April Rain",{pad:1,harp:1,flute:1,arp:1,bells:1},96],
+ /* SUMMER */
+ ["🏖️ Beach Day Jam",{drums:1,bass:1,brass:1,marimba:1,lead:1,shaker:1},132],
+ ["🍦 Ice Cream Truck",{bells:1,pluck:1,bass:1,harp:1,shaker:1},112],
+ /* FALL */
+ ["🍂 Harvest Hoedown",{drums:1,bass:1,pluck:1,flute:1,shaker:1},112],
+ ["🎃 Pumpkin Parade",{bass:1,drums:1,bells:1,brass:1,pad:1},96],
+ /* WINTER */
+ ["❄️ Snowflake Waltz",{harp:1,bells:1,pad:1,flute:1,bass:1},96],
+ ["🎄 Jingle Jam",{bells:1,drums:1,bass:1,brass:1,marimba:1,shaker:1},132]];
+var SEASON_GRIDS=[
+ /* Blossom Bounce — marimba bounces the melody, bells chime the turns */
+ {drums:[1,0,1,0,1,0,1,0],bass:[1,0,0,0,1,0,1,0],marimba:[1,0,1,0,0,1,0,1],
+  pluck:[0,1,0,1,0,0,1,0],bells:[1,0,0,1,0,0,1,0],shaker:[0,1,0,1,0,1,0,1]},
+ /* April Rain — harp raindrops over a soft pad, flute breathes, arp patter */
+ {pad:[1,0,0,0,1,0,0,0],harp:[1,0,1,0,0,1,0,1],flute:[1,0,0,0,0,0,1,0],
+  arp:[0,1,0,1,0,1,0,1],bells:[0,0,1,0,0,0,0,1]},
+ /* Beach Day Jam — brass stabs answered by the lead, driving groove */
+ {drums:[1,0,1,1,1,0,1,0],bass:[1,0,1,0,1,0,1,0],brass:[1,0,1,0,0,1,0,0],
+  marimba:[1,1,0,1,0,1,0,1],lead:[0,0,1,0,1,0,0,1],shaker:[1,1,0,1,1,0,1,1]},
+ /* Ice Cream Truck — the bells ARE the truck chime, harp sprinkles between */
+ {bells:[1,0,1,0,1,0,1,0],pluck:[1,0,0,1,0,1,0,0],bass:[1,0,0,0,1,0,0,0],
+  harp:[0,1,0,1,0,1,0,1],shaker:[0,1,0,1,0,1,0,1]},
+ /* Harvest Hoedown — banjo-rolls on pluck, stomp groove, flute echoes */
+ {drums:[1,0,0,1,1,0,0,1],bass:[1,0,1,0,0,1,0,0],pluck:[1,1,0,1,1,0,1,0],
+  flute:[0,0,1,0,0,0,1,0],shaker:[1,0,0,1,0,0,1,0]},
+ /* Pumpkin Parade — creeping bass, sparse thumps, eerie off-beat chimes */
+ {bass:[1,0,0,1,0,0,1,0],drums:[1,0,0,0,0,0,1,0],bells:[0,1,0,0,0,1,0,0],
+  brass:[0,0,1,0,0,0,0,1],pad:[1,0,0,0,0,0,0,0]},
+ /* Snowflake Waltz — harp gliss sweeps, chimes on the 0-3-6 waltz lilt */
+ {harp:[1,1,1,0,1,1,0,0],bells:[1,0,0,1,0,0,1,0],pad:[1,0,0,0,0,0,0,0],
+  flute:[1,0,0,0,1,0,0,0],bass:[1,0,0,0,1,0,0,0]},
+ /* Jingle Jam — jingle bells up front, holiday brass punches, sleigh shake */
+ {bells:[1,1,0,1,1,0,1,0],drums:[1,0,1,0,1,0,1,0],bass:[1,0,0,0,1,0,1,0],
+  brass:[1,0,0,1,0,1,0,0],marimba:[0,1,0,1,0,0,1,0],shaker:[1,1,0,1,1,1,0,1]}];
+(function(){
+ var row=document.querySelector(".presetRow2");if(!row)return;
+ var lbl=document.createElement("span");lbl.className="seasonLbl";lbl.textContent="🌈 Season Tunes";
+ row.appendChild(lbl);
+ SEASON_PRESETS.forEach(function(p,pi){
+  PRESETS.push([p[0],p[1]]);
+  var b=document.createElement("button");b.className="seasonBtn";b.textContent=p[0];
+  b.addEventListener("click",function(){
+   audio();startSeq();
+   Object.keys(layers).forEach(function(k){layers[k]=!!p[1][k]});
+   var g=SEASON_GRIDS[pi];
+   GRID_KEYS.forEach(function(k){if(g[k])S.grid[k]=g[k].slice()});
+   BPM=p[2];
+   document.querySelectorAll(".tempoRow button").forEach(function(x){x.classList.toggle("sel",x.textContent.indexOf(String(p[2]))>=0)});
+   save();syncMonsters();syncGrid();sfx("sparkle");
+   $("musicMsg").textContent=p[0]+" — listen to that! 🎶";
+  });
+  row.appendChild(b);
+ });
+})();
+document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.6 — Seasonal Tunes are here! 🌸🏖️🍂❄️";
+</script>
+<script>
+/* ================= v3.7 — STUDIO PACK: 84 music enhancements =================
+   Each monster now sings ONE composed part of a 4-bar song (C–Am–F–G),
+   through a studio voice, on a mixed bus. The grid still chooses WHO plays
+   and WHEN (which steps) — the parts decide WHAT they sing. */
+var KI={};GRID_KEYS.forEach(function(k,i){KI[k]=i});
+function sxHash(n){var x=Math.sin(n)*43758.5453;return x-Math.floor(x)}
+
+/* ---- studio bus (#51) + space send (#52) ---- */
+var sxBus=null,sxVerb=null,sxNoiseBuf=null;
+function sxInit(){
+ if(sxBus||!AC)return;
+ try{
+  sxBus=AC.createGain();sxBus.gain.value=0;
+  var shaper=AC.createWaveShaper(),curve=new Float32Array(256);
+  for(var i=0;i<256;i++){var x=i/128-1;curve[i]=Math.tanh(x*1.6)}
+  shaper.curve=curve;shaper.oversample="2x";
+  sxBus.connect(shaper);shaper.connect(master);
+  var len=(AC.sampleRate*1.3)|0,imp=AC.createBuffer(2,len,AC.sampleRate);
+  for(var c=0;c<2;c++){var d=imp.getChannelData(c);for(var j=0;j<len;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/len,2.8)}
+  sxVerb=AC.createConvolver();sxVerb.buffer=imp;
+  var vg=AC.createGain();vg.gain.value=.9;sxVerb.connect(vg);vg.connect(master);
+  var nl=AC.sampleRate|0;sxNoiseBuf=AC.createBuffer(1,nl,AC.sampleRate);
+  var nd=sxNoiseBuf.getChannelData(0);for(var n=0;n<nl;n++)nd[n]=Math.random()*2-1;
+ }catch(e){}
+}
+window.__noteLog=[];
+function sxLog(key,f,si){if(window.__noteLog.length<6000)window.__noteLog.push({k:key,f:Math.round(f||0),s:si,g:window.__sxStep||0})}
+function sxOsc(o){
+ if(!AC)return;
+ var osc=AC.createOscillator(),g=AC.createGain(),flt=AC.createBiquadFilter(),pn=AC.createStereoPanner();
+ var f0=o.f*(pitchF||1);osc.type=o.type;osc.frequency.setValueAtTime(Math.max(30,f0),o.t);
+ if(o.glideTo)osc.frequency.exponentialRampToValueAtTime(Math.max(30,o.glideTo*(pitchF||1)),o.t+o.dur);
+ var lfo=null;
+ if(o.vibHz){lfo=AC.createOscillator();var lg=AC.createGain();lfo.frequency.value=o.vibHz;lg.gain.value=o.vibAmt||4;lfo.connect(lg);lg.connect(osc.frequency);lfo.start(o.t);lfo.stop(o.t+o.dur+.05)}
+ flt.type="lowpass";flt.frequency.setValueAtTime(o.fFrom||12000,o.t);
+ if(o.fTo)flt.frequency.exponentialRampToValueAtTime(Math.max(60,o.fTo),o.t+o.dur);
+ var atk=o.attack||.01;
+ g.gain.setValueAtTime(.0001,o.t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,o.vol),o.t+atk);
+ g.gain.exponentialRampToValueAtTime(.0001,o.t+o.dur);
+ osc.connect(flt);flt.connect(g);g.connect(pn);pn.pan.value=o.pan||0;pn.connect(sxBus);
+ if(o.send&&sxVerb){var sg=AC.createGain();sg.gain.value=o.send;g.connect(sg);sg.connect(sxVerb)}
+ osc.start(o.t);osc.stop(o.t+o.dur+.05);
+}
+function sxNoise(o){
+ if(!AC||!sxNoiseBuf)return;
+ var src=AC.createBufferSource();src.buffer=sxNoiseBuf;src.loop=true;
+ var flt=AC.createBiquadFilter();flt.type=o.ftype||"bandpass";flt.frequency.value=o.freq;flt.Q.value=o.q||1;
+ var g=AC.createGain(),pn=AC.createStereoPanner();
+ g.gain.setValueAtTime(o.vol,o.t);g.gain.exponentialRampToValueAtTime(.0001,o.t+o.dur);
+ src.connect(flt);flt.connect(g);g.connect(pn);pn.pan.value=o.pan||0;pn.connect(sxBus);
+ if(o.send&&sxVerb){var sg=AC.createGain();sg.gain.value=o.send;g.connect(sg);sg.connect(sxVerb)}
+ src.start(o.t,Math.random()*.5);src.stop(o.t+o.dur+.02);
+}
+function sxFM(f,t,vol,pan,send,decay){
+ if(!AC)return;f=f*(pitchF||1);
+ var car=AC.createOscillator(),mod=AC.createOscillator(),mg=AC.createGain(),g=AC.createGain(),pn=AC.createStereoPanner();
+ mod.frequency.value=f*2.76;mg.gain.setValueAtTime(f*1.8,t);mg.gain.exponentialRampToValueAtTime(1,t+decay*.6);
+ car.frequency.value=f;mod.connect(mg);mg.connect(car.frequency);
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+ car.connect(g);g.connect(pn);pn.pan.value=pan;pn.connect(sxBus);
+ if(send&&sxVerb){var sg=AC.createGain();sg.gain.value=send;g.connect(sg);sg.connect(sxVerb)}
+ car.start(t);mod.start(t);car.stop(t+decay+.05);mod.stop(t+decay+.05);
+}
+
+/* ---- composed 32-step parts (#1–24, #31–40) ---- */
+var PARTS={
+ lead:   [4,4,5,4,7,5,4,2, 4,5,7,5,4,5,4,1, 5,7,7,5,4,5,7,4, 5,4,2,1,2,1,0,0],
+ marimba:[4,2,0,2,4,5,4,2, 0,2,4,2,5,4,2,1, 4,5,7,5,4,2,4,5, 4,2,1,0,1,2,0,0],
+ pluck:  [0,2,4,2,5,4,2,1, 0,1,2,4,2,1,0,1, 2,4,5,4,7,5,4,2, 4,2,1,2,0,0,1,2],
+ harp:   [0,1,2,3,4,5,6,7, 7,5,4,5,7,6,5,4, 0,2,4,5,7,5,4,2, 7,6,5,4,3,2,1,0],
+ arp:    [0,1,2,1,0,1,2,1, 0,1,2,0,1,2,1,0, 2,1,0,1,2,1,0,1, 0,1,2,1,2,1,0,0],
+ bells:  [2,2,1,2,0,1,2,2, 1,2,0,1,2,1,0,1, 2,0,1,2,1,2,0,1, 2,1,0,1,0,0,1,0],
+ flute:  [0,0,1,1,2,2,1,0, 2,1,0,1,2,1,0,0, 0,1,2,2,1,0,1,2, 2,1,0,0,1,0,0,0],
+ brass:  [0,0,1,0,2,0,1,0, 0,1,0,0,1,2,0,1, 2,2,1,0,1,0,2,0, 0,1,2,1,0,0,1,0],
+ bass:   [0,0,0,0,0,0,1,0, 0,0,1,0,0,0,1,0, 0,0,0,0,1,0,2,0, 0,0,1,0,0,1,2,4]};
+/* bar roles (#59–61): singers rest in bar 1, answer in bar 4 */
+var ROLES={lead:[1,2],brass:[2,3],bells:[2,3],flute:[1,2,3],harp:[1,2,3]};
+var BARVEL=[.85,.95,1.05,.92];
+
+/* ---- form tracking (#62): first loop after a tune pick = groove crew only ---- */
+var sxStepCount=0,sxFormStart=-1;
+var _psV11=playStep;
+playStep=function(s,t){window.__inSeq=true;window.__sxStep=sxStepCount;sxStepCount++;_psV11(s,t);window.__inSeq=false};
+function sxLoopIdx(){if(sxFormStart<0)return 9;return Math.floor((window.__sxStep-sxFormStart)/32)}
+
+/* ---- fade-in on start (#56) ---- */
+var _ssV11=startSeq;
+startSeq=function(){_ssV11();sxInit();if(sxBus&&AC)sxBus.gain.setTargetAtTime(.9,AC.currentTime,.3)};
+
+/* ---- sing pulse + sparkles + row glow, aligned to audio time (#77, #80, #81) ---- */
+function sxVisual(key,t){
+ var delay=Math.max(0,Math.min(450,(t-AC.currentTime)*1000));
+ setTimeout(function(){
+  var b=document.querySelector('.monster[data-layer="'+key+'"]');
+  if(b){b.classList.remove("singPulse");void b.offsetWidth;b.classList.add("singPulse");
+   setTimeout(function(){b.classList.remove("singPulse")},300);
+   if((key==="lead"||key==="bells"||key==="harp"||key==="marimba")&&sxHash(Date.now()%997+KI[key])<.55){
+    var sp=document.createElement("span");sp.className="noteSpark";sp.textContent="♪";b.appendChild(sp);
+    setTimeout(function(){sp.remove()},950);
+   }}
+  var cell=document.querySelector('.gCell[data-key="'+key+'"]');
+  if(cell&&cell.parentElement){cell.parentElement.classList.add("rowGlow");
+   setTimeout(function(){cell.parentElement.classList.remove("rowGlow")},280)}
+ },delay);
+}
+
+/* ---- THE NEW VOICE ENGINE ---- */
+voiceHit=function(key,t,col,bar){
+ if(!AC)return;
+ sxInit();if(!sxBus)return;
+ var si=bar*8+col,inSeq=!!window.__inSeq;
+ if(inSeq){
+  if(ROLES[key]){
+   if(sxFormStart>=0&&sxLoopIdx()===0)return;               /* #62 first-loop build */
+   if(ROLES[key].indexOf(bar)<0)return;                      /* #59–61 bar roles */
+  }
+ }
+ var jt=inSeq?(sxHash(si*7+KI[key]*131)-.5)*.01:0;           /* #41 micro-timing */
+ t+=jt;
+ var ch=CHORDS[bar%4],stepDur=60/BPM/2;
+ var sim=GRID_KEYS.filter(function(k){return layers[k]&&S.grid[k][col]}).length;
+ var duck=sim>=7?.62:sim>=5?.8:1;                            /* #55 auto-ducking */
+ var acc=col===0?1:col===4?.85:.68;                          /* #43 accent map */
+ var velJ=.85+.3*sxHash(si*13+KI[key]*57);                   /* #42 velocity humanization */
+ var vel=acc*velJ*duck*BARVEL[bar];
+ if(key==="bass"){
+  var code=PARTS.bass[si],bf=code===1?ch[0]*.75:code===2?ch[0]:code===3?ch[1]/2:code===4?CHORDS[(bar+1)%4][0]*.75:ch[0]/2;
+  sxOsc({f:bf,t:t,dur:.34,type:"sine",vol:.5*acc*velJ,pan:0});
+  sxOsc({f:bf,t:t,dur:.3,type:"triangle",vol:.27*acc*velJ,pan:0,fFrom:600,fTo:220});
+  sxLog("bass",bf,si);
+ }else if(key==="drums"){
+  sxLog("drums",0,si);
+  if(col%4===0){kick(t);sxNoise({t:t,dur:.02,vol:.16,ftype:"highpass",freq:3000})}        /* #25 */
+  else if(col%4===2){sxNoise({t:t,dur:.13,vol:.3,freq:1800,q:1});                          /* #26 */
+   sxOsc({f:190,t:t,dur:.07,type:"triangle",vol:.17,pan:0,fFrom:900,fTo:300})}
+  else{var open=(col===7||(bar===3&&col===6));                                            /* #27 */
+   sxNoise({t:t,dur:open?.18:.04,vol:(open?.15:.12)*acc,ftype:"highpass",freq:8000})}
+  if(inSeq&&bar===3&&col===6){                                                           /* #30 fill */
+   sxOsc({f:180,t:t+stepDur*.5,dur:.09,type:"sine",vol:.22,pan:0,glideTo:120});
+   sxOsc({f:150,t:t+stepDur,dur:.1,type:"sine",vol:.24,pan:0,glideTo:90});
+  }
+ }else if(key==="shaker"){
+  sxLog("shaker",0,si);
+  var sam=[.9,.55,.75,.55][col%4];                                                        /* #29 */
+  sxNoise({t:t,dur:.07,vol:.2*sam*velJ,freq:6200,q:1.2,pan:.2,send:.05});                 /* #28 */
+  sxNoise({t:t,dur:.11,vol:.06*sam,freq:3800,q:1,pan:.2});
+  if(inSeq&&sim>=4&&sxHash(si*3)<.3)sxNoise({t:t+stepDur/2,dur:.05,vol:.05,freq:6200,q:1.2,pan:.2}); /* #48 ghosts */
+ }else if(key==="pluck"){
+  var pf=PENTA[PARTS.pluck[si]];
+  sxOsc({f:pf,t:t,dur:.2,type:"square",vol:.1*vel,pan:-.25,send:.1,fFrom:2400,fTo:500});  /* #6 */
+  sxLog("pluck",pf,si);
+ }else if(key==="arp"){
+  var af=ch[PARTS.arp[si]]*4;
+  sxOsc({f:af,t:t,dur:.15,type:"sine",vol:.13*vel,pan:.3,send:.25});
+  if(si%8===4||(bar===2&&col===6))sxOsc({f:af*2,t:t,dur:.1,type:"sine",vol:.04,pan:.3,send:.25}); /* #35 */
+  sxLog("arp",af,si);
+ }else if(key==="pad"){
+  sxLog("pad",ch[0]*2,si);
+  for(var pi=0;pi<3;pi++){var pdf=ch[pi]*2;
+   sxOsc({f:pdf,t:t,dur:1.15,type:"sawtooth",vol:.07*acc*velJ,pan:-.3,send:.35,attack:.18,fFrom:850,fTo:480});
+   sxOsc({f:pdf*1.005,t:t,dur:1.15,type:"sawtooth",vol:.045*acc*velJ,pan:-.22,send:.35,attack:.18,fFrom:800,fTo:450});}
+  sxOsc({f:ch[1]*4,t:t,dur:1.1,type:"sine",vol:.03*acc,pan:-.3,send:.35,attack:.2});       /* #38 color tone */
+ }else if(key==="bells"){
+  var bfq=ch[PARTS.bells[si]]*4;
+  sxFM(bfq,t,.2*vel,.35,.5,.8);
+  sxLog("bells",bfq,si);
+ }else if(key==="lead"){
+  var lf=PENTA[PARTS.lead[si]];
+  sxOsc({f:lf,t:t,dur:.32,type:"triangle",vol:.22*vel,pan:.05,send:.3,vibHz:5.5,vibAmt:5,fFrom:5200});
+  sxOsc({f:lf/2,t:t,dur:.28,type:"sine",vol:.07*vel,pan:.05,send:.15});
+  sxLog("lead",lf,si);
+ }else if(key==="marimba"){
+  var mf=PENTA[PARTS.marimba[si]]*2;
+  sxOsc({f:mf,t:t,dur:.18,type:"sine",vol:.26*vel,pan:-.15,send:.15});
+  sxOsc({f:mf*3.9,t:t,dur:.06,type:"sine",vol:.06*vel,pan:-.15});
+  sxLog("marimba",mf,si);
+ }else if(key==="flute"){
+  var ff=ch[PARTS.flute[si]]*4;
+  sxOsc({f:ff,t:t,dur:stepDur*2.05,type:"sine",vol:.12*vel,pan:-.4,send:.4,vibHz:4.5,vibAmt:3.5,attack:.04}); /* #45 legato */
+  sxLog("flute",ff,si);
+ }else if(key==="brass"){
+  var brf=ch[PARTS.brass[si]]*2;
+  sxOsc({f:brf,t:t,dur:.4,type:"sawtooth",vol:.11*vel,pan:.25,send:.2,attack:.07,fFrom:500,fTo:1600});
+  sxOsc({f:brf/2,t:t,dur:.4,type:"sawtooth",vol:.07*vel,pan:.25,send:.1,attack:.07,fFrom:400,fTo:1100});
+  sxLog("brass",brf,si);
+ }else if(key==="harp"){
+  var hf=PENTA[PARTS.harp[si]]*2;
+  sxOsc({f:hf,t:t,dur:.38,type:"sine",vol:.14*vel,pan:.45,send:.45});
+  sxOsc({f:hf*2,t:t,dur:.22,type:"sine",vol:.045*vel,pan:.45,send:.45});
+  sxLog("harp",hf,si);
+ }
+ if(inSeq)sxVisual(key,t);
+};
+
+/* ---- part labels (#78) ---- */
+var PART_LABELS={bass:"holds the roots",drums:"keeps the beat",pluck:"strums the riff",arp:"adds sparkle",
+ pad:"paints the chords",shaker:"shakes the groove",bells:"rings the answers",lead:"sings the melody",
+ marimba:"bounces along",flute:"floats on top",brass:"plays the answers",harp:"glissandos home"};
+document.querySelectorAll(".monster").forEach(function(b){
+ var sm=b.querySelector("small");
+ if(sm&&PART_LABELS[b.dataset.layer])sm.textContent=sm.textContent+" • "+PART_LABELS[b.dataset.layer];
+});
+
+/* ---- preset picks: form build + bus dip (#62, #57) ---- */
+document.querySelector(".presetRow2").addEventListener("click",function(){
+ sxFormStart=sxStepCount;
+ if(sxBus&&AC){var n=AC.currentTime;var g=sxBus.gain;
+  g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);
+  g.linearRampToValueAtTime(.25,n+.07);g.linearRampToValueAtTime(.9,n+.45);}
+});
+
+/* ---- seasonal tunes recomposed (#69–76) + swing (#44) + captions (#79) + tempo on buttons (#82) ---- */
+var SEASON2=[
+ ["🌸 Blossom Bounce",{drums:1,bass:1,marimba:1,bells:1,shaker:1,pluck:1},112,false,"bright & bouncy",
+  {drums:[1,0,1,0,1,0,1,0],bass:[1,0,0,0,1,0,0,0],marimba:[1,0,1,0,0,1,0,0],bells:[1,0,0,0,0,0,1,0],shaker:[0,1,0,1,0,1,0,1],pluck:[0,0,1,0,0,0,1,0]}],
+ ["🌧️ April Rain",{pad:1,harp:1,flute:1,arp:1,bells:1},96,false,"soft & calm",
+  {pad:[1,0,0,0,0,0,0,0],harp:[1,0,0,1,0,0,1,0],flute:[1,0,0,0,1,0,0,0],arp:[0,1,0,1,0,1,0,0],bells:[0,0,0,0,1,0,0,0]}],
+ ["🏖️ Beach Day Jam",{drums:1,bass:1,brass:1,marimba:1,lead:1,shaker:1},132,false,"big & sunny",
+  {drums:[1,0,1,0,1,0,1,0],bass:[1,0,1,0,1,0,0,1],brass:[1,0,0,0,0,1,0,0],marimba:[0,1,0,1,0,1,0,1],lead:[1,1,1,0,1,0,1,0],shaker:[0,1,0,1,0,1,0,1]}],
+ ["🍦 Ice Cream Truck",{bells:1,pluck:1,bass:1,harp:1,shaker:1},112,true,"sweet & silly",
+  {bells:[1,0,1,0,1,0,0,1],pluck:[1,0,0,1,0,0,1,0],bass:[1,0,0,0,1,0,0,0],harp:[0,1,0,0,0,1,0,0],shaker:[0,1,0,1,0,1,0,1]}],
+ ["🍂 Harvest Hoedown",{drums:1,bass:1,pluck:1,flute:1,shaker:1},112,true,"foot-stompin'",
+  {drums:[1,0,0,1,1,0,0,0],bass:[1,0,0,0,1,0,1,0],pluck:[1,1,0,1,0,1,0,0],flute:[0,0,1,0,0,0,1,0],shaker:[1,0,0,1,0,0,1,0]}],
+ ["🎃 Pumpkin Parade",{bass:1,drums:1,bells:1,brass:1,pad:1},96,false,"friendly-spooky",
+  {bass:[1,0,0,1,0,0,1,0],drums:[1,0,0,0,0,0,1,0],bells:[0,0,1,0,0,1,0,0],brass:[0,0,0,0,1,0,0,1],pad:[1,0,0,0,0,0,0,0]}],
+ ["❄️ Snowflake Waltz",{harp:1,bells:1,pad:1,flute:1,bass:1},96,false,"floaty & gentle",
+  {harp:[1,0,1,0,1,0,0,0],bells:[1,0,0,0,0,1,0,0],pad:[1,0,0,0,0,0,0,0],flute:[1,0,0,0,0,0,0,0],bass:[1,0,0,0,1,0,0,0]}],
+ ["🎄 Jingle Jam",{bells:1,drums:1,bass:1,brass:1,marimba:1,shaker:1},132,false,"festive & bright",
+  {bells:[1,0,1,1,0,1,0,0],drums:[1,0,1,0,1,0,1,0],bass:[1,0,0,0,1,0,0,0],brass:[0,0,1,0,0,0,1,0],marimba:[0,1,0,0,1,0,0,1],shaker:[1,1,0,1,0,1,0,1]}]];
+document.querySelectorAll(".seasonBtn").forEach(function(b,bi){
+ var p=SEASON2[bi];if(!p)return;
+ b.textContent=b.textContent+" · "+p[2];
+ b.addEventListener("click",function(){
+  var g=p[5];
+  GRID_KEYS.forEach(function(k){if(g[k])S.grid[k]=g[k].slice()});
+  swingOn=p[3];
+  var sb=$("btnSwing");if(sb)sb.textContent="🎷 Swing: "+(swingOn?"ON":"OFF");
+  save();syncGrid();
+  $("musicMsg").textContent=p[0]+" — "+p[4]+" • "+p[2]+" BPM • "+Object.keys(p[1]).length+" monsters 🎶";
+ });
+});
+
+/* ---- saved Songs remember tempo + swing (#84) ---- */
+(function(){
+ var btns=document.querySelectorAll("#songSlots button");if(btns.length<4)return;
+ var prevJSON=JSON.stringify(S.songSlots);
+ btns[0].addEventListener("click",function(){
+  var now=JSON.stringify(S.songSlots);
+  if(now!==prevJSON){for(var i=0;i<3;i++){if(JSON.stringify(S.songSlots[i])!==JSON.stringify(JSON.parse(prevJSON)[i])){
+   S.songMeta=S.songMeta||{};S.songMeta[i]={bpm:BPM,swing:swingOn};save();break}}
+   prevJSON=now;}
+ });
+ for(var si2=1;si2<4;si2++){(function(idx){
+  btns[idx].addEventListener("click",function(){
+   var m=S.songMeta&&S.songMeta[idx-1];if(!m||!S.songSlots[idx-1])return;
+   BPM=m.bpm;swingOn=!!m.swing;
+   document.querySelectorAll(".tempoRow button").forEach(function(x){x.classList.toggle("sel",x.textContent.indexOf(String(m.bpm))>=0)});
+   var sb=$("btnSwing");if(sb)sb.textContent="🎷 Swing: "+(swingOn?"ON":"OFF");
+  });
+ })(si2)}
+})();
+
+document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.7 — Studio Pack: the band can really sing now! 🎙️";
 </script>
 </body>
 </html>
