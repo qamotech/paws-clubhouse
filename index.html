@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ff8fab">
-<title>Paws, Pizza &amp; Tunes Clubhouse v2.0</title>
+<title>Paws, Pizza &amp; Tunes Clubhouse v3.8</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -385,7 +385,7 @@ input#petNameInput:focus{outline:4px solid #ffd93d;border-color:#8338ec}
 #spinPtr{font-size:34px;text-align:center;line-height:.4}
 #eggBtn{position:fixed;right:14px;bottom:14px;font-size:44px;background:none;z-index:40;animation:floatyA .8s ease-in-out infinite alternate;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
 #settingsBtn{background:#334155}
-.setRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed rgba(255,255,255,.25);color:#fff;font-weight:800}
+.setRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:2px dashed rgba(123,45,139,.3);color:#3b0764;font-weight:800}
 #goneCard{max-width:640px;margin:0 auto 12px;background:#fff8d6;border:3px dashed #e09f3e;border-radius:16px;padding:10px;color:#5b21b6;font-weight:900;display:none}
 #goneCard.show{display:block}
 #recipeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
@@ -1554,7 +1554,7 @@ SHELF_ITEMS=SHELF_ITEMS.concat(["🧂", "🍯", "🥛", "🧴", "🧽", "🪥", 
 var STICKERS=["🐶", "🐱", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🍎", "🍌", "🍓", "🍕", "🍦", "🍩", "🌈", "⭐", "🌙", "☀️", "🌸", "🌻", "🍀", "🦋", "🐝", "🐞", "🚀", "🎈", "🎨", "⚽", "🎸", "🧁", "🍉", "🐢", "🦄", "🐳"];
 var NAMER=[{"name": "Bubbles", "sound": "plop plop plop plop"}, {"name": "Twinkle", "sound": "twinkle twinkle twinkle"}, {"name": "Snappy", "sound": "snap snap snap snap"}, {"name": "Pip", "sound": "beep beep beep"}, {"name": "Jolly", "sound": "doo doo doo doo"}, {"name": "Muffin", "sound": "muff muff muff"}, {"name": "Zippy", "sound": "zip zip zip zip"}, {"name": "Gloop", "sound": "glug glug glug"}, {"name": "Nibby", "sound": "nibble nibble nibble"}, {"name": "Fluff", "sound": "fuff fuff fuff"}, {"name": "Pipoo", "sound": "poo poo poo"}, {"name": "Bongo", "sound": "bang bang bang"}, {"name": "Squeak", "sound": "squeek squeek"}, {"name": "Bloom", "sound": "bloom bloom bloom"}, {"name": "Doodle", "sound": "dood dood dood"}, {"name": "Pipit", "sound": "pit pit pit"}, {"name": "Giggle", "sound": "giggle giggle"}, {"name": "Tippy", "sound": "tippy tippy"}, {"name": "Mochi", "sound": "moo moo moo"}, {"name": "Wobble", "sound": "wobble wobble"}];
 /* ---- badges ---- */
-var BADGES=[{"id": "bd0", "e": "🍕", "n": "First Slice", "d": "Serve your very first pizza", "key": "served", "need": 1}, {"id": "bd1", "e": "👨‍🍳", "n": "Pizza Helper", "d": "Serve 5 pizzas", "key": "served", "need": 5}, {"id": "bd2", "e": "🔥", "n": "Pizza Pro", "d": "Serve 15 pizzas", "key": "served", "need": 10}, {"id": "bd3", "e": "🏆", "n": "Pizza Master", "d": "Serve 30 pizzas", "key": "served", "need": 20}, {"id": "bd4", "e": "🔤", "n": "Letter Learner", "d": "Win 1 ABC round", "key": "abc", "need": 1}, {"id": "bd5", "e": "🍎", "n": "Word Builder", "d": "Win 5 ABC rounds", "key": "abc", "need": 5}, {"id": "bd6", "e": "📖", "n": "Reading Star", "d": "Win 15 ABC rounds", "key": "abc", "need": 10}, {"id": "bd7", "e": "🎓", "n": "ABC Champion", "d": "Win 30 ABC rounds", "key": "abc", "need": 20}, {"id": "bd8", "e": "🎵", "n": "First Song", "d": "Save your first monster song", "key": "songs", "need": 1}, {"id": "bd9", "e": "🎤", "n": "Song Maker", "d": "Save 5 songs", "key": "songs", "need": 3}, {"id": "bd10", "e": "🌟", "n": "Superstar Singer", "d": "Save 12 songs", "key": "songs", "need": 6}, {"id": "bd11", "e": "😼", "n": "First Boing", "d": "Score 50 mischief points", "key": "stars", "need": 10}, {"id": "bd12", "e": "💥", "n": "Silly Knocker", "d": "Score 250 mischief points", "key": "knocks", "need": 10}, {"id": "bd13", "e": "🎈", "n": "Giggle Getter", "d": "Reach Giggle Level 3", "key": "level", "need": 2}, {"id": "bd14", "e": "🤣", "n": "Giggle Master", "d": "Reach Giggle Level 6", "key": "level", "need": 3}, {"id": "bd15", "e": "🍪", "n": "Snack Pal", "d": "Feed your friend 1 snack", "key": "fed", "need": 1}, {"id": "bd16", "e": "🧁", "n": "Snack Chef", "d": "Feed your friend 10 snacks", "key": "fed", "need": 5}, {"id": "bd17", "e": "💖", "n": "Best Friend", "d": "Feed your friend 25 snacks", "key": "fed", "need": 12}, {"id": "bd18", "e": "🪙", "n": "Coin Starter", "d": "Earn 50 coins in all", "key": "coins", "need": 50}, {"id": "bd19", "e": "💰", "n": "Coin Collector", "d": "Earn 200 coins in all", "key": "coins", "need": 150}, {"id": "bd20", "e": "🏦", "n": "Treasure Keeper", "d": "Earn 500 coins in all", "key": "coins", "need": 300}, {"id": "bd21", "e": "⭐", "n": "Star Starter", "d": "Earn 10 stars in all", "key": "stars", "need": 30}, {"id": "bd22", "e": "✨", "n": "Star Shiner", "d": "Earn 30 stars in all", "key": "stars", "need": 60}, {"id": "bd23", "e": "🌈", "n": "Star Explorer", "d": "Earn 75 stars in all", "key": "stars", "need": 100}, {"id": "bd24", "e": "👑", "n": "Star Royalty", "d": "Earn 150 stars in all", "key": "stars", "need": 160}, {"id": "bd25", "e": "🛍️", "n": "First Shop", "d": "Buy 1 thing in the shop", "key": "shop", "need": 1}, {"id": "bd26", "e": "🎩", "n": "Dress-Up Fan", "d": "Buy 5 things in the shop", "key": "shop", "need": 3}, {"id": "bd27", "e": "🛋️", "n": "Room Decorator", "d": "Buy 12 things in the shop", "key": "shop", "need": 6}, {"id": "bd28", "e": "📅", "n": "Welcome Back", "d": "Play on 3 different days", "key": "days", "need": 2}, {"id": "bd29", "e": "🗓️", "n": "Clubhouse Regular", "d": "Play on 7 different days", "key": "days", "need": 3}];
+var BADGES=[{"id": "bd0", "e": "🍕", "n": "First Slice", "d": "Serve your very first pizza", "key": "served", "need": 1}, {"id": "bd1", "e": "👨‍🍳", "n": "Pizza Helper", "d": "Serve 5 pizzas", "key": "served", "need": 5}, {"id": "bd2", "e": "🔥", "n": "Pizza Pro", "d": "Serve 15 pizzas", "key": "served", "need": 15}, {"id": "bd3", "e": "🏆", "n": "Pizza Master", "d": "Serve 30 pizzas", "key": "served", "need": 30}, {"id": "bd4", "e": "🔤", "n": "Letter Learner", "d": "Win 1 ABC round", "key": "abc", "need": 1}, {"id": "bd5", "e": "🍎", "n": "Word Builder", "d": "Win 5 ABC rounds", "key": "abc", "need": 5}, {"id": "bd6", "e": "📖", "n": "Reading Star", "d": "Win 15 ABC rounds", "key": "abc", "need": 15}, {"id": "bd7", "e": "🎓", "n": "ABC Champion", "d": "Win 30 ABC rounds", "key": "abc", "need": 30}, {"id": "bd8", "e": "🎵", "n": "First Song", "d": "Save your first monster song", "key": "songs", "need": 1}, {"id": "bd9", "e": "🎤", "n": "Song Maker", "d": "Save 5 songs", "key": "songs", "need": 5}, {"id": "bd10", "e": "🌟", "n": "Superstar Singer", "d": "Save 12 songs", "key": "songs", "need": 12}, {"id": "bd11", "e": "😼", "n": "First Boing", "d": "Knock 10 things off the shelves", "key": "knocks", "need": 10}, {"id": "bd12", "e": "💥", "n": "Silly Knocker", "d": "Knock 50 things off the shelves", "key": "knocks", "need": 50}, {"id": "bd13", "e": "🎈", "n": "Giggle Getter", "d": "Reach Giggle Level 3", "key": "level", "need": 3}, {"id": "bd14", "e": "🤣", "n": "Giggle Master", "d": "Reach Giggle Level 6", "key": "level", "need": 6}, {"id": "bd15", "e": "🍪", "n": "Snack Pal", "d": "Feed your friend 1 snack", "key": "fed", "need": 1}, {"id": "bd16", "e": "🧁", "n": "Snack Chef", "d": "Feed your friend 10 snacks", "key": "fed", "need": 10}, {"id": "bd17", "e": "💖", "n": "Best Friend", "d": "Feed your friend 25 snacks", "key": "fed", "need": 25}, {"id": "bd18", "e": "🪙", "n": "Coin Starter", "d": "Earn 50 coins in all", "key": "coins", "need": 50}, {"id": "bd19", "e": "💰", "n": "Coin Collector", "d": "Earn 200 coins in all", "key": "coins", "need": 200}, {"id": "bd20", "e": "🏦", "n": "Treasure Keeper", "d": "Earn 500 coins in all", "key": "coins", "need": 500}, {"id": "bd21", "e": "⭐", "n": "Star Starter", "d": "Earn 10 stars in all", "key": "stars", "need": 10}, {"id": "bd22", "e": "✨", "n": "Star Shiner", "d": "Earn 30 stars in all", "key": "stars", "need": 30}, {"id": "bd23", "e": "🌈", "n": "Star Explorer", "d": "Earn 75 stars in all", "key": "stars", "need": 75}, {"id": "bd24", "e": "👑", "n": "Star Royalty", "d": "Earn 150 stars in all", "key": "stars", "need": 150}, {"id": "bd25", "e": "🛍️", "n": "First Shop", "d": "Buy 1 thing in the shop", "key": "shop", "need": 1}, {"id": "bd26", "e": "🎩", "n": "Dress-Up Fan", "d": "Buy 5 things in the shop", "key": "shop", "need": 5}, {"id": "bd27", "e": "🛋️", "n": "Room Decorator", "d": "Buy 12 things in the shop", "key": "shop", "need": 12}, {"id": "bd28", "e": "📅", "n": "Welcome Back", "d": "Play on 3 different days", "key": "days", "need": 3}, {"id": "bd29", "e": "🗓️", "n": "Clubhouse Regular", "d": "Play on 7 different days", "key": "days", "need": 7}];
 function badgeMetric(key){
  if(key==="served")return S.served;if(key==="abc")return S.abcRounds;if(key==="songs")return S.songsSaved;
  if(key==="level")return S.giggleLevel;if(key==="knocks")return S.knocks;if(key==="fed")return S.fed;
@@ -2804,7 +2804,7 @@ $("btnDoSpin").addEventListener("click",function(){
 });
 var setBtn=document.createElement("button");setBtn.id="settingsBtn";setBtn.textContent="⚙️ Settings";$("hubBtns").appendChild(setBtn);
 var modalSet=makeModal("modalSet","⚙️ Clubhouse Settings","Grown-up controls live here.","setGrid");
-$("setGrid").innerHTML='<div class="setRow"><span>🎵 Hub music groove</span><button class="bigbtn" id="setGroove"></button></div><div class="setRow"><span>🗑️ Reset all save data</span><button class="bigbtn" id="setReset" style="background:#dc2626;color:#fff">Reset…</button></div><p style="color:#fff;font-weight:700;font-size:13.5px">Version v3.1 — 600 enhancements • Works offline • No ads 💜</p>';
+$("setGrid").innerHTML='<div class="setRow"><span>🎵 Hub music groove</span><button class="bigbtn" id="setGroove"></button></div><div class="setRow"><span>🗑️ Reset all save data</span><button class="bigbtn" id="setReset" style="background:#dc2626;color:#fff">Reset…</button></div><p style="color:#5b21b6;font-weight:700;font-size:13.5px">Version v3.8 — Tablet Pack • Works offline • No ads 💜</p>';
 function updGrooveBtn(){$("setGroove").textContent=S.grooveOff?"OFF":"ON"}
 setBtn.addEventListener("click",function(){updGrooveBtn();modalSet.classList.add("open");sfx("pop")});
 $("setGroove").addEventListener("click",function(){S.grooveOff=!S.grooveOff;save();updGrooveBtn();showToast("🎵 Hub groove "+(S.grooveOff?"off":"on")+" — applies next hub visit")});
@@ -3928,6 +3928,281 @@ document.querySelectorAll(".seasonBtn").forEach(function(b,bi){
 })();
 
 document.querySelector("#scr-hub footer").textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.7 — Studio Pack: the band can really sing now! 🎙️";
+</script>
+<style id="v38style">
+/* ================= v3.8 — TABLET PACK (FLEET-24 #5) ================= */
+/* toasts move to the bottom-center: never across modal titles (item 23) */
+#toast{top:auto;bottom:86px;transform:translateX(-50%) translateY(16px);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+.shopItem{cursor:pointer}
+#goldenBanner{position:relative;z-index:6}
+#stageCue{display:none;text-align:center;font-weight:900;color:#fff;background:linear-gradient(180deg,#f59e0b,#d97706);border:3px solid #fde68a;border-radius:999px;padding:6px 14px;margin:6px auto;max-width:92%;animation:cueBounce38 .7s ease-in-out infinite alternate}
+@keyframes cueBounce38{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+#splash38{position:fixed;inset:0;z-index:9000;background:linear-gradient(180deg,#3a1c71,#7b2d8b 55%,#d6336c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .35s}
+#splash38.bye{opacity:0;pointer-events:none}
+.sp38Logo{font-size:clamp(24px,5vw,40px);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.3);text-align:center;padding:0 12px}
+.sp38Pet{font-size:clamp(80px,18vw,130px);animation:wave38 .9s ease-in-out infinite alternate;transform-origin:bottom center}
+@keyframes wave38{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-8px)}}
+.sp38Hi{color:#fde68a;font-weight:900;font-size:clamp(15px,3vw,20px)}
+#welcome38{position:fixed;inset:0;z-index:8900;background:rgba(30,10,50,.45);display:flex;align-items:center;justify-content:center}
+.w38Card{background:linear-gradient(180deg,#fdf4ff,#ede9fe);border:5px solid #ffd93d;border-radius:26px;padding:22px 26px;text-align:center;max-width:min(440px,92vw);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.w38Pet{font-size:84px;animation:wave38 .9s ease-in-out infinite alternate;transform-origin:bottom center}
+.w38Txt{font-size:26px;font-weight:900;color:#3b0764;margin-top:4px}
+.w38Sub{font-size:19px;font-weight:800;color:#7b2d8b;margin:6px 0 12px}
+.w38Btn{font-size:21px;font-weight:900;color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);border:4px solid #bbf7d0;border-radius:999px;padding:12px 26px;cursor:pointer}
+/* ---- short screens (tablet landscape): scroll for real, rows wrap (items 1-4, 14, 15) ---- */
+@media (max-height:700px){
+ .screen{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ #topBtns,#drinkRow,.sauceRow,.actRow,.trickRow,#petPickRow,#snackRow,#hubBtns,#roomDecoRow,.roomDecoRow,.posterWall,.mapNodes{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:center;max-height:none!important}
+ #shopGrid{max-height:none!important;overflow:visible!important}
+ #letterBoard{max-height:none!important;overflow:visible!important}
+ #roomView{display:block!important;min-height:250px!important}
+ #stage{flex-wrap:wrap!important;overflow:visible!important;justify-content:center}
+ .extrasBtn{display:none!important}
+ #scr-friends .panel{font-size:15.5px}
+}
+
+/* item 14 (round 2): a later base block re-set #petBig to position:relative,
+   which turned its designed left:50% centering into a +50%-of-room shove —
+   the pet's face landed half outside the room frame (measured: face right
+   edge 997 vs room right edge 941 at 1280x800@213). Restore the original
+   absolute centering; the idle bob lives on #petFace (it always had its
+   own petBob), so the wrapper's duplicate bob — whose transform overrode
+   translateX(-50%) — is the only motion removed. */
+#petBig{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);animation:none;z-index:3}
+</style>
+<script>
+/* ================= v3.8 — TABLET PACK (FLEET-24 #5): everything fits, everything plays ================= */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function today(){return new Date().toDateString()}
+function shortScreen(){return window.innerHeight<=700}
+
+/* ---- version stamps (item 10) ---- */
+var hubFoot=document.querySelector("#scr-hub footer");
+if(hubFoot)hubFoot.textContent="Made for giggles • Works offline • No ads, ever 💜 • v3.8 — Tablet Pack: everything fits, everything plays! 📐";
+document.title="Paws, Pizza & Tunes Clubhouse v3.8";
+
+/* ---- fit engine: on short screens, never wrap/clip — scroll for real (items 1–4 root fix) ---- */
+var _fitPrev=fitCheck;
+fitCheck=function(){
+ if(shortScreen()){
+  var s=document.querySelector(".screen.on");
+  if(s){try{unwrapFit(s)}catch(e){} s.style.overflowY="auto";}
+  var app=$("app");if(app)app.classList.remove("fit1","fit2");
+  return;
+ }
+ _fitPrev();
+};
+
+/* ---- extras panels stay open on short screens — core content is never behind a toggle (items 3, 4) ---- */
+function openExtras(){
+ if(!shortScreen())return;
+ ["scr-music","scr-abc","scr-hub","scr-friends"].forEach(function(id){var el=$(id);if(el)el.classList.add("extras-open")});
+}
+
+/* ---- hub counters re-render on every hub view (items 9, 11) ---- */
+function refreshHub38(){
+ if(typeof updateHubCounts==="function")updateHubCounts();
+ if(typeof renderPips==="function")renderPips();
+ if(typeof renderMap==="function")renderMap();
+ var st={pizza:"🍕 "+S.served+" served",abc:"🔤 "+S.abcRounds+" rounds won",music:"🎵 "+S.songsSaved+" songs saved",mischief:"😼 Giggle Lv "+S.giggleLevel,friends:"🐾 Happy "+S.happy+"%"};
+ Object.keys(st).forEach(function(k){var c=document.querySelector('[data-go="'+k+'"] .cardStat');if(c)c.textContent=st[k]});
+}
+
+/* ---- stage scroll cue (item 13) ---- */
+var stageCueEl=null;
+function stageCue38(){
+ var st=$("stage");if(!st)return;
+ if(!stageCueEl){
+  stageCueEl=document.createElement("div");stageCueEl.id="stageCue";
+  stageCueEl.textContent="👉 More monsters — slide the stage! 👉";
+  st.after(stageCueEl);st.addEventListener("scroll",stageCue38);
+ }
+ if(current!=="music"){stageCueEl.style.display="none";return}
+ var can=st.scrollWidth>st.clientWidth+4, done=st.scrollLeft>=st.scrollWidth-st.clientWidth-30;
+ stageCueEl.style.display=(can&&!done)?"block":"none";
+}
+
+/* ---- music entry: park the hub groove so the stage starts honest (items 12, 20) ---- */
+function musicEntry38(){
+ if(current!=="music")return;
+ if(typeof hubGroove!=="undefined"&&hubGroove){
+  try{setHubGroove(false)}catch(e){}
+  if(typeof layers!=="undefined")["bass","pluck","drums"].forEach(function(k){layers[k]=false});
+ }
+ if(typeof syncMonsters==="function")syncMonsters();
+ if(typeof updPlayBtn==="function")updPlayBtn();
+ stageCue38();
+}
+
+/* ---- Android Back: inside a game → hub; on the hub → exit (item 5) ---- */
+/* The APK shell cannot see pushState entries (WebView canGoBack() stays
+   false for same-document history — proven on the AVD), so the page tells
+   the shell directly through the PawsBack JavascriptInterface: the flag
+   means "Back should go to the hub, not exit". The shell calls
+   window.__paws38GoHub() when the flag is set. On the web there is no
+   interface; pushState/popstate below still gives browser Back → hub. */
+var navPushed=false,popGuard=false;
+function syncBack38(){try{if(window.PawsBack&&PawsBack.setCanBack)PawsBack.setCanBack(navPushed)}catch(e){}}
+window.__paws38GoHub=function(){if(current!=="hub")go("hub")};
+function backNav38(n){
+ if(n==="hub"){
+  if(navPushed&&!popGuard){
+   navPushed=false;popGuard=true;
+   try{history.back()}catch(e){}
+   setTimeout(function(){popGuard=false},700);
+  }
+ }else if(!navPushed){
+  try{history.pushState({paws38:1},"");navPushed=true}catch(e){navPushed=false}
+ }
+ syncBack38();
+}
+window.addEventListener("popstate",function(){
+ if(popGuard){popGuard=false;return}
+ navPushed=false;syncBack38();
+ if(current!=="hub")go("hub");
+});
+
+/* ---- navigation wrapper ---- */
+var _goPrev=go;
+go=function(n){
+ _goPrev(n);
+ openExtras();
+ if(n==="hub")refreshHub38();
+ if(n==="music")setTimeout(musicEntry38,60);
+ backNav38(n);
+ welcomeGame38(n);
+ setTimeout(fitCheck,80);
+};
+
+/* ---- save reset: grown-up press-and-hold gate (item 6) ---- */
+(function(){
+ var rb=$("setReset");if(!rb)return;
+ var nb=rb.cloneNode(true);rb.replaceWith(nb);
+ var holdT=null,countT=null;
+ function disarm(){
+  if(holdT){clearTimeout(holdT);holdT=null}
+  if(countT){clearInterval(countT);countT=null}
+  nb.textContent="Reset…";
+ }
+ nb.addEventListener("pointerdown",function(e){
+  e.preventDefault();var left=3;
+  nb.textContent="⚠️ Grown-ups: keep holding… "+left;
+  countT=setInterval(function(){left--;if(left>0)nb.textContent="⚠️ Grown-ups: keep holding… "+left},1000);
+  holdT=setTimeout(function(){
+   if(countT)clearInterval(countT);
+   /* Stop the sequencer first: its 40ms scheduler reads S.grid, which the
+      fresh save does not have yet, and swapping S mid-flight logs a burst
+      of TypeErrors before the reload lands (seen in verification). The
+      base app's stopSeq was never defined, so clear the interval handle
+      (the global seqTimer) directly. */
+   try{clearInterval(seqTimer);seqTimer=null}catch(err){}
+   /* Overwrite with a FRESH save instead of removeItem: the game's save()
+      is debounced 220ms (v6 wrapper), so a save() still pending at reset
+      time would resurrect a removed key while the reload lands — writing
+      the defaults makes any pending write land the same fresh state. */
+   try{S=JSON.parse(JSON.stringify(DEF))}catch(err){}
+   try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(err){}
+   try{localStorage.removeItem("paws38Welcomed")}catch(err){}
+   location.reload();
+  },3000);
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(function(ev){nb.addEventListener(ev,disarm)});
+ nb.addEventListener("click",function(e){e.preventDefault();e.stopPropagation()});
+})();
+
+/* ---- shop: the whole card is the tap target (item 16) ---- */
+if(typeof renderShop==="function"){
+ var _rsPrev=renderShop;
+ renderShop=function(){
+  _rsPrev();
+  document.querySelectorAll("#shopGrid .shopItem").forEach(function(d){
+   d.addEventListener("click",function(e){
+    var b=d.querySelector("button");
+    if(b&&e.target!==b&&!b.disabled)b.click();
+   });
+  });
+ };
+ if(current==="friends")renderShop();
+}
+
+/* ---- daily spin: the button shows its real state (item 22) ---- */
+function spinState38(){
+ var b=$("btnDoSpin");if(!b)return;
+ var done=(typeof S!=="undefined"&&S.lastSpin===today());
+ b.disabled=done;
+ b.textContent=done?"🌅 Come back tomorrow!":"🎡 SPIN!";
+}
+var _sb38=$("spinBtn");if(_sb38)_sb38.addEventListener("click",function(){setTimeout(spinState38,40)});
+var _db38=$("btnDoSpin");if(_db38)_db38.addEventListener("click",function(){setTimeout(spinState38,80);setTimeout(spinState38,3700)});
+
+/* ---- fullscreen button: hidden inside the APK shell, kept on the web (item 17) ---- */
+function hideFull38(){var bf=$("btnFull");if(bf)bf.style.display="none"}
+if(/; wv\)/.test(navigator.userAgent))hideFull38();
+setTimeout(function(){if(typeof window.__fleetRestoreBackup==="function")hideFull38()},900);
+
+/* ---- opening splash (item 24) ---- */
+var splash=document.createElement("div");splash.id="splash38";
+splash.innerHTML='<div class="sp38Logo">🐾 Paws, Pizza &amp; Tunes 🎵</div><div class="sp38Pet">'+(typeof S!=="undefined"&&S.pet?S.pet:"🐱")+'</div><div class="sp38Hi">Hi! Opening the Clubhouse…</div>';
+document.body.appendChild(splash);
+var splashGone=false;
+function hideSplash(){
+ if(splashGone)return;splashGone=true;
+ splash.classList.add("bye");
+ setTimeout(function(){if(splash.parentNode)splash.remove()},380);
+ maybeWelcome38();
+}
+splash.addEventListener("click",hideSplash);
+setTimeout(hideSplash,1500);
+
+/* ---- first-run welcome (item 19) ---- */
+var welcomeEl=null,welcomeShown=false;
+function noProgress38(){
+ return S.badges.length===0&&S.stickers.length===0&&S.served===0&&S.abcRounds===0&&S.songsSaved===0&&S.owned.length===0;
+}
+function maybeWelcome38(){
+ if(welcomeShown)return;
+ var seen=false;
+ try{seen=!!localStorage.getItem("paws38Welcomed")}catch(e){}
+ if(seen)return;
+ if(!noProgress38()){try{localStorage.setItem("paws38Welcomed","1")}catch(e){}return}
+ welcomeShown=true;
+ welcomeEl=document.createElement("div");welcomeEl.id="welcome38";
+ welcomeEl.innerHTML='<div class="w38Card"><div class="w38Pet">'+S.pet+'</div><div class="w38Txt">Hi! I\'m '+S.petName+'! 👋</div><div class="w38Sub">Tap a game card to play! 👇</div><button class="w38Btn" id="w38Go">🎮 Let\'s Play!</button></div>';
+ document.body.appendChild(welcomeEl);
+ $("w38Go").addEventListener("click",function(){if(welcomeEl){welcomeEl.remove();welcomeEl=null}});
+}
+function welcomeGame38(n){
+ if(n!=="hub"&&welcomeShown){
+  try{localStorage.setItem("paws38Welcomed","1")}catch(e){}
+  if(welcomeEl){welcomeEl.remove();welcomeEl=null}
+ }
+}
+
+/* ---- orientation: re-fit + re-sync the stage (item 21) ---- */
+window.addEventListener("orientationchange",function(){
+ setTimeout(function(){fitCheck();openExtras();musicEntry38();stageCue38()},420);
+});
+
+/* ---- friends mood line: keep it legible over the centered pet (item 15) ---- */
+/* With the pet back at center (item 14), the base app's anonymous mood div
+   (the "…feels…" line after #needsBox) runs behind the pet's head. Lift it
+   above the pet with a soft pill so the sentence stays readable. */
+(function(){
+ var mel=null;
+ try{mel=window.moodEl||null}catch(e){}
+ if(!mel){var nb=$("needsBox");if(nb&&nb.nextElementSibling&&/feels|needs some care/.test(nb.nextElementSibling.textContent))mel=nb.nextElementSibling}
+ if(mel){mel.style.position="relative";mel.style.zIndex="6";mel.style.background="rgba(76,29,149,.42)";mel.style.borderRadius="999px";mel.style.padding="2px 10px";mel.style.textShadow="0 1px 3px rgba(0,0,0,.5)"}
+})();
+
+/* ---- init ---- */
+openExtras();
+refreshHub38();
+spinState38();
+setTimeout(function(){openExtras();refreshHub38()},600);
+})();
 </script>
 </body>
 </html>
